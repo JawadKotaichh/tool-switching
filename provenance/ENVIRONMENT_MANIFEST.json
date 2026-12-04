@@ -1,0 +1,16 @@
+{
+  "compiler": "g++ (Rev4, Built by MSYS2 project) 16.2.0",
+  "cpu": "ARMv8 (64-bit) Family 8 Model 2 Revision 201, Qualcomm Technologies Inc",
+  "dependencies": {
+    "cmake": "4.4.5",
+    "ninja": "1.13.2",
+    "numpy": "2.5.0",
+    "psutil": "7.2.2",
+    "torch": "2.12.0+cpu",
+    "xgboost": "3.4.1"
+  },
+  "logical_cpus": 18,
+  "machine": "ARM64",
+  "platform": "Windows-11-10.0.28000-SP0",
+  "python": "3.13.14"
+}

@@ -1,0 +1,9 @@
+# Responsible ML
+
+| Topic | Audit and affected decision | Residual risk |
+|---|---|---|
+| Original-level leakage | [Roster evidence](../results/deployment_aware_pi_v1/manifests/rosters-v1.json) verifies split identities by original ID and canonical content. The superseded pilot included three later-identified protected originals. Its records were excluded. E11 has historical exposure, so the independent and 40-original fresh holdouts carry distinct weight. | Hashing canonical file content cannot detect all equivalent relabelings or quantify prior analyst adaptation. |
+| Search integrity and oversight | [Certificate contract](solver_remediation/SOLVER_CERTIFICATE_CONTRACT.md) separates feasible upper bounds, valid lower bounds, preprocessing proofs, final proofs and censoring. The audit checked 245 preprocessing witness objectives and 882 final-proof witness objectives and native events. Reviewers can inspect the proof-changing datB4 case and the proof lost on L17-5 at an equal threshold. | A legal learned decision can delay a proof past the watchdog. Users requiring a certified answer must check proof status before consuming a schedule. |
+| Distribution shift and resource equity | The trained dataset is heavily weighted toward states with 2–9 remaining jobs. Final PI is reached by just one of 31 originals above 20 jobs. [Coverage and sensitivity](LIMITATIONS.md) restrict recommendations by original size and routing exposure. | Sparse labels and low inference coverage make the upper-size limit unresolved. Observed speedups can also change with platform and execution policy. |
+
+Predictions guide search. Configuration, caps, witness and proof status remain available for manual diagnosis. Native on-device evaluation uses public benchmark requirements and portable model files. The repository includes checksum verification and treats historical model files as research artifacts from the pinned source.

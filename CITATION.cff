@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this research artifact in addition to the underlying SSP algorithm."
+title: "Learning to Branch for the Single-Machine Tool Switching Problem: A Deployment-Aware Approach"
+type: software
+authors:
+  - family-names: Slim
+    given-names: Ali
+  - family-names: Hamieh
+    given-names: Haydar
+  - family-names: Kotaich
+    given-names: Jawad
+version: "1.0.0"
+date-released: 2026-12-02
+repository-code: "https://github.com/JawadKotaichh/tool-switching"

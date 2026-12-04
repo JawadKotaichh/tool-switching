@@ -1,0 +1,6 @@
+# Algorithms
+
+- **PI-B&B:** The root seeds an oriented pair of jobs of maximum tool-set symmetric difference. Select a remaining job and enumerate all legal insertion positions. Published selection maximizes the minimum union size over the jobs already in the prefix. The MLP/XGBoost can replace subsequent selection. [Paper engine](../PI-B%26B/src/paper_ssp/core.hpp)
+- **PE-B&B:** Append each legal remaining job. Explore in an incumbent-derived reference order, or input order if no incumbent exists. Historical students promote one child and retain other siblings. The final study uses published PE. [Optimized PE](../PE-B%26B/src/pe_bb.cpp)
+- **C-B&B:** Compute the root lower bound, run short PE and eligible PI-H, then HGS on the stated timeout path. Require certified bounds for a proof, otherwise choose final PE at routing quantity no greater than threshold and PI above it. [Native preprocessing](../router/native/main.cpp) · [Fidelity matrix](../router/PAPER_FIDELITY_MATRIX.md)
+- **Depth-1 and learned inference:** Independently force each candidate from a copied captured context. Keep complete vectors. MLP maximizes a scalar preference learned using minimizing-set probability mass; XGBoost minimizes predicted log cost. [Methods](../paper/main.pdf) · [Native model schema](../models/MODEL_MANIFEST.md)

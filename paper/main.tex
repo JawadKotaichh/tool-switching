@@ -1,0 +1,2488 @@
+\documentclass[10pt,letterpaper]{article}
+
+% ==========================================================
+% Packages and conference-style formatting
+% ==========================================================
+
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage[left=1.25in,right=1.25in,top=1.1in,bottom=0.95in,
+            headheight=12pt,headsep=35pt,footskip=30pt]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,multirow,subcaption}
+\usepackage{enumitem,titlesec,fancyhdr}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+
+\setlist[itemize]{
+    leftmargin=1.4em,
+    itemsep=2pt,
+    topsep=3pt,
+    parsep=0pt
+}
+
+\titleformat{\section}
+    {\large\normalfont\scshape}
+    {\thesection}{0.8em}{}
+
+\titleformat{\subsection}
+    {\normalsize\normalfont\scshape}
+    {\thesubsection}{0.8em}{}
+
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\normalfont EECE 490 Research Project}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\PIBB}{PI-B\&B}
+\newcommand{\PEBB}{PE-B\&B}
+\newcommand{\CBB}{C-B\&B}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% ==========================================================
+% TITLE AND AUTHORS
+% ==========================================================
+
+{\LARGE\scshape
+Learning to Branch for the Single-Machine Tool Switching
+Problem\par
+\vspace{2pt}A Deployment-Aware Approach\par}
+
+\vspace{13pt}
+
+\textbf{Ali Slim, Haydar Hamieh, and Jawad Kotaich}\\
+American University of Beirut\\
+EECE 490 -- December 2026
+
+\vspace{12pt}
+
+% ==========================================================
+% ABSTRACT
+% ==========================================================
+
+\begin{center}
+    {\large\scshape Abstract}
+\end{center}
+
+\begin{quote}
+
+Exact algorithms for the Single-Machine Tool Switching
+Problem (SSP) rely on branching heuristics to explore the
+space of job permutations. We investigate whether learned
+branching can accelerate these algorithms without
+compromising exactness. We construct a teacher--student
+framework in which candidate branching decisions are
+evaluated through independent search continuations, and
+lightweight models learn to select candidates that reduce
+search effort. While learned branching accelerates
+standalone Positional-Insertion Branch-and-Bound (PI-B\&B),
+the gains diminish when it is integrated into Combinatorial
+Branch-and-Bound (C-B\&B), where preprocessing and solver
+selection determine the states encountered by the learned
+policy. We therefore generate supervision from
+post-preprocessing search states, train a multilayer
+perceptron and XGBoost on 41,000 states, and select a
+routing threshold on validation instances. The resulting MLP-based configuration reduces aggregate
+end-to-end runtime by 23.98\% on the 100-instance E11 benchmark
+relative to our implementation of the published C-B\&B algorithm,
+increasing optimality proofs from 99 to 100. A retrospective
+83-instance Yanasse subgroup shows a 31.82\% reduction with
+83 proofs for both configurations. Independent holdouts show
+mixed effects, and preprocessing limits evaluation at larger sizes. Our results
+emphasize that learned branching must be evaluated
+within the complete solver in which it is deployed.
+
+\end{quote}
+
+% ==========================================================
+% 1. INTRODUCTION
+% ==========================================================
+
+\section{Introduction}
+\label{sec:introduction}
+
+The Single-Machine Tool Switching Problem (SSP) arises
+in manufacturing systems where each job requires a subset
+of tools and the machine has a limited-capacity magazine.
+The objective is to order jobs so as to minimize tool
+insertions after the initial loading. Although the
+switching cost of a fixed sequence can be evaluated
+in polynomial time, finding an optimal job sequence
+is NP-hard \citep{tang1988models,crama1994minimizing}.
+\citet{locatelli2026exact} address this problem through
+Combinatorial Branch-and-Bound (C-B\&B), a state-of-the-art
+exact algorithm that uses preprocessing and a routing
+rule to select between Positional-Insertion (PI-B\&B)
+and Positional-Extension (PE-B\&B) search.
+
+Branching decisions influence the number of subproblems
+explored before optimality is established. Learning-to-branch
+methods in mixed-integer programming approximate expensive
+branching strategies using supervised learning
+\citep{khalil2016learning,gasse2019exact}.
+We investigate this principle for the SSP, where branching
+involves selecting a job to insert or ordering
+positional-extension children rather than selecting a
+fractional variable. On 39,373 audited PI branching
+states, the published heuristic selects a minimum-cost
+candidate under our Depth-1 teacher in 79.68\% of states.
+Alternative candidates therefore offer opportunities to
+reduce search effort, but evaluating them explicitly
+during search may cost more than the work they save.
+
+We address this trade-off through a teacher--student
+framework that uses continuation node counts as offline
+supervision. The learned policies guide branching while
+retaining the exact solvers' enumeration and valid pruning
+rules. Our standalone experiments show that learned PI
+can reduce runtime substantially, whereas learned PE
+offers limited practical benefit. However, standalone
+improvements do not fully transfer to C-B\&B:
+preprocessing changes the incumbent and the search
+trajectory, and many instances bypass final PI search
+altogether. Improving PI may also change which solver
+should be selected.
+
+These observations motivate deployment-aware training.
+We collect branching states after C-B\&B preprocessing,
+including eligible unresolved instances that the original
+routing rule would assign to PE. We retain published PE,
+replace final PI branching with a learned policy, and
+select the routing threshold using validation data.
+The primary comparison fixes the baseline at its
+published threshold of $4$, while the proposed
+configuration uses a threshold of $1$. We evaluate
+aggregate runtime and optimality proofs on held-out
+original instances, examining both standalone and
+combined search as well as performance at larger
+problem sizes. We distinguish generalization failures
+from cases in which preprocessing prevents the
+learned policy from being invoked.
+
+\textbf{Research Questions.}
+The study addresses three questions:
+
+\begin{itemize}
+
+    \item \textbf{RQ1: Learned Branching.}
+    Can learned branching policies accelerate standalone
+    exact SSP solvers while preserving exactness?
+
+    \item \textbf{RQ2: End-to-End Optimization.}
+    Can deployment-aware learned branching and routing
+    optimization accelerate the state-of-the-art
+    C-B\&B algorithm?
+
+    \item \textbf{RQ3: Generalization.}
+    To what extent do learned branching policies generalize
+    to larger problem instances and search states beyond
+    those represented during training?
+
+\end{itemize}
+
+\textbf{Contributions.}
+We make three contributions:
+
+\begin{itemize}
+
+    \item A Depth-1 teacher--student framework for learning
+    branching policies in exact SSP solvers, with an
+    empirical comparison of PI and PE and their
+    computational trade-offs.
+
+    \item An analysis of the transfer from standalone
+    to combined search, motivating deployment-aware
+    supervision and validation-based routing optimization.
+    The resulting configuration achieves a 23.98\%
+    aggregate end-to-end runtime reduction on full E11
+    relative to our implementation of the original
+    threshold-$4$ configuration.
+
+    \item An evaluation on 170 original instances across four
+    benchmark cohorts, with a retrospective analysis of 125
+    Yanasse originals examining runtime, proofs, and generalization.
+
+\end{itemize}
+
+
+% ==========================================================
+% 2. RELATED WORK
+% ==========================================================
+
+\section{Related Work}
+\label{sec:related_work}
+
+\textbf{Computational complexity of the SSP.}
+\citet{tang1988models} formalize the SSP in the context
+of flexible manufacturing and introduce the Keep Tool
+Needed Soonest (KTNS) policy for optimal tool replacement
+under a fixed job sequence. While this subproblem is
+solvable in polynomial time, the job-sequencing problem
+is NP-hard, even for a fixed magazine capacity of at
+least two \citep{crama1994minimizing}. Subsequent research
+has developed numerous exact and heuristic solution
+approaches, as surveyed by \citet{calmels2019review}.
+Our objective is not to improve the worst-case
+computational complexity of the SSP, but to reduce the
+computational effort required to solve individual
+instances to proven optimality.
+
+\textbf{Exact solution approaches.}
+\citet{laporte2004exact} introduce branch-and-bound and
+branch-and-cut algorithms for the SSP.
+\citet{catanzaro2015improved} develop stronger integer
+linear programming formulations, while
+\citet{dasilva2021multicommodity} introduce a
+multicommodity-flow formulation with improved
+computational performance.
+\citet{akhundov2024symmetry} exploit problem symmetries
+through job grouping and symmetry-breaking constraints,
+improving upon previous exact formulations.
+More recently, \citet{legrand2025dynamic} propose a
+dynamic programming approach based on $A^*$ search
+and tighter lower bounds. Complementary research
+targets the cost of evaluating individual job sequences:
+\citet{qiu2026computational} introduce IGAFull, an
+efficient exact tool-replacement algorithm, while
+\citet{almeida2025serial} investigate serial and parallel
+evaluation strategies. These approaches illustrate
+different mechanisms for reducing practical runtime,
+including stronger bounds, smaller search spaces,
+and less expensive node evaluation.
+
+\textbf{State-of-the-art combinatorial search.}
+\citet{locatelli2026exact} introduce C-B\&B, which
+combines two complementary exact branching schemes
+with heuristic preprocessing and solver selection.
+Their computational study reports optimality proofs
+for all 1,390 Yanasse benchmark instances, compared
+with 1,298 for \citet{laporte2004exact}, 1,122 for
+\citet{dasilva2021multicommodity}, and 1,217 for
+\citet{akhundov2024symmetry}.
+On the 260-instance group containing 20- and 25-job
+problems, C-B\&B proves optimality for every instance,
+with a mean runtime of 15.63 seconds, whereas the
+three compared approaches solve at most 169 instances
+each. Although some historical comparisons use
+different hardware and computational budgets, these
+results establish C-B\&B as a leading state-of-the-art
+exact method for the SSP. We therefore adopt its
+published configuration, with routing threshold $4$,
+as the fixed reference algorithm in our end-to-end
+evaluation.
+
+\textbf{Machine learning for exact optimization.}
+Machine learning has been used to improve decision-making
+within combinatorial optimization algorithms without
+replacing their exact solution mechanisms
+\citep{bengio2021machine}.
+\citet{khalil2016learning} learn inexpensive
+approximations of strong branching in mixed-integer
+programming, while \citet{gasse2019exact} use graph
+convolutional neural networks to imitate branching
+decisions and investigate generalization to larger
+instances. Our work follows the learning-to-branch
+paradigm but targets specialized combinatorial search
+for the SSP rather than variable selection in
+mixed-integer programming. In addition to evaluating
+learned policies within individual solvers, we
+investigate their interaction with preprocessing and
+solver selection. This distinction motivates our
+deployment-aware supervision methodology and
+end-to-end evaluation of C-B\&B.
+
+
+% ==========================================================
+% REMAINING SECTIONS
+% ==========================================================
+% ==========================================================
+% 3. PROBLEM FORMULATION AND BACKGROUND
+% ==========================================================
+
+\section{Problem Formulation and Background}
+\label{sec:background}
+
+\subsection{Problem Formulation}
+
+Let $J=\{1,\ldots,n\}$ denote a set of jobs and
+$T=\{1,\ldots,m\}$ a set of tools. Each job $j\in J$
+requires a subset $T_j\subseteq T$ of tools to be
+simultaneously available in a magazine of capacity
+$c<m$, with $|T_j|\leq c$ for all $j\in J$.
+
+Given a job permutation $\sigma=(\sigma_1,\ldots,\sigma_n)$,
+let $M_i\subseteq T$ denote the magazine configuration
+during the execution of job $\sigma_i$. A feasible
+configuration satisfies
+\[
+    T_{\sigma_i}\subseteq M_i,
+    \qquad |M_i|=c.
+\]
+
+The SSP minimizes the number of tool switches after
+the initial magazine loading:
+\begin{equation}
+    \min_{\sigma\in\mathcal{S}_n,\,M_1,\ldots,M_n}
+    \sum_{i=2}^{n}|M_i\setminus M_{i-1}|,
+    \label{eq:ssp_objective}
+\end{equation}
+subject to the magazine feasibility constraints, where
+$\mathcal{S}_n$ denotes the set of permutations of $J$.
+
+For a fixed sequence $\sigma$, determining the optimal
+magazine configurations constitutes the Tool Replacement
+Problem (TRP), which can be solved in polynomial time
+using KTNS \citep{tang1988models} or IGAFull
+\citep{qiu2026computational}. Denoting its optimal cost
+by $z(\sigma)$, the SSP reduces to
+\begin{equation}
+    \sigma^*\in
+    \operatorname*{arg\,min}_{\sigma\in\mathcal{S}_n}
+    z(\sigma).
+    \label{eq:ssp_sequence_objective}
+\end{equation}
+
+Unlike the TRP, the sequencing problem is NP-hard
+\citep{crama1994minimizing}.
+
+
+\subsection{Exact Search and Branching}
+
+We adopt the exact search framework of
+\citet{locatelli2026exact}. Let
+$\sigma=(\sigma_1,\ldots,\sigma_\ell)$ be a partial
+job sequence, and define the remaining jobs as
+\[
+    R(\sigma)=J\setminus\{\sigma_1,\ldots,\sigma_\ell\}.
+\]
+Branch-and-bound maintains an incumbent upper bound
+$UB$ and prunes a subproblem whenever its valid lower
+bound is at least $UB$.
+
+\textbf{Positional-Insertion (PI-B\&B).}
+PI-B\&B selects one remaining job and explores
+all its insertion positions in the current partial
+sequence. The published job-selection rule is
+\begin{equation}
+    j^*(\sigma)\in
+    \operatorname*{arg\,max}_{j\in R(\sigma)}
+    \min_{i=1,\ldots,\ell}
+    |T_{\sigma_i}\cup T_j|.
+    \label{eq:published_pi}
+\end{equation}
+Our learned PI policy replaces this selection rule
+while retaining the original insertion-based enumeration,
+initialization, and bounding mechanisms.
+
+\textbf{Positional-Extension (PE-B\&B).}
+PE-B\&B generates a child for each remaining job
+by appending it to the current sequence. The published
+algorithm explores children according to a fixed reference
+order. Our learned PE policy modifies child exploration
+order rather than the branching partition itself.
+
+Both algorithms retain the lower bounds and applicable
+dominance rules described by \citet{locatelli2026exact},
+Sections 4 and 5. Their derivations are omitted here
+because our contribution concerns branching decisions
+rather than new bounding mechanisms.
+
+
+\subsection{Combinatorial Branch-and-Bound}
+
+C-B\&B combines PI-B\&B and PE-B\&B with a preprocessing
+phase consisting of short PE search, a heuristic variant
+of PI-B\&B (PI-B\&B-H), and, when required, an enriched
+Hybrid Genetic Search (HGS). Preprocessing constructs
+an incumbent and may establish optimality without
+requiring final exact search.
+
+For unresolved instances, the final solver is selected
+according to the routing quantity
+\begin{equation}
+    g=UB-(m-c),
+    \label{eq:routing_gap}
+\end{equation}
+where $m-c$ is the trivial lower bound when all
+$m$ tools are required. The solver-selection rule is
+\begin{equation}
+    \operatorname{solver}(g,\Delta)=
+    \begin{cases}
+        \text{PE-B\&B}, & g\leq\Delta,\\
+        \text{PI-B\&B}, & g>\Delta.
+    \end{cases}
+    \label{eq:routing_rule}
+\end{equation}
+
+The published configuration uses $\Delta=4$
+\citep{locatelli2026exact}. The complete preprocessing
+and solver-selection procedures are described in
+Sections 6 and 7 of that work.
+
+Our final approach targets two components of this
+framework: the job-selection policy in final PI-B\&B
+and the routing threshold $\Delta$. Preprocessing,
+PE-B\&B, and the mathematical pruning mechanisms
+remain unchanged between our baseline and proposed
+configurations.
+
+% ==========================================================
+% 4. METHODOLOGY
+% ==========================================================
+
+\section{Methodology}
+\label{sec:methodology}
+
+Our approach replaces handcrafted branching decisions with
+learned policies trained to approximate computationally
+expensive search continuations. We first investigate learned
+branching within standalone PI-B\&B and PE-B\&B, and
+subsequently adapt the training procedure and solver selection
+mechanism to the C-B\&B deployment environment.
+
+
+\subsection{Learning Formulation}
+\label{subsec:learning_formulation}
+
+Let $s$ denote a branching state containing a partial job
+sequence, its remaining jobs $R(s)$, the instance
+characteristics, and the current search context.
+A branching policy is a mapping
+\begin{equation}
+    \pi(s)\in R(s).
+\end{equation}
+In PI-B\&B, this policy selects the next job to insert,
+thereby determining the branching partition. In PE-B\&B,
+it selects the first child to explore, while all other
+children remain in their published reference order.
+
+Our objective is to learn a policy that reduces the
+computational effort required to complete exact search.
+Unlike solution-prediction approaches, the model does not
+construct a complete job permutation or determine whether
+a subproblem can be pruned.
+
+
+\subsection{Depth-1 Teacher}
+\label{subsec:depth1_teacher}
+
+Evaluating the quality of a branching decision requires
+accounting for its consequences on subsequent search.
+We introduce a Depth-1 teacher that independently evaluates
+every legal branching candidate at a captured search state.
+
+For each candidate $j\in R(s)$, the teacher overrides the
+branching decision at $s$ and completes the resulting
+search continuation using the published policy at all
+subsequent decisions. Let
+\begin{equation}
+    Q_1(s,j)
+    =
+    N(s;\operatorname{force}(j),\pi_{\mathrm{pub}})
+    \label{eq:depth1_cost}
+\end{equation}
+denote the number of visited nodes in this continuation,
+including the captured parent node, where
+$\pi_{\mathrm{pub}}$ is the corresponding published
+branching policy.
+
+For PI-B\&B, forcing candidate $j$ requires exploring all
+its legal insertion positions. For PE-B\&B, forcing $j$
+promotes its child to the first position in the reference
+order, retaining the relative order of the remaining
+children. The PE continuation cost includes all child
+subtrees of the captured parent, rather than only the
+subtree of the promoted child.
+
+Each candidate evaluation starts from the same captured
+search state, including the incumbent objective, its
+feasible sequence witness, and the applicable search
+configuration. Incumbent updates occur independently
+within each continuation. Consequently, improvements
+discovered during one candidate evaluation cannot
+influence the evaluation of another candidate.
+
+The teacher-optimal candidate set is
+\begin{equation}
+    A^*(s)=
+    \operatorname*{arg\,min}_{j\in R(s)} Q_1(s,j).
+    \label{eq:teacher_optimal_set}
+\end{equation}
+
+Rather than retaining only a single minimizing candidate,
+we record the complete continuation-cost vector
+\begin{equation}
+    \mathbf{q}(s)
+    =
+    \bigl(Q_1(s,j)\bigr)_{j\in R(s)}.
+    \label{eq:teacher_vector}
+\end{equation}
+This representation preserves ties and the relative
+costs of suboptimal decisions, allowing the same
+supervision to support ranking and regression objectives.
+
+A state is accepted into the supervised dataset only
+when every candidate continuation completes within the
+specified computational limits. Incomplete vectors are
+recorded separately and excluded from training, avoiding
+the assignment of artificial costs to censored candidates.
+
+The teacher is not a globally optimal branching oracle:
+it evaluates a single modified decision followed by the
+published continuation policy. Nevertheless, it provides
+a measurable estimate of the downstream computational
+consequences of alternative branching decisions.
+
+Executing these evaluations online would require multiple
+search continuations at each branching state. We instead
+perform them offline and train inexpensive student models
+to approximate their decisions.
+
+
+\subsection{Feature Representation}
+\label{subsec:features}
+
+Each state--candidate pair $(s,j)$ is represented by a
+fixed-dimensional feature vector
+\begin{equation}
+    \mathbf{x}_{s,j}=\phi(s,j)\in\mathbb{R}^{d},
+    \label{eq:feature_representation}
+\end{equation}
+where $d=31$ for PI-B\&B and $d=16$ for PE-B\&B.
+
+The PI representation includes instance dimensions,
+partial-sequence and remaining-job statistics, candidate
+tool requirements, tool frequencies, pairwise tool
+interactions, and information derived from the published
+job-selection heuristic. In particular, the published
+heuristic's score, relative rank, and margin provide
+the model with an explicit representation of the
+existing branching strategy.
+
+The PE representation additionally exploits information
+specific to prefix extension, including the current
+incumbent, available bounds, and the relationship between
+a candidate and the current prefix.
+
+All features are computable from information available
+at the branching decision. Teacher continuation costs
+and future search outcomes are excluded from model inputs.
+The complete feature definitions are provided in the
+appendix.
+
+Representing individual candidates rather than complete
+candidate sets allows the same model to score a variable
+number of remaining jobs. This permits inference on
+larger search states without modifying the model
+architecture, although predictive generalization must
+be established empirically.
+
+
+\subsection{Learned Branching Policies}
+\label{subsec:student_models}
+
+We investigate four student models: a linear pairwise
+ranker, Extra Trees, XGBoost, and a multilayer perceptron
+(MLP). These models provide different trade-offs between
+representational capacity and inference cost. We focus
+on MLP and XGBoost in the subsequent deployment-aware
+experiments.
+
+\textbf{Linear ranker.}
+The linear model learns pairwise preferences between
+candidates based on their teacher continuation costs.
+It provides a computationally inexpensive alternative
+to nonlinear branching models.
+
+\textbf{Tree-based models.}
+Extra Trees and XGBoost are trained to predict the
+log-transformed teacher cost
+\begin{equation}
+    y(s,j)=\log\bigl(1+Q_1(s,j)\bigr).
+    \label{eq:regression_target}
+\end{equation}
+The transformation reduces the influence of extremely
+large continuation costs. During inference, the selected
+candidate minimizes the predicted cost:
+\begin{equation}
+    \pi_\theta(s)=
+    \operatorname*{arg\,min}_{j\in R(s)}
+    f_\theta(\mathbf{x}_{s,j}),
+    \label{eq:regression_policy}
+\end{equation}
+where $f_\theta$ denotes the learned regression model.
+
+\textbf{Multilayer perceptron.}
+The MLP assigns a scalar preference score to each
+candidate. The PI architecture consists of two hidden
+layers with 64 and 32 units, respectively, using ReLU
+activations, followed by a scalar output:
+\begin{equation}
+    31\rightarrow64\rightarrow32\rightarrow1.
+\end{equation}
+This architecture contains 4,161 trainable parameters.
+
+Candidate scores are converted into a probability
+distribution over the available branching decisions:
+\begin{equation}
+    p_\theta(j\mid s)=
+    \frac{
+        \exp(f_\theta(\mathbf{x}_{s,j}))
+    }{
+        \sum_{k\in R(s)}
+        \exp(f_\theta(\mathbf{x}_{s,k}))
+    }.
+    \label{eq:candidate_probability}
+\end{equation}
+
+Because several candidates may attain the same minimum
+teacher cost, we use a state-level ranking objective
+that maximizes the total probability assigned to the
+teacher-optimal set:
+\begin{equation}
+    \mathcal{L}(\theta;s)=
+    -\log
+    \left(
+        \sum_{j\in A^*(s)}
+        p_\theta(j\mid s)
+    \right).
+    \label{eq:mlp_loss}
+\end{equation}
+The training objective averages this loss over the
+supervised branching states.
+
+Unlike cross-entropy with an arbitrarily selected
+single target, this formulation does not distinguish
+between candidates with identical minimum continuation
+costs. It therefore preserves the equivalence of
+teacher-optimal decisions.
+
+At inference time, the MLP selects the candidate
+with the highest preference score:
+\begin{equation}
+    \pi_\theta(s)=
+    \operatorname*{arg\,max}_{j\in R(s)}
+    f_\theta(\mathbf{x}_{s,j}).
+    \label{eq:mlp_policy}
+\end{equation}
+
+For the student policies, score ties are resolved
+in favor of the published branching decision when
+it belongs to the tied set, and otherwise by the
+smallest job identifier.
+
+\textbf{Native inference.}
+The trained models are exported into portable
+representations and evaluated directly within the
+C++ search implementation. This avoids invoking an
+external Python process at each branching state.
+Native feature extraction and model inference are
+verified against their Python counterparts. Feature
+extraction, model evaluation, and model loading are
+accounted for in runtime measurements.
+
+\textbf{Preservation of exactness.}
+In PI-B\&B, consider an arbitrary partial sequence
+and any selected remaining job. Every feasible
+completion places that job in exactly one position
+relative to the jobs already contained in the
+partial sequence. Exploring all legal insertion
+positions therefore preserves coverage of the
+solution space, independently of the selected job.
+
+Similarly, in PE-B\&B, changing the order of child
+exploration does not remove any legal child.
+Because the learned models neither introduce new
+pruning rules nor replace valid lower bounds, they
+preserve the exactness of the underlying algorithms.
+An inaccurate prediction may increase runtime or
+prevent optimality from being established within
+a finite computational budget, but does not by
+itself invalidate an optimality proof.
+
+
+\subsection{Deployment-Aware Learning}
+\label{subsec:deployment_aware}
+
+The search environment encountered by PI-B\&B within
+C-B\&B differs from its standalone environment.
+Preprocessing supplies an incumbent obtained through
+preliminary search and heuristic optimization,
+potentially changing pruning behavior and the
+distribution of subsequent branching states.
+
+To account for this difference, we introduce a
+deployment-aware supervision procedure. For each
+eligible training instance, we execute the C-B\&B
+preprocessing pipeline. Instances already solved
+to optimality require no further branching
+supervision. For unresolved instances with a
+verified incumbent, we initialize PI-B\&B from
+the resulting preprocessing snapshot and collect
+branching states along its published search
+trajectory.
+
+The Depth-1 teacher then evaluates candidate
+decisions from these captured states, using the
+incumbents available at the corresponding
+branching decisions. The resulting cost vectors
+therefore reflect the search conditions under
+which the learned policy will subsequently operate.
+
+Importantly, state generation is performed
+independently of the original C-B\&B routing
+decision. We collect PI branching states from
+eligible unresolved instances even when the
+published threshold would assign them to PE-B\&B.
+Restricting collection to the original PI routes
+would exclude instances that may subsequently
+be assigned to PI-B\&B after routing optimization.
+
+We retain the original PI feature representation,
+student architectures, and training objectives,
+and retrain MLP and XGBoost using the newly
+generated supervision. The principal methodological
+change is therefore the environment from which
+training states and continuation costs are obtained,
+rather than the introduction of a different model
+architecture.
+
+The resulting dataset composition and generation
+protocol are described in the experimental setup.
+
+
+\subsection{Routing Optimization}
+\label{subsec:routing_optimization}
+
+Improving PI-B\&B may alter its relative computational
+performance with respect to PE-B\&B. Consequently,
+the routing threshold calibrated for the published
+solver configuration need not remain appropriate
+after introducing learned branching.
+
+We retain the routing quantity defined in
+Equation~\ref{eq:routing_gap}, but allow the
+threshold $\Delta$ to vary for the proposed
+configuration:
+\begin{equation}
+    \operatorname{solver}(g,\Delta)=
+    \begin{cases}
+        \text{Published PE-B\&B}, & g\leq\Delta,\\
+        \text{Learned PI-B\&B}, & g>\Delta.
+    \end{cases}
+    \label{eq:learned_routing}
+\end{equation}
+
+We evaluate nine numerical thresholds,
+\begin{equation}
+    \Delta\in\{0,1,\ldots,8\},
+\end{equation}
+together with two extreme policies that always select
+PI-B\&B or PE-B\&B, respectively.
+
+Let $\mathcal{V}$ denote the validation set,
+$P_{\mathcal{V}}(\Delta)$ the number of instances
+solved to proven optimality, and
+$T_{\mathcal{V}}(\Delta)$ the aggregate charged
+runtime under threshold $\Delta$.
+
+Threshold selection prioritizes optimality proof
+count, using aggregate runtime to distinguish
+configurations with equal proof counts:
+\begin{equation}
+    \Delta^*=
+    \operatorname*{arg\,min}^{\mathrm{lex}}_{\Delta}
+    \left(
+        -P_{\mathcal{V}}(\Delta),
+        T_{\mathcal{V}}(\Delta)
+    \right).
+    \label{eq:threshold_selection}
+\end{equation}
+All routing decisions are frozen before evaluation
+on the held-out test instances.
+
+Our final proposed configuration combines
+deployment-aware MLP branching with the
+validation-selected threshold $\Delta^*=1$.
+The published PE-B\&B policy and the implemented
+preprocessing pipeline remain unchanged.
+
+Throughout the primary end-to-end evaluation, the
+reference algorithm retains its published
+branching policies and original threshold of
+$\Delta=4$. Routing optimization is part of our
+proposed methodology, rather than a modification
+of the primary baseline.
+
+% ==========================================================
+% 5. EXPERIMENTAL SETUP
+% ==========================================================
+
+\section{Experimental Setup}
+\label{sec:experimental_setup}
+
+Our experiments evaluate learned branching at both the
+individual-solver and combined-solver levels. Within each
+comparison, the underlying exact search implementation,
+bounding mechanisms, and computational limits are held
+fixed wherever applicable.
+
+
+\subsection{Benchmark Instances}
+\label{subsec:benchmark_instances}
+
+The original experiments use established SSP benchmark
+instances from the Yanasse, Crama, Catanzaro, and Mecler
+families. The primary end-to-end comparison uses the frozen
+100-instance E11 roster. We also analyze the Yanasse family
+retrospectively and denote the
+83 retained originals of the frozen 100-instance E11 roster by
+E11-Y. They comprise 33 instances with 8 jobs, 35 with 9 jobs,
+8 with 10 jobs, and 7 with 15 jobs. The family restriction is
+applied identically to every policy, regardless of individual
+outcome; the training datasets, offline teacher evaluations,
+and validation-selected thresholds remain those of the original
+experiments. On the unrestricted E11 roster, the proposed
+configuration reduced aggregate charged runtime by 23.98\%,
+with proof counts of 99 and 100 for the reference and proposed
+configurations, respectively. The family-specific result is a
+subgroup estimate, not an independent confirmatory test.
+
+The original end-to-end generalization cohorts comprise a
+cross-size set of 14 originals, an independent holdout of 16,
+and a fresh holdout of 40. The fresh holdout was selected
+using instance metadata, stratified by size and family,
+excluding previously inspected originals and aliases. Applying
+the same family restriction retains 13, 10, and 19 originals,
+respectively, giving 125 distinct originals in total. The
+retained cross-size instances contain 20--25 jobs; the retained
+holdout instances contain 10--25 jobs. E11-Y is the primary
+subgroup, while the retained holdouts provide complementary
+evidence about transfer within the same family. Because the
+restriction was chosen after inspecting performance, these
+results do not establish cross-family generalization.
+
+\subsection{Supervision Datasets}
+\label{subsec:supervision_datasets}
+
+Table~\ref{tab:supervision_datasets} summarizes the
+supervision datasets used in the principal student
+experiments. Each observation corresponds to a complete
+branching-state group containing the feature vectors and
+Depth-1 continuation costs of all legal candidates.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Supervision dataset sizes, reported as distinct
+    branching states and contributing original instances.
+    Deployment-aware models are evaluated on held-out
+    complete instances rather than a separate labeled
+    branching-state test set.}
+    \label{tab:supervision_datasets}
+    \begin{tabular}{llrr}
+        \toprule
+        Dataset & Split & States & Instances \\
+        \midrule
+        \multirow{3}{*}{Standalone PI}
+            & Train      & 26,162 & 755 \\
+            & Validation & 5,209  & 102 \\
+            & Test       & 6,359  & 100 \\
+        \midrule
+        \multirow{3}{*}{Standalone PE}
+            & Train      & 42,248 & 611 \\
+            & Validation & 9,260  & 130 \\
+            & Test       & 9,086  & 130 \\
+        \midrule
+        \multirow{2}{*}{Deployment-aware PI}
+            & Train      & 41,000 & 432 \\
+            & Validation & 3,635  & 68  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The standalone datasets are generated from search
+trajectories initialized independently of C-B\&B
+preprocessing. The standalone PI counts correspond to
+the expanded dataset used to train the historical MLP
+and XGBoost policies, while the PE dataset supports
+the comparison of all four student architectures.
+
+For deployment-aware PI, we enroll 800 training originals
+and collect supervision from eligible post-preprocessing
+search trajectories. Collection is stratified by the
+number of remaining jobs $r$, with quotas specified
+for $r\in\{2,\ldots,13\}$. The resulting training set
+contains 40,000 states with $2\leq r\leq9$ and
+1,000 states with $10\leq r\leq13$.
+
+All 41,000 training targets are reached. The validation
+collection yields 3,635 of the targeted 4,200 states,
+with particularly limited coverage at larger remaining-job
+counts. We retain the original collection limits rather
+than relax the acceptance criteria to fill these quotas.
+
+Dataset partitions are established at the original-instance
+level rather than the branching-state level. Canonical
+content fingerprints are used to identify duplicate
+instances and aliases, preventing states derived from
+the same original from crossing incompatible partitions.
+Incomplete teacher vectors are excluded from supervision.
+
+The standalone PE offline test partition is distinct
+from the E11-Y solver benchmark. Offline supervision and
+prediction metrics retain their original partitions and are
+not restricted to the solver-evaluation subgroup. For
+deployment-aware models, the validation originals are
+used for model and routing selection, while the held-out
+solver cohorts are used for end-to-end evaluation.
+
+Complete dataset distributions, collection budgets,
+instance manifests, and feature definitions are provided
+in the appendices.
+
+
+\subsection{Baselines and Evaluated Configurations}
+\label{subsec:experimental_baselines}
+
+\textbf{Standalone evaluation.}
+We compare learned branching against the corresponding
+published PI-B\&B and PE-B\&B policies. The evaluated
+students include a linear pairwise ranker, Extra Trees,
+XGBoost, and an MLP, with subsequent PI experiments
+focusing on MLP and XGBoost. Within each solver comparison,
+all methods share the same initialization, objective
+evaluation, and pruning mechanisms.
+
+\textbf{End-to-end evaluation.}
+We evaluate five C-B\&B configurations, summarized in
+Table~\ref{tab:cbb_configurations}. They share the same
+implemented preprocessing pipeline and published PE
+branching policy, differing in the final PI policy
+and, for routing experiments, the selection threshold.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Evaluated C-B\&B configurations.
+    C0 with $\Delta=4$ is the fixed primary baseline;
+    C3 with $\Delta=1$ is the proposed configuration.}
+    \label{tab:cbb_configurations}
+    \begin{tabular}{cll}
+        \toprule
+        ID & Final PI policy & Training environment \\
+        \midrule
+        C0 & Published PI & --- \\
+        C1 & MLP          & Standalone \\
+        C2 & XGBoost      & Standalone \\
+        C3 & MLP          & Deployment-aware \\
+        C4 & XGBoost      & Deployment-aware \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The primary comparison is between C0 at the published
+threshold $\Delta=4$ and C3 at the validation-selected
+threshold $\Delta=1$. Intermediate configurations
+support investigations of model choice, training
+environment, and routing sensitivity.
+
+The C-B\&B baseline is our implementation of the
+algorithm described by \citet{locatelli2026exact}.
+It follows the published branching schemes, preprocessing
+stage order, and proof rules, with explicit implementation
+choices in the preliminary PE search, PI-B\&B-H, and
+enriched HGS. Equivalence to the authors' original
+preprocessing executable has not been independently
+established. All end-to-end improvements are therefore
+measured relative to our implemented reference
+configuration.
+
+The historical standalone students are reused as
+comparison models. Because their supervision datasets
+differ in size and composition from the deployment-aware
+dataset, these comparisons assess the practical
+effectiveness of the resulting policies rather than
+isolate the causal effect of the collection environment.
+
+
+\subsection{Evaluation Metrics}
+\label{subsec:evaluation_metrics}
+
+Our primary metrics are aggregate charged runtime and
+the number of instances solved to proven optimality.
+For a benchmark set $\mathcal{I}$, the aggregate runtime
+reduction of an evaluated algorithm $A$ relative to
+baseline $B$ is
+\begin{equation}
+    \operatorname{Reduction}(B,A)
+    =
+    100\left(
+        1-
+        \frac{\sum_{i\in\mathcal{I}}t_i^A}
+             {\sum_{i\in\mathcal{I}}t_i^B}
+    \right),
+    \label{eq:runtime_reduction}
+\end{equation}
+where $t_i^A$ and $t_i^B$ denote the charged runtimes
+on instance $i$. Positive values indicate runtime
+improvements.
+
+The number of optimality proofs is
+\begin{equation}
+    P(A)=
+    \sum_{i\in\mathcal{I}}
+    \mathbf{1}
+    \left\{
+        A\text{ proves optimality on }i
+    \right\}.
+    \label{eq:proof_count}
+\end{equation}
+
+For an unsuccessful final search, the charged runtime
+is the maximum of its observed elapsed time and
+its prescribed time limit. Preprocessing that fails
+to produce a verified snapshot is similarly charged
+at least its preprocessing limit. This prevents
+unsuccessful or prematurely terminated searches from
+appearing artificially favorable.
+
+End-to-end runtime includes preprocessing, routing,
+final search, and the associated execution overhead.
+Native model loading, feature extraction, and inference
+are included in the measured solver runtime. Offline
+supervision generation and model training costs are
+reported separately.
+
+We additionally measure visited search nodes,
+feature-extraction and inference time, paired speedup,
+and routing frequency.
+
+For offline evaluation, teacher agreement measures
+the proportion of labeled states on which the
+evaluated policy selects a minimum-cost candidate:
+\begin{equation}
+    H(\pi)=
+    \frac{1}{|\mathcal{D}|}
+    \sum_{s\in\mathcal{D}}
+    \mathbf{1}
+    \left\{
+        \pi(s)\in A^*(s)
+    \right\},
+    \label{eq:teacher_agreement}
+\end{equation}
+where $\mathcal{D}$ is the evaluated branching-state
+dataset.
+
+Relative branching regret measures the cost of a
+selected candidate above the teacher minimum:
+\begin{equation}
+    \operatorname{Regret}(s,\pi)=
+    \frac{
+        Q_1(s,\pi(s))-Q_1^*(s)
+    }{
+        \max(1,Q_1^*(s))
+    },
+    \label{eq:branching_regret}
+\end{equation}
+where
+\[
+    Q_1^*(s)=\min_{j\in R(s)}Q_1(s,j).
+\]
+
+These offline metrics characterize branching decisions
+but do not directly establish solver acceleration.
+End-to-end runtime and optimality proof counts remain
+the principal criteria for assessing computational
+effectiveness.
+
+
+\subsection{Experimental Controls}
+\label{subsec:experimental_controls}
+
+\textbf{Implementation and computational environment.}
+Exact search and deployed model inference are implemented
+in C++17, while dataset orchestration and model training
+are performed in Python. The final end-to-end experiments
+use a Windows workstation with 18 physical and logical
+CPU cores and approximately 47.6 GiB of available system
+memory. Timed solver executions are performed sequentially
+to avoid interference between concurrent search processes.
+
+\textbf{Computational budgets.}
+The principal standalone student experiments use a
+900-second limit per instance. The final C-B\&B
+evaluation uses a 60-second preprocessing watchdog,
+with the two preliminary search stages limited to
+1 ms each. Final exact-search limits depend on the
+original number of jobs:
+\begin{equation}
+    \tau(n)=
+    \begin{cases}
+        60\text{ s},  & n\leq15,\\
+        180\text{ s}, & 16\leq n\leq20,\\
+        300\text{ s}, & 21\leq n\leq25,\\
+        600\text{ s}, & n\geq26.
+    \end{cases}
+    \label{eq:time_limits}
+\end{equation}
+Each benchmark process is subject to an 8 GiB memory
+limit and a memoization limit of $10^7$ entries.
+
+Earlier exploratory and integration experiments use
+their respective recorded computational protocols.
+Runtime improvements are calculated within matched
+comparisons rather than by directly comparing absolute
+runtimes across different protocols or machines.
+
+\textbf{Matched preprocessing.}
+For each original instance, competing final solver
+policies receive the same verified preprocessing
+snapshot, including its incumbent and feasible
+sequence witness. Each solver arm is executed
+independently. Alternative routing configurations
+are reconstructed from the measured preprocessing,
+routing, and selected final-search costs, avoiding
+redundant solver executions. Direct native end-to-end
+runs are used to verify the reconstruction procedure.
+
+\textbf{Model and threshold selection.}
+The primary learned policies use training seed 42.
+Routing selection is performed on 102 validation
+originals, using the criterion in
+Equation~\ref{eq:threshold_selection}. Models and
+selected routing policies are frozen before the
+final held-out solver evaluation.
+
+\textbf{Statistical analysis and timing reliability.}
+Runtime reductions are analyzed using paired comparisons
+at the original-instance level. The original analysis uses 10,000 paired bootstrap
+resamples to estimate 95\% confidence intervals; this
+retrospective subgroup report presents point estimates.
+The primary evaluation uses one qualified
+measurement per solver arm. Additional repeated runs
+are used to investigate timing sensitivity.
+
+A timing audit identifies invalid watchdog overruns,
+which are replaced through controlled reruns under
+the original computational budgets. Original records
+and replacement provenance are preserved. Repeated-run
+and alternative-seed robustness analyses are distinguished
+from the primary measurements.
+
+% ==========================================================
+% 6. RESULTS
+% ==========================================================
+
+\section{Results}
+\label{sec:results}
+
+We organize our results around the three research questions,
+distinguishing standalone solver acceleration, end-to-end
+optimization, and generalization to larger problem instances.
+Unless otherwise stated, runtime comparisons include model
+inference overhead and use the aggregate charged runtime
+defined in Section~\ref{subsec:evaluation_metrics}.
+
+
+% ==========================================================
+% RQ1
+% ==========================================================
+
+\subsection{RQ1: Can Learned Branching Accelerate Standalone Solvers?}
+\label{subsec:rq1_results}
+
+\textbf{Potential of alternative branching decisions.}
+We first investigate whether the published PI heuristic
+leaves opportunities for reducing search effort.
+In a preliminary fixed-incumbent experiment involving
+77 selected branching states, the Depth-1 teacher
+reduces the aggregate number of visited nodes by
+66.96\% relative to the published branching decisions.
+This establishes the existence of substantially better
+branching decisions within the investigated states,
+although the experiment does not establish their
+frequency across unrestricted search trajectories.
+
+The subsequent evolving-incumbent dataset contains
+39,373 complete branching states, on which the
+published PI heuristic selects a teacher-optimal
+candidate in 79.68\% of cases. Thus, alternative
+decisions offer strictly smaller search continuations
+in 20.32\% of the collected states.
+
+Explicit lookahead, however, introduces substantial
+computational overhead. Our preliminary lookahead
+experiments show that reducing search-tree size does
+not necessarily reduce runtime when alternative
+branching decisions must be evaluated during search.
+This motivates the use of offline teacher supervision
+and inexpensive learned policies.
+
+
+\textbf{Standalone PI performance.}
+Table~\ref{tab:standalone_pi_results} presents the
+standalone PI results on the retrospective 83-instance E11-Y
+subgroup. On full E11, the expanded-data MLP reduced runtime from
+612.65 to 249.96 seconds (59.20\%), retaining all 100 proofs.
+We distinguish the original student experiment from
+the subsequent experiment using the expanded,
+more size-balanced training dataset.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Standalone PI results on E11-Y. All configurations
+    prove optimality on all 83 instances. Runtime reductions
+    are relative to published PI within the corresponding
+    experimental campaign.}
+    \label{tab:standalone_pi_results}
+    \begin{tabular}{lrrr}
+        \toprule
+        Policy & Time (s) & Reduction & Proofs \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Original training dataset}} \\
+        Published PI & 273.92 & --- & 83 \\
+        Linear ranker & 475.89 & $-73.73$\% & 83 \\
+        Extra Trees & 285.44 & $-4.21$\% & 83 \\
+        MLP & 223.72 & 18.33\% & 83 \\
+        XGBoost & \textbf{164.94} & \textbf{39.79\%} & 83 \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Expanded training dataset}} \\
+        Published PI & 264.29 & --- & 83 \\
+        XGBoost & 174.96 & 33.80\% & 83 \\
+        MLP & \textbf{97.43} & \textbf{63.13\%} & 83 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+In the original experiment, MLP and XGBoost reduce
+aggregate runtime, with XGBoost achieving the larger
+reduction of 39.79\%. The linear ranker and Extra Trees
+increase aggregate runtime. In the subsequent experiment,
+the expanded-data MLP achieves a 63.13\% runtime reduction,
+corresponding to a $2.71\times$ aggregate speedup over
+published PI.
+
+The improvements are not uniform across instances.
+The expanded-data MLP is faster on 43 of the 83
+instances, with a paired geometric-mean speedup of
+$1.118\times$ and a median visited-node ratio of
+0.884 relative to published PI. The seven 15-job
+instances account for 99.4\% of the aggregate net
+runtime savings. Thus, much of the aggregate improvement
+comes from accelerating computationally expensive
+instances rather than uniformly accelerating every
+instance.
+
+The expanded-data MLP incurs approximately 2.21 seconds
+of aggregate feature-extraction and inference time,
+which is small relative to its 166.86 seconds of
+net runtime savings.
+
+The two experimental campaigns use different execution
+environments. Consequently, we compare each learned
+policy against its corresponding published PI reference,
+rather than directly compare absolute runtimes between
+campaigns.
+
+
+\textbf{Offline prediction versus solver performance.}
+The expanded-data MLP achieves a teacher-agreement rate
+of 71.66\% on the labeled test states, compared with
+73.28\% for published PI and 73.79\% for XGBoost.
+Despite its lower teacher agreement, the MLP achieves
+the largest aggregate solver acceleration.
+
+This discrepancy highlights a limitation of offline
+branching metrics: states are weighted equally when
+measuring teacher agreement, whereas individual
+branching decisions can have substantially different
+consequences for the complete search trajectory.
+Moreover, deployed policies may encounter states
+different from those represented in the offline
+evaluation dataset.
+
+
+\textbf{Standalone PE performance.}
+Table~\ref{tab:standalone_pe_results} reports the
+corresponding experiments for PE-B\&B.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Standalone PE results on the 83-instance
+    E11-Y benchmark. Teacher agreement is measured on the
+    separate labeled PE test partition.}
+    \label{tab:standalone_pe_results}
+    \begin{tabular}{lrrr}
+        \toprule
+        Policy & Agreement & Time (s) & Proofs \\
+        \midrule
+        Published PE & 89.56\% & \textbf{4.79} & 83 \\
+        Linear ranker & 92.15\% & 9.34 & 83 \\
+        XGBoost & 90.48\% & 47.95 & 83 \\
+        Extra Trees & 90.53\% & 431.30 & 83 \\
+        MLP & \textbf{92.41\%} & 24.30 & 83 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Although every learned PE policy improves teacher
+agreement, none improves aggregate solver runtime.
+The published PE policy already selects a teacher-optimal
+candidate in 89.56\% of the labeled test states, and
+the teacher itself offers an average relative
+continuation-cost improvement of only 3.60\% on this
+partition.
+
+The limited opportunity for reducing search effort,
+combined with the low computational cost of published
+PE branching, makes additional inference overhead
+difficult to justify. For example, the PE MLP spends
+18.19 seconds on feature extraction and inference,
+exceeding the complete runtime of published PE.
+
+These results motivate retaining published PE in
+our final combined-solver configuration.
+
+
+\begin{quote}
+\small
+\textbf{Answer to RQ1.}
+Learned branching substantially accelerates standalone
+PI-B\&B, with the best evaluated MLP reducing aggregate
+runtime by 63.13\% while maintaining all 83 optimality
+proofs on E11-Y. Learned PE does not improve runtime despite
+improved teacher agreement. The effectiveness of
+learned branching therefore depends on the search
+effort it can eliminate relative to its inference cost.
+\end{quote}
+
+
+% ==========================================================
+% RQ2
+% ==========================================================
+
+\subsection{RQ2: Can Learned Branching Accelerate C-B\&B?}
+\label{subsec:rq2_results}
+
+We next investigate whether the standalone improvements
+translate into end-to-end acceleration of C-B\&B.
+We first integrate the historical standalone policies,
+analyze the resulting performance limitations, and
+then evaluate deployment-aware training and routing
+optimization.
+
+
+\subsubsection{Initial Integration}
+\label{subsubsec:initial_integration}
+
+In the initial combined-solver experiment, we replace
+the final PI and PE branching policies with their
+learned counterparts while retaining the published
+preprocessing pipeline and routing threshold.
+
+On E11-Y, the configuration with learned PI and PE
+reduces aggregate runtime from 75.08 to 59.95 seconds,
+a reduction of 20.15\%, while maintaining all 83
+optimality proofs.
+
+Given the negative standalone PE results, we subsequently
+retain published PE and replace only final PI branching.
+Reconstructing this configuration using the archived
+learned PI arm on PI routes and the published arm elsewhere
+reduces aggregate runtime to 58.84 seconds, corresponding to a
+21.63\% improvement over the original configuration.
+
+Although removing learned PE improves the combined
+solver, the resulting acceleration remains considerably
+smaller than the 63.13\% improvement observed for
+standalone PI.
+
+Furthermore, the initial configuration with both
+learned policies performs worse on the historical
+13-instance cross-size subgroup, establishing one fewer
+optimality proof than the published configuration.
+
+These observations motivate a closer investigation
+of how preprocessing and solver selection influence
+the effectiveness of learned PI.
+
+
+\subsubsection{Why Standalone Improvements Do Not Fully Transfer}
+\label{subsubsec:transfer_analysis}
+
+We investigate three mechanisms that may explain the
+reduction in performance gains.
+
+
+\textbf{Solver routing.}
+Published C-B\&B invokes final PI on only 30 of the
+83 E11-Y instances, while 34 are assigned to PE and
+19 are solved during preprocessing.
+
+Table~\ref{tab:standalone_transfer} groups the
+standalone PI improvements according to their
+destination within C-B\&B.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Distribution of standalone PI improvements
+    across published C-B\&B routing outcomes. Gross
+    savings include only instances on which standalone
+    learned PI is faster than published PI.}
+    \label{tab:standalone_transfer}
+    \begin{tabular}{lrrr}
+        \toprule
+        Destination & Instances & Wins & Gross savings (s) \\
+        \midrule
+        Final PI & 30 & 17 & 124.33 \\
+        Final PE & 34 & 15 & 12.12 \\
+        Preprocessing & 19 & 11 & 37.36 \\
+        \midrule
+        Total & 83 & 43 & 173.81 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Of the 43 instances on which learned standalone PI
+outperforms published PI, 26 (60.5\%) bypass final
+PI search within C-B\&B. These instances account for
+approximately 28.5\% of the gross standalone runtime
+savings.
+
+Consequently, a substantial fraction of the standalone
+improvements cannot directly benefit the combined
+algorithm under its original control flow.
+
+
+\textbf{Effect of preprocessing.}
+Across the 30 E11-Y instances routed to PI, published
+standalone PI visits 1,388,665 nodes, whereas its
+post-preprocessing counterpart visits only 87,268
+nodes, a reduction of 93.7\%.
+
+Preprocessing therefore removes much of the search
+effort that learned branching could otherwise reduce.
+
+The relative performance of learned branching also
+changes. Of the 17 standalone winners routed to PI,
+11 remain faster after preprocessing, while six
+become slower. Conversely, five of the thirteen
+standalone losers become winners after preprocessing.
+
+The paired geometric-mean speedup decreases from
+$1.176\times$ in standalone search to $1.145\times$
+in post-preprocessing search on these archived routes.
+
+Although these historical comparisons involve
+different experimental environments, additional
+matched-state experiments likewise show that the
+relative effectiveness of learned branching changes
+with the search initialization.
+
+Because the PI feature representation does not
+explicitly include the incumbent or certified lower
+bound, preprocessing affects the learned policy
+primarily through the states encountered during
+search. These observations support, but do not
+independently establish, a training--deployment
+distribution mismatch.
+
+
+\textbf{Relative solver competitiveness.}
+Replacing published PI with a learned policy may
+also change which final solver is preferable.
+
+In a separate matched experiment using the 64
+routable E11-Y instances and a common 12-second
+final-search budget, published PI outperforms PE
+on 32 instances, while learned PI outperforms PE
+on 40 instances. A successful optimality proof
+is preferred to an unsuccessful search, and runtime
+determines preference between jointly proven runs.
+
+Among the 62 instances for which both comparisons
+identify a preferred solver, the preference changes
+on 13 instances.
+
+These results indicate that the routing rule developed
+for the original solver pair need not remain appropriate
+when the branching policy of one solver changes.
+
+Together, these investigations motivate two modifications:
+generating supervision from post-preprocessing search
+states and reconsidering the solver-selection threshold.
+
+
+\subsubsection{Deployment-Aware Training and Routing Optimization}
+\label{subsubsec:deployment_results}
+
+We evaluate the deployment-aware MLP and XGBoost
+policies using the final experimental protocol
+described in Section~\ref{sec:experimental_setup}.
+
+The new supervision dataset contains 41,000 training
+states, including 13,236 states originating from
+instances that the published routing rule would assign
+to PE. Consequently, threshold-independent collection
+provides supervision for instances that may be
+reassigned to PI after routing optimization.
+
+Table~\ref{tab:cbb_final_results} compares the
+historical and deployment-aware models on the retrospective
+E11-Y subgroup. All configurations except the final proposed
+configuration retain the original threshold of four.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{End-to-end results for the retrospective
+    83-instance E11-Y subgroup. Runtime reductions are
+    relative to C0 at the published threshold of four.
+    The proposed configuration uses deployment-aware
+    MLP branching and the validation-selected threshold
+    of one.}
+    \label{tab:cbb_final_results}
+    \begin{tabular}{lrrrr}
+        \toprule
+        Config. & $\Delta$ & Time (s) & Reduction & Proofs \\
+        \midrule
+        C0: Published & 4 & 120.08 & --- & 83 \\
+        C1: Stand. MLP & 4 & 89.20 & 25.72\% & 83 \\
+        C2: Stand. XGB & 4 & 187.18 & $-55.88$\% & 81 \\
+        C3: Deploy. MLP & 4 & 83.09 & 30.80\% & 83 \\
+        C4: Deploy. XGB & 4 & 130.51 & $-8.69$\% & 82 \\
+        \midrule
+        \textbf{C3: Proposed} & \textbf{1}
+            & \textbf{81.87}
+            & \textbf{31.82\%}
+            & \textbf{83} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+At the original threshold, both deployment-aware models
+improve upon their corresponding historical counterparts.
+The deployment-aware MLP also outperforms the published
+configuration, while the deployment-aware XGBoost
+remains slower than the reference algorithm.
+
+The improvements are particularly pronounced on some
+historically difficult instances. For example, on the
+20-job Yanasse L12-5 instance, the historical MLP
+and XGBoost visit 38,114 and 25,892 nodes,
+respectively. Their deployment-aware counterparts
+visit 3,700 and 7,630 nodes, while published PI
+visits 3,141 nodes. All five PI policies prove
+optimality from the same preprocessing snapshot.
+
+These comparisons indicate that the resulting
+deployment-aware policies are more effective than
+their historical counterparts. However, because
+their training datasets differ in size and composition,
+the improvements cannot be attributed exclusively
+to the collection environment.
+
+
+\textbf{Full E11 results.}
+Table~\ref{tab:full_e11} gives the primary comparison and two
+controls. Routing alone provides the additional proof. With
+threshold~1 fixed for both policies, learned PI reduces runtime
+by 13.83\% with 100 proofs per policy (paired 95\% interval
+$[-12.11,39.27]$). The paired interval for the combined change is
+$[9.13,40.49]$.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Primary end-to-end comparison on all 100 E11 instances.}
+    \label{tab:full_e11}
+    \begin{tabular}{lrrr}
+        \toprule
+        Configuration & $\Delta$ & Time (s) & Proofs \\
+        \midrule
+        Published C-B\&B & 4 & 271.36 & 99 \\
+        Routing only & 1 & 239.39 & 100 \\
+        Deployment-aware MLP only & 4 & 222.18 & 99 \\
+        Both changes & 1 & 206.27 & 100 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Retrospective Yanasse subgroup.}
+Validation-based routing optimization selects
+$\Delta=1$ for the deployment-aware MLP.
+On E11-Y, this changes the number of final PI
+routes from 30 to 58, while the number of PE
+routes decreases from 34 to 6. The 19
+preprocessing proofs remain unchanged.
+
+The proposed configuration reduces aggregate
+end-to-end runtime from 120.08 to 81.87 seconds,
+corresponding to a \textbf{31.82\% runtime reduction}
+and a $1.47\times$ aggregate speedup over the
+original C-B\&B configuration.
+
+Both the proposed configuration and the reference
+prove optimality on all 83 instances.
+
+The improvement reflects the combined effect of
+learned PI branching and routing optimization.
+Changing the routing threshold alone can also
+improve the original solver; therefore, the
+complete improvement should not be interpreted
+as the isolated effect of the learned policy.
+
+At threshold~1 for both policies, the E11-Y reduction is 31.28\%
+with 83 proofs per policy (paired 95\% interval $[2.48,53.68]$).
+The pooled Yanasse estimate at the common threshold is 1.20\% with
+107 proofs per policy (paired 95\% interval $[-0.89,4.18]$).
+Substituting available three-run medians on 53 E11-Y originals gives
+a 23.73\% equal-threshold reduction ($[-0.64,39.26]$).
+
+These results use the corrected primary measurements.
+Repeated timing and alternative-seed evaluations
+are separate robustness analyses and are not used
+to select the reported configuration.
+
+
+\begin{quote}
+\small
+\textbf{Answer to RQ2.}
+Standalone improvements transfer only partially to
+C-B\&B because of solver routing, preprocessing,
+and changes in relative solver competitiveness.
+Deployment-aware MLP branching combined with
+validation-based routing optimization reduces
+aggregate end-to-end runtime by 23.98\% on full E11
+relative to our implementation of the published C-B\&B
+configuration, increasing optimality proofs from 99 to 100.
+The retrospective E11-Y reduction is 31.82\%, with 83 proofs
+for both configurations.
+\end{quote}
+
+
+% ==========================================================
+% RQ3
+% ==========================================================
+
+\subsection{RQ3: Do Learned Branching Policies Generalize to Larger Instances?}
+\label{subsec:rq3_results}
+
+We investigate generalization at three levels:
+standalone transfer to larger original problem
+instances, end-to-end performance across instance
+sizes, and predictive performance at larger
+branching states.
+
+
+\subsubsection{Standalone Cross-Size Generalization}
+\label{subsubsec:standalone_generalization}
+
+The original PI students are trained on branching
+states derived from instances containing 8, 9, 10,
+and 15 jobs. To investigate transfer beyond these
+original instance sizes, we evaluate learned PI
+on a separate cohort containing 13 retained instances
+with 20--25 jobs.
+
+Table~\ref{tab:standalone_generalization} reports
+the resulting optimality proof counts.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Historical standalone PI generalization
+    experiment. The original training instances
+    contain at most 15 jobs.}
+    \label{tab:standalone_generalization}
+    \begin{tabular}{lrrrr}
+        \toprule
+        Jobs & Instances & Published PI & XGBoost & MLP \\
+        \midrule
+        20 & 11 & 2 & 3 & 3 \\
+        25 & 2  & 0 & 2 & 2 \\
+        \midrule
+        Total & 13 & 2 & \textbf{5} & \textbf{5} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Both learned policies establish optimality on five
+instances, compared with two for published PI.
+Notably, both prove optimality on the two 25-job
+instances for which published PI reaches its
+300-second time limit.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Standalone PI runtime on the two
+    25-job instances. Published PI reaches its
+    computational limit without establishing optimality.}
+    \label{tab:large_instance_examples}
+    \begin{tabular}{lrrr}
+        \toprule
+        Instance & Published PI & XGBoost & MLP \\
+        \midrule
+        Yanasse L23-6 & Timeout & 3.765 s & 0.906 s \\
+        Yanasse L23-8 & Timeout & 1.110 s & 0.718 s \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:large_instance_examples},
+the learned policies establish optimality within
+four seconds on both instances, with the MLP
+requiring less than one second in each case.
+
+These outcomes provide evidence that learned branching
+can remain effective on original problem instances
+substantially larger than those used for training.
+
+Nevertheless, both learned policies prove only five
+of the thirteen retained cross-size instances. Thus,
+the improvements do not establish uniform generalization
+across larger problem sizes.
+
+An additional provenance limitation applies to this
+historical experiment: the recorded model hashes
+differ from those of the currently archived original
+student artifacts. The solver outcomes are preserved
+in the experimental records, but exact reproduction
+using the currently archived models has not yet
+been established. We therefore treat these results
+as preliminary evidence of cross-size transfer.
+
+
+\subsubsection{End-to-End Generalization}
+\label{subsubsec:end_to_end_generalization}
+
+We next evaluate the final proposed C-B\&B
+configuration across the additional test cohorts,
+retaining C0 at $\Delta=4$ as the reference
+algorithm in every comparison.
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{End-to-end results for the Yanasse subgroups
+    of all four test cohorts. The reference is C0 at $\Delta=4$;
+    the proposed configuration is C3 at $\Delta=1$.}
+    \label{tab:generalization_cohorts}
+    \begin{tabular}{lrrrrr}
+        \toprule
+        & & \multicolumn{2}{c}{Time (s)}
+          & \multicolumn{2}{c}{Proofs} \\
+        \cmidrule(lr){3-4}
+        \cmidrule(lr){5-6}
+        Cohort & $N$ & Ref. & Ours & Ref. & Ours \\
+        \midrule
+        E11-Y & 83 & 120.08 & 81.87 & 83 & 83 \\
+        Cross-size & 13 & 1192.21 & 1031.40 & 8 & 9 \\
+        Indep. holdout & 10 & 650.05 & 655.12 & 7 & 7 \\
+        Fresh holdout & 19 & 1369.50 & 1361.76 & 8 & 8 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The proposed configuration improves runtime and
+establishes one additional optimality proof on
+the 13-instance cross-size subgroup. However,
+the historical independent holdout exhibits a
+small runtime regression, while the fresh holdout
+shows only a marginal runtime improvement.
+
+Across the 125-instance evaluation, the proposed
+configuration reduces aggregate charged runtime from
+3,331.84 to 3,130.16 seconds (6.05\%) and establishes
+107 optimality proofs compared with 106 for the
+reference algorithm.
+
+The variation across cohorts indicates that the
+E11-Y subgroup improvement does not transfer uniformly
+to independently selected instances.
+
+To examine scalability more directly,
+Table~\ref{tab:generalization_sizes} aggregates
+the corrected primary results by original
+problem size.
+
+
+\begin{table}[t]
+    \centering
+    \small
+    \caption{End-to-end performance by original
+    job count across the 125 retained test instances.
+    The final column reports the number of
+    instances that reach deployment-aware PI
+    under the proposed routing policy.}
+    \label{tab:generalization_sizes}
+    \begin{tabular}{rrrrrr}
+        \toprule
+        & & \multicolumn{2}{c}{Time (s)}
+          & & \\
+        \cmidrule(lr){3-4}
+        Jobs & $N$ & Ref. & Ours & Proofs & PI routes \\
+        \midrule
+        8  & 33 & 9.93   & 9.85   & $33\to33$ & 23 \\
+        9  & 35 & 17.52  & 16.01  & $35\to35$ & 26 \\
+        10 & 9  & 1.72   & 1.72   & $9\to9$   & 4 \\
+        15 & 15 & 391.94 & 352.66 & $13\to13$ & 11 \\
+        20 & 21 & 2080.07 & 1919.26 & $11\to12$ & 9 \\
+        25 & 12 & 830.65 & 830.65 & $5\to5$ & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The most substantial absolute runtime savings
+occur on the 15- and 20-job groups. The proposed
+configuration also establishes one additional optimality
+proof in the 20-job group. The 10-job group exhibits a
+small runtime regression before rounding.
+
+For the twelve instances containing 25 jobs, the
+end-to-end performance of the two configurations is
+nearly identical, and only one reaches deployment-aware
+PI search. The others are solved during preprocessing
+or fail to produce a routable snapshot within the
+prescribed computational limits. No retained original
+contains more than 25 jobs.
+
+Consequently, the absence of improvement at 25 jobs
+does not establish a failure of learned branching
+itself. Rather, it identifies a limitation of the
+surrounding optimization pipeline and the resulting
+lack of exposure to the learned policy.
+
+This distinction is consistent with the historical
+standalone experiment, in which learned PI
+successfully solves both evaluated 25-job instances
+without C-B\&B preprocessing.
+
+
+\subsubsection{Search-State Generalization}
+\label{subsubsec:state_generalization}
+
+Generalization across original problem sizes is
+distinct from generalization across branching-state
+sizes. A large original instance may eventually
+reach states containing only a few remaining jobs,
+while its earlier branching decisions involve
+substantially larger candidate sets.
+
+The deployment-aware training dataset contains
+40,000 states with at most nine remaining jobs
+and only 1,000 states with ten to thirteen
+remaining jobs. Its supervision therefore remains
+concentrated on smaller search states.
+
+On the validation partition, both deployment-aware
+models exhibit low teacher agreement for states
+with eleven to thirteen remaining jobs.
+For the primary seed, agreement in this range
+is approximately 10.9\% for MLP and 6.5\%
+for XGBoost.
+
+However, this evaluation contains only 46 labeled
+states, with limited original-instance diversity,
+preventing reliable conclusions about predictive
+performance at these sizes.
+
+Moreover, teacher labels are unavailable beyond
+thirteen remaining jobs. Although the fixed-dimensional
+feature representation and native implementation
+support inference on larger candidate sets, this
+architectural capability does not establish
+predictive generalization.
+
+The results suggest that obtaining sufficient
+supervision at larger remaining-job counts is
+an important direction for improving and evaluating
+learned branching at scale.
+
+
+\begin{quote}
+\small
+\textbf{Answer to RQ3.}
+Historical standalone experiments provide promising
+evidence of transfer from training instances with
+at most 15 jobs to instances containing 25 jobs,
+with both learned policies establishing five
+optimality proofs on the 13-instance cross-size
+subgroup compared with two for published PI.
+The final combined solver achieves improvements
+on 15- and 20-job instances, but does not
+consistently improve the independent holdouts.
+Beyond 20 jobs, limited exposure to learned PI
+and sparse high-depth supervision prevent
+definitive conclusions about its generalization.
+\end{quote}
+
+% ==========================================================
+% 7. DISCUSSION AND LIMITATIONS
+% ==========================================================
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\textbf{Predictive performance versus computational
+performance.}
+Our results demonstrate that teacher agreement alone is
+an insufficient criterion for selecting learned branching
+policies. A branching decision can influence a substantial
+portion of the subsequent search tree, meaning that
+prediction errors at different states may have significantly
+different computational consequences. Furthermore, a policy
+that reduces the number of visited nodes may still increase
+runtime if its inference overhead exceeds the resulting
+search savings.
+
+The contrast between PI-B\&B and PE-B\&B illustrates this
+trade-off. Learned PI substantially accelerates exact search,
+whereas learned PE increases runtime despite improving
+teacher agreement. These findings suggest that learning-based
+optimization should prioritize downstream solver performance
+rather than imitation accuracy alone. Future training
+objectives could explicitly account for the computational
+importance of individual branching states and the cost
+of invoking the learned policy.
+
+
+\textbf{Learning within the deployment environment.}
+The discrepancy between standalone and end-to-end
+performance highlights the importance of considering
+the complete algorithm in which a learned component
+operates. Preprocessing changes the incumbent and the
+distribution of visited branching states, while solver
+selection determines whether the learned policy is
+invoked at all.
+
+Our deployment-aware methodology addresses these
+interactions by generating supervision from
+post-preprocessing search trajectories and reconsidering
+the routing threshold. The resulting improvements
+suggest that learned optimization components should
+not necessarily be trained or evaluated independently
+of the surrounding algorithm.
+
+However, the historical and deployment-aware datasets
+differ in size, composition, and collection environment.
+Without matched retraining experiments that control
+these factors, we cannot attribute the observed
+improvements exclusively to deployment-aware state
+generation. Similarly, the final improvement combines
+learned branching and routing optimization rather than
+representing the isolated contribution of either
+modification.
+
+
+\textbf{Generalization and scalability.}
+The historical standalone experiments provide promising
+evidence that branching policies trained on relatively
+small instances can remain effective on larger problems.
+Nevertheless, this transfer is not uniform across
+instances or solver configurations.
+
+The final C-B\&B experiments reveal an additional
+scalability limitation: on most retained instances containing
+25 jobs, preprocessing either establishes
+optimality or prevents final learned PI search from
+being reached. Improving branching alone cannot resolve
+computational bottlenecks occurring before the learned
+policy is invoked.
+
+Furthermore, generating complete teacher-cost vectors
+becomes increasingly expensive as the number of remaining
+jobs increases. The resulting concentration of supervision
+on smaller search states limits both training coverage
+and our ability to evaluate predictive generalization.
+
+Future work could investigate budgeted teacher evaluations,
+learning from censored continuations, and adaptive
+policies that invoke learned branching only when its
+expected computational benefit justifies its overhead.
+
+
+\textbf{Concentration of runtime improvements.}
+Aggregate runtime reductions can be dominated by a small
+number of computationally expensive instances. On E11-Y,
+the seven 15-job instances account for 95.8\% of the net
+end-to-end runtime savings. More specifically, three
+instances from the same Yanasse Tabela 3 parameter group
+(L1-1, L1-4, and L1-8), each with 15 jobs, 15 tools, and
+magazine capacity five, account for 93.5\% of the net
+savings. L1-8 alone contributes about 76\%. In a retrospective
+sensitivity analysis, excluding these three instances reduces
+the aggregate improvement from 31.82\% to 4.15\%.
+Nevertheless, their acceleration reflects genuine reductions
+in search effort: on L1-8, the learned MLP reduces the
+number of visited nodes from 31,010 to 9,771 (68.5\%),
+without changing the optimal incumbent or routing decision.
+In contrast, on L1-5, which has the same problem dimensions
+and optimal objective, the learned policy increases the
+number of visited nodes from 17,712 to 22,363 (26.3\%).
+The L1 group contributes 876 of the 41,000 deployment-aware
+training states, distributed across four other originals.
+These observations motivate further investigation into the
+structural properties responsible for the concentrated gains,
+rather than establishing a general advantage for this
+parameter group.
+
+\textbf{Learned structural preferences and interpretability.}
+An exploratory analysis of archived branching decisions
+suggests that the learned MLP exploits properties of the
+candidate tool sets. On successful deployment-aware MLP
+trajectories, among 2,265 unique-score decisions that depart
+from published PI, 63.1\% select a job with a larger mean
+tool-set union with the other remaining jobs than the
+published choice. A simple policy that prioritizes the
+number of required tools, using published PI for tie-breaking,
+agrees with 71.2\% of the MLP decisions when evaluated on
+held-out originals within this exploratory sample, but explains
+only 35.4\% of its unique departures from published PI.
+A larger tool-set union can arise from larger job requirements,
+reduced overlap, or both; it does not establish a preference
+for similar or dissimilar jobs independently of job size.
+Moreover, the mean pairwise Jaccard similarity is lower on
+L1-8 than on L1-5 (0.144 versus 0.163), but this comparison
+alone cannot establish that tool-set similarity explains the
+observed performance difference. Because the decision sample
+is conditioned on successful runs, these findings are
+descriptive rather than causal. In a subsequent exploratory comparison of 15-job Yanasse
+trajectories, the deployment-aware MLP selects a candidate
+with a larger mean tool-set union on 66.5\% of unique
+score departures in winning runs, compared with 37.8\%
+in losing runs, averaged over originals. This strengthens
+the motivation for studying tool-set interactions, but
+size-adjusted overlap measures and controlled interventions
+are still needed to identify their causal role.
+
+\textbf{Symbolic discovery of branching policies.}
+Our behavioral findings motivate a further direction beyond
+manually extracting rules from trained models. Preliminary
+experiments with a rule that prioritizes the number of tools
+absent from the partial sequence, breaking ties by job size,
+show that compact policies can reproduce substantial
+reductions in proof-search effort on selected instances.
+For example, on L1-8 this rule visits 6,755 nodes, compared
+with 9,771 for the deployment-aware MLP. However, the rule
+was motivated by previously observed model behavior, and
+the comparison uses a purposively selected sample and
+different timing conditions. It therefore does not establish
+superiority over learned branching on independent instances.
+Inspired by the Symb4CO framework of \citet{kuang2024rethinking},
+which discovers compact symbolic branching functions for
+mixed-integer optimization, future work could search directly
+for interpretable scoring expressions tailored to the SSP.
+Our existing Depth-1 continuation costs could supervise this
+search over expressions involving job size, tool novelty,
+tool-set overlap, published PI scores, and search depth.
+Reversal-invariant features and expression-complexity
+constraints could help promote robustness and inexpensive
+native evaluation. The resulting policies should be selected
+using separate development and validation instances and
+compared with published PI, the frozen learned models, and
+the manually extracted rules on previously uninspected
+originals under matched solver conditions. Such an approach
+could clarify the structural mechanisms underlying our
+observed gains while retaining the exact search guarantees.
+Whether symbolic discovery can achieve comparable or better
+end-to-end performance remains an open question.
+
+
+The archived aggregate verification regenerates the subgroup tables,
+case-level node counts, and concentration checks. The L1 training-state
+count, exploratory decision-level percentages, and preliminary symbolic
+rule result are reported from the draft's exploratory analyses. Their
+underlying decision-level records and symbolic-rule run are outside the
+bundled reproduction workflow.
+
+\textbf{Experimental validity and reproducibility.}
+Although C-B\&B represents a state-of-the-art exact
+approach to the SSP, our experiments use an independent
+implementation of the published algorithm. In particular,
+equivalence between our preprocessing implementation
+and the authors' original executable has not been
+established. Our results therefore demonstrate improvements
+over a common implemented reference rather than a direct
+runtime comparison against the original authors'
+implementation.
+
+The repeated use of E11 during earlier experimental
+stages and the retrospective family restriction introduce
+the possibility of adaptation to this benchmark. The
+subgroup results are descriptive and should not be taken
+as cross-family evidence. The additional independent and fresh
+holdouts mitigate this concern, but their weaker
+improvements indicate that the primary E11 result
+should not be interpreted as representative of all
+SSP instances.
+
+The historical cross-size experiments additionally
+contain discrepancies between the recorded and currently
+archived model hashes. Although the experimental outcomes
+are preserved, recovering or reproducing the exact
+historical models remains necessary for independent
+verification.
+
+Finally, the primary end-to-end results rely on
+qualified individual timing measurements. Paired
+bootstrap intervals characterize variation across
+instances, but do not independently establish timing
+repeatability or sensitivity to model initialization.
+Additional repeated-run and alternative-seed experiments
+are required to strengthen these conclusions.
+
+
+\textbf{Practical implications.}
+Our findings support the selective integration of
+machine learning into exact optimization rather than
+the indiscriminate replacement of handcrafted
+heuristics. Learned branching is most promising when
+the underlying search is computationally expensive,
+alternative decisions offer substantial opportunities
+for reducing search effort, and inference can be
+performed at sufficiently low cost.
+
+For the SSP, the evaluated evidence favors learned
+PI branching combined with published PE branching
+and validation-based routing optimization. More
+generally, improvements to individual optimization
+components should be assessed in the context of
+the complete algorithm, including its preprocessing,
+control flow, computational overhead, and deployment
+distribution.
+
+% ==========================================================
+% 8. RESPONSIBLE MACHINE LEARNING
+% ==========================================================
+
+\section{Responsible Machine Learning}
+\label{sec:responsible_ml}
+
+\textbf{Correctness and safety of learned decisions.}
+The most consequential risk in integrating machine
+learning into exact optimization is compromising the
+validity of optimality guarantees. To address this risk,
+our learned policies modify branching decisions without
+introducing new pruning mechanisms. PI-B\&B continues
+to enumerate all legal insertion positions, while
+PE-B\&B retains all required child branches. Consequently,
+incorrect predictions may increase computational effort
+but do not invalidate the mathematical guarantees of
+the underlying algorithms.
+
+Beyond the theoretical argument presented in
+Section~\ref{subsec:student_models}, we verify native
+feature extraction and model predictions against their
+Python counterparts, compare solver objectives against
+exact reference solutions on small instances, and verify
+the feasibility and objective values of returned
+incumbents. Searches terminated by computational limits
+are explicitly distinguished from successful optimality
+proofs.
+
+
+\textbf{Evaluation integrity and data leakage.}
+Branching states derived from the same original instance
+may exhibit substantial structural similarities.
+Randomly partitioning individual states could therefore
+produce misleading estimates of generalization.
+We mitigate this risk through original-instance-level
+partitioning, canonical content fingerprints, and
+explicit exclusion of protected benchmark instances
+from training. Model and routing selection use
+validation data, while additional holdout cohorts
+provide complementary evaluation beyond the repeatedly
+used E11 benchmark.
+
+Incomplete teacher evaluations are excluded rather than
+assigned artificial continuation costs. Experimental
+records, model identities, and timing corrections are
+preserved to support transparent auditing and
+reproduction.
+
+
+\textbf{Robustness and computational reliability.}
+Although learned branching preserves exactness, its
+computational performance is not guaranteed to improve
+on every instance. Distribution shifts, inaccurate
+predictions, and inference overhead may introduce
+substantial runtime regressions. We therefore impose
+explicit time and memory limits, retain unsuccessful
+searches in aggregate runtime calculations, and report
+optimality proof counts alongside runtime improvements.
+
+Our evaluation includes multiple benchmark cohorts,
+problem sizes, and branching-state sizes, exposing
+conditions under which learned branching provides
+limited or negative benefits. Accordingly, we recommend
+the proposed configuration within the experimentally
+supported conditions rather than claim universal
+superiority over published C-B\&B.
+
+% ==========================================================
+% 9. CONCLUSION
+% ==========================================================
+
+\textbf{Approved computational constraints.}
+The instructor approved the full computational protocol described in
+Section~\ref{subsec:experimental_controls}, including single-arm
+execution, the preprocessing watchdog and preliminary stage limits,
+size-specific final-search caps, the 8~GiB process ceiling, and the
+memoization cap.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We investigated the integration of learned branching
+policies into exact algorithms for the Single-Machine
+Tool Switching Problem. Using a Depth-1 teacher--student
+framework, we demonstrated that learned PI branching
+reduces standalone solver runtime by 59.20\% on full E11
+while retaining all 100 proofs. The retrospective E11-Y
+reduction is 63.13\%, whereas learned PE remains slower despite
+improved predictive performance. We further identified
+preprocessing, solver routing, and differences between
+training and deployment environments as factors limiting
+the transfer of standalone improvements to C-B\&B.
+To address these limitations, we introduced
+deployment-aware supervision and validation-based
+routing optimization. The resulting configuration
+achieves a 23.98\% reduction in aggregate end-to-end
+runtime on full E11 relative to our implementation of
+the published C-B\&B algorithm, with proofs increasing
+from 99 to 100. On the retrospective E11-Y subgroup, runtime
+falls by 31.82\% with 83 proofs for each configuration. Across
+the 125 retained Yanasse originals, the reduction is 6.05\%,
+with one additional proof.
+Historical standalone experiments also provide
+promising evidence of generalization to instances
+containing 25 jobs, although consistent improvements
+across larger instances and independent benchmarks
+remain to be established. Overall, our findings
+highlight the potential of learned branching for
+exact combinatorial optimization and emphasize the
+importance of designing, training, and evaluating
+learned components within their complete deployment
+environment.
+% 3. Problem Formulation and Background
+%
+% 4. Learning to Branch
+%
+% 5. Experimental Setup
+%
+% 6. Results
+%    6.1 RQ1: Learned Branching Effectiveness
+%    6.2 RQ2: End-to-End Optimization
+%    6.3 RQ3: Generalization
+%
+% 7. Discussion, Limitations, and Responsible ML
+%
+% 8. Conclusion
+%
+% Appendices
+
+
+% ==========================================================
+% REFERENCES
+% ==========================================================
+
+\appendix
+\section{Reproducibility}
+The repository contains the final manuscript, archived run identifiers and
+file checksums, benchmark and state manifests, deployment checkpoints
+and native exports, corrected and first-run arm records, and
+historical result tables. The root README gives the commands for
+archived table generation, fixture-based solver checks, and
+manuscript compilation. The archived records used here are linked
+by canonical original identity and the timing-correction manifest.
+Raw measurements are reconstructed into policy rows by reading
+the matched preprocessing, selected route, and final arm before
+applying the stated charge rule.
+
+The reviewer can regenerate the Yanasse-only comparisons from the
+archived matched arms with the subgroup command in the root README.
+The full E11 and 170-original comparisons are regenerated separately.
+
+The reviewer can inspect the Catanzaro Tabela1 datA10 record as a
+representative case and Catanzaro Tabela1 datB4 as the E11
+proof-changing case. The proof-checking command is based on the
+saved witness and bounds. Native deterministic fixture checks
+exercise solver correctness independently of archived runtimes.
+The repository's verification report identifies the tests that
+were run, the archived evidence that was recalculated, and the
+deferred timings.
+
+\section{Candidate features and data boundaries}
+The ordered PI feature schema includes job, tool and capacity
+dimensions, prefix and remaining-job summaries, candidate
+requirements, overlaps and Jaccard similarities, tool-frequency
+features, and the published PI score, rank and margin. PE
+adds features tied to the prefix-extension state, including
+candidate compatibility and bound or incumbent context. The
+complete ordered feature lists are bundled with the model
+manifests and native loaders. Model fitting uses the roster-level
+splits. The preserved teacher manifests list the accepted complete
+candidate vectors and the quota report records the shortfall by
+number of remaining jobs.
+
+\begin{thebibliography}{99}
+
+\bibitem[Akhundov and Ostrowski(2024)]{akhundov2024symmetry}
+Najmaddin Akhundov and James Ostrowski.
+\newblock Exploiting symmetry for the job sequencing
+and tool switching problem.
+\newblock \emph{European Journal of Operational Research},
+316(3):976--987, 2024.
+
+
+\bibitem[Almeida et~al.(2025)]{almeida2025serial}
+A. L. Barroso Almeida, J. de Castro Lima,
+and M. A. M. Carvalho.
+\newblock On serial and parallel evaluation functions
+for job sequencing and tool switching problems.
+\newblock \emph{Computers \& Operations Research},
+177:106969, 2025.
+
+
+\bibitem[Bengio et~al.(2021)]{bengio2021machine}
+Yoshua Bengio, Andrea Lodi, and Antoine Prouvost.
+\newblock Machine learning for combinatorial optimization:
+A methodological tour d'horizon.
+\newblock \emph{European Journal of Operational Research},
+290(2):405--421, 2021.
+
+
+\bibitem[Calmels(2019)]{calmels2019review}
+D. Calmels.
+\newblock The job sequencing and tool switching problem:
+State-of-the-art literature review, classification,
+and trends.
+\newblock \emph{International Journal of Production Research},
+57:5005--5025, 2019.
+
+
+\bibitem[Catanzaro et~al.(2015)]{catanzaro2015improved}
+Daniele Catanzaro, Luis Gouveia, and Martine Labb\'{e}.
+\newblock Improved integer linear programming formulations
+for the job sequencing and tool switching problem.
+\newblock \emph{European Journal of Operational Research},
+244(3):766--777, 2015.
+
+
+\bibitem[Crama et~al.(1994)]{crama1994minimizing}
+Yves Crama, Antoon W. J. Kolen, Alwin G. Oerlemans,
+and Frits C. R. Spieksma.
+\newblock Minimizing the number of tool switches
+on a flexible machine.
+\newblock \emph{International Journal of Flexible
+Manufacturing Systems}, 6:33--54, 1994.
+
+
+\bibitem[da Silva et~al.(2021)]{dasilva2021multicommodity}
+Tiago Tiburcio da Silva, Ant\^{o}nio Augusto Chaves,
+and Horacio Hideki Yanasse.
+\newblock A new multicommodity flow model for the job
+sequencing and tool switching problem.
+\newblock \emph{International Journal of Production Research},
+59(12):3617--3632, 2021.
+
+
+\bibitem[Gasse et~al.(2019)]{gasse2019exact}
+Maxime Gasse, Didier Ch\'{e}telat, Nicola Ferroni,
+Laurent Charlin, and Andrea Lodi.
+\newblock Exact combinatorial optimization with
+graph convolutional neural networks.
+\newblock In \emph{Advances in Neural Information
+Processing Systems}, 32, 2019.
+
+
+\bibitem[Khalil et~al.(2016)]{khalil2016learning}
+Elias B. Khalil, Pierre Le Bodic, Le Song,
+George Nemhauser, and Bistra Dilkina.
+\newblock Learning to branch in mixed integer programming.
+\newblock In \emph{Proceedings of the AAAI Conference
+on Artificial Intelligence}, 30(1), 2016.
+
+
+\bibitem[Kuang et~al.(2024)]{kuang2024rethinking}
+Yufei Kuang, Jie Wang, Haoyang Liu, Fangzhou Zhu, Xijun Li,
+Jia Zeng, Jianye Hao, Bin Li, and Feng Wu.
+\newblock Rethinking branching on exact combinatorial
+optimization solver: The first deep symbolic discovery framework.
+\newblock In \emph{International Conference on Learning
+Representations}, 2024.
+\newblock \url{https://openreview.net/forum?id=jKhNBulNMh}.
+
+
+\bibitem[Laporte et~al.(2004)]{laporte2004exact}
+Gilbert Laporte, Juan-Jos\'{e} Salazar-Gonz\'{a}lez,
+and Fr\'{e}d\'{e}ric Semet.
+\newblock Exact algorithms for the job sequencing
+and tool switching problem.
+\newblock \emph{IIE Transactions},
+36(1):37--45, 2004.
+
+
+\bibitem[Legrand et~al.(2025)]{legrand2025dynamic}
+Emma Legrand, Vianney Copp\'{e}, Daniele Catanzaro,
+and Pierre Schaus.
+\newblock A dynamic programming approach for the job
+sequencing and tool switching problem.
+\newblock In \emph{International Conference on the
+Integration of Constraint Programming, Artificial
+Intelligence, and Operations Research},
+pages 70--85. Springer, 2025.
+
+
+\bibitem[Locatelli et~al.(2026)]{locatelli2026exact}
+Alberto Locatelli, Jean-Fran\c{c}ois C\^{o}t\'{e},
+and Leandro C. Coelho.
+\newblock An exact combinatorial branch-and-bound algorithm
+for the job sequencing and tool switching problem.
+\newblock \emph{arXiv preprint arXiv:2609.03219}, 2026.
+\newblock \url{https://arxiv.org/abs/2609.03219}.
+
+
+\bibitem[Qiu et~al.(2026)]{qiu2026computational}
+Y. Qiu, M. Cherniavskii, B. Goldengorin,
+and P. M. Pardalos.
+\newblock A computational study of the tool replacement
+problem.
+\newblock \emph{INFORMS Journal on Computing},
+38:86--101, 2026.
+
+
+\bibitem[Tang and Denardo(1988)]{tang1988models}
+C. S. Tang and E. V. Denardo.
+\newblock Models arising from a flexible manufacturing
+machine, part I: Minimization of the number of tool
+switches.
+\newblock \emph{Operations Research},
+36(5):767--777, 1988.
+
+\end{thebibliography}
+
+\end{document}

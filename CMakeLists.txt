@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(ToolSwitchingResearch LANGUAGES CXX)
+enable_testing()
+add_subdirectory("PI-B&B" pi)
+add_subdirectory(router router)

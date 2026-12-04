@@ -1,0 +1,8 @@
+{
+  "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+  "method": "mlp",
+  "native_verifier_sha256": "7ae83cdc4ae9b76e79336414ba286bd96c54991091973aafd0fd106fa05d7a7f",
+  "seed": 44,
+  "trainer_sha256": "1b8f6c9eb9b38ee6fc3a691819c2f2473a0645fd2fd4ffafe16d2b20fb5988fb",
+  "wrapper_sha256": "4d7a3c7c0993f4a324e840dc5874959813d39ff8a7122666bff6a7a87c33d48b"
+}

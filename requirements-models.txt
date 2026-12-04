@@ -1,0 +1,6 @@
+-r requirements.txt
+# Optional framework checkpoint/native parity and historical training code.
+joblib>=1.3,<2
+scikit-learn>=1.4,<2
+torch>=2.6,<3
+xgboost>=2,<4

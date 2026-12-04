@@ -1,0 +1,7 @@
+# Failure analysis
+
+- **Routing changes the only E11 proof.** On `Catanzaro__Tabela1__datB4`, threshold 4 selects PE and times out. Threshold 1 selects PI and both C0 and C3 prove it. The equal-threshold comparison shows the contribution of branching more directly. [Archived policy table](../paper/tables/archived-comparisons.csv)
+- **Equal proof totals can conceal a loss.** At threshold 1 across all 170 originals, C3 gains `Yanasse__Tabela3__L4-10` and loses `Yanasse__Tabela3__L17-5`. C4 loses three proofs against tuned C0. [Evidence reconciliation](../paper/EVIDENCE_RECONCILIATION.md)
+- **Higher teacher agreement can cost runtime.** Standalone PE MLP spends 29.86 s on feature extraction and inference, above published PE's full E11 time of 7.99 s. [PE report](../PE-B&B/results/pe_depth1_students_v1/REPORT.md)
+- **Preprocessing dominates coverage.** At more than 20 jobs, five of 31 originals prove in preprocessing, 25 are unroutable and one reaches final PI. Those outcomes cannot distinguish different learned PI policies on the unrouted inputs. [Corrected evidence](../results/deployment_aware_pi_v1/REPORT_AT_CONTINUATION_STOP.md)
+- **Timing artifacts can reverse a finding.** Nine disqualified primary measurements and one repeat were replaced under the original caps. The fresh headline margin falls from 34.85% to 0.31%. A later awake-clock trace supports suspension for the observed incident. Older anomalies lack a second clock. [Anomaly inventory](../results/deployment_aware_pi_v1/verification/continuation-timing/anomalies.json)

@@ -1,0 +1,17 @@
+name: Research verification
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  archived-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure
+      - run: python -m unittest discover -s results/deployment_aware_pi_v1 -p test_continuation.py -v
+      - run: python scripts/verification/verify_artifacts.py
+      - run: python scripts/verification/rebuild_tables.py --output build/archived-comparisons.csv
