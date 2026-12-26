@@ -1,0 +1,39 @@
+{
+  "adopted_set": "Set-III",
+  "archive_bytes": 990495,
+  "archive_csv_counts": {
+    "Set-I": 140,
+    "Set-II": 160,
+    "Set-III": 720
+  },
+  "archive_filename": "Instances_SSP-NPM_Hadj Salem_Kramer_Robbes_2025.zip",
+  "archive_sha256": "001afb1eb910cef6ce81c36dfd16c76fb597cd7e33190db8eb0dd86f659f2f25",
+  "authors": [
+    "Khadija Alice Hadj Salem",
+    "Arthur Kramer",
+    "Alexis Robbes"
+  ],
+  "converter_version": "1.0.0",
+  "doi": "10.17632/6vxr354dpk.3",
+  "download_url": "https://data.mendeley.com/public-files/datasets/6vxr354dpk/files/e1e60626-26c1-43c1-bc09-3e3066270303/file_downloaded",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page_url": "https://data.mendeley.com/datasets/6vxr354dpk/3",
+  "paper": {
+    "journal": "European Journal of Operational Research 330(2), 416-426 (2026)",
+    "title": "Job sequencing and tool switching problem with non-identical parallel machines: mathematical formulations and modeling improvements",
+    "url": "https://doi.org/10.1016/j.ejor.2025.09.026"
+  },
+  "published": "2025-08-05",
+  "repository": "Mendeley Data",
+  "schema_version": 1,
+  "title": "Instances for the Job Sequencing and Tool Switching Problem with Non-identical Parallel Machines (SSP-NPM)",
+  "transformation": [
+    "Read each Set-III file and transpose its tools-by-jobs matrix to jobs by tools.",
+    "Set C to the smallest original machine capacity that fits every job.",
+    "Drop machine assignment, processing times and switching times from the instance.",
+    "Keep all jobs, tools, orderings and declared dimensions. Serialize as SSP1.",
+    "The objective is the classical unweighted number of tool switches, not the source paper's makespan."
+  ],
+  "version": 3
+}

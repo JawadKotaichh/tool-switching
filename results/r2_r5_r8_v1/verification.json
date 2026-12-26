@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "software_verification",
+  "base_commit": "100d05f599ac542e2ac3f86091a6e3dbcdbed3a4",
+  "experiments_run": false,
+  "release_issued": false,
+  "solver_run_on_external_data": false,
+  "platform": {
+    "os": "Windows 11 ARM64",
+    "compiler": "GCC 16.2.0",
+    "cmake": "4.5.1",
+    "ninja": "1.13.2",
+    "python": "3.13.14",
+    "build_type": "Release"
+  },
+  "protocol_sha256": "e9d970ad970bf8982be3acc1b94c70a38520b9b49ff78eed0bb0e7a4f330b38f",
+  "external_manifest_sha256": "7d8fe2e83da5206439ae2faa9a14ea6139a183dd56aa9a29780435dd17d2ede4",
+  "checks": [
+    {
+      "name": "new Python tests",
+      "passed": 90,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "new native test target",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "existing CTest suites",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "existing router Python tests",
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "existing data Python tests",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 2
+    },
+    {
+      "name": "existing continuation Python tests",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "verify-external",
+      "status": "pass"
+    },
+    {
+      "name": "verify_artifacts.py",
+      "status": "pass"
+    }
+  ],
+  "native_worker_starts": {
+    "per_test_run": 15,
+    "limit_per_test_run": 24,
+    "all_development_runs": 66
+  },
+  "blocked": [
+    "corrected classical roster",
+    "frozen comparison models",
+    "threshold selection from authorized validation",
+    "final release"
+  ],
+  "linux_clean_clone": {
+    "os": "Ubuntu ARM64",
+    "compiler": "GCC 15.2.0",
+    "python": "3.14.4",
+    "ctest": {
+      "passed": 7,
+      "failed": 0
+    },
+    "new_python_tests": {
+      "passed": 89,
+      "failed": 0,
+      "skipped": 1
+    }
+  }
+}

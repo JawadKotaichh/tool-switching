@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "protocol": "R2_R5_R8_V1",
+  "repetitions": 3,
+  "aggregation": "arithmetic_mean",
+  "clock": "monotonic_wall_seconds",
+  "timed_workers": 1,
+  "schedule_seed": 42,
+  "preprocessing_cap_seconds": 120.0,
+  "final_caps": [
+    {"max_jobs": 15, "seconds": 120.0},
+    {"max_jobs": 20, "seconds": 360.0},
+    {"max_jobs": 25, "seconds": 600.0},
+    {"max_jobs": null, "seconds": 1200.0}
+  ],
+  "worker_memory_bytes": 8589934592,
+  "memo_entry_limit": 10000000,
+  "short_stage_seconds": 0.001,
+  "hgs": {"seed": 42, "population": 20, "offspring_batch": 40, "elite": 10, "closest": 3, "no_improvement": 0},
+  "attempts_per_repetition": 3,
+  "clock_tolerance_seconds": 1.0,
+  "native_margin": {"max_seconds": 0.02, "cap_fraction": 0.1},
+  "component_tolerance_seconds": 0.001,
+  "published_threshold": 4,
+  "threshold_order": [4, 0, 1, 2, 3, 5, 6, 7, 8, "always_pi", "always_pe"],
+  "thread_environment": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
+}
