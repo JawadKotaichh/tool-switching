@@ -1,0 +1,12 @@
+{
+  "campaign_id": "315b3d259440da68",
+  "campaign_sha256": "39af4641fee2f693353a9c58d2e1f8baed7d7e127ca206c5abc0e1c6cfbe43d8",
+  "complete": true,
+  "exhausted": [],
+  "journal_sha256": "99a49eede39392d253d88e0eb85a5293ad4b5ba05107f8726845fe47ba39ddcc",
+  "kind": "result_index",
+  "mode": "validation",
+  "plan_sha256": "09be4f96757b250022b281ee9b1cb8966c392e87fc9c86d9eba37e07ca39fbb8",
+  "schema_version": 1,
+  "test_only": false
+}

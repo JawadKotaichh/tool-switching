@@ -1,0 +1,22 @@
+{
+  "command": [
+    "C:\\Users\\jawad\\OneDrive\\Desktop\\Projects\\tool-switching\\.venv\\Scripts\\ctest.exe",
+    "--test-dir",
+    "C:\\Users\\jawad\\ssp-build-phase3",
+    "-C",
+    "Release",
+    "--output-on-failure",
+    "--timeout",
+    "30"
+  ],
+  "exit_code": 0,
+  "failed": 0,
+  "log_sha256": "bde373785e52514ebd21a8ed24cd106898e8e160a8c0bfb50dadfa78e1c1373a",
+  "passed": true,
+  "ran": 7,
+  "skipped": [],
+  "sources": "0d7e9429343808d5edf264b4fdcc87852c8144631cf687da6c813769a5259ec5",
+  "suite": "ctest",
+  "utc": "2026-12-29T21:59:55+00:00",
+  "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+}

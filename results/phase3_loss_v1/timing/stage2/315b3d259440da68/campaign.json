@@ -1,0 +1,356 @@
+{
+  "authorization_sha256": "901448a5d56875498c1aa73968d0a88c408eb7c5a12184c2d3245e9163191a1c",
+  "build": {
+    "build_type": "Release",
+    "compiler": "GNU",
+    "compiler_version": "15.1.0",
+    "cxx_flags": " -O3 -DNDEBUG",
+    "generator": "Ninja",
+    "sources_sha256": "7a227abf11080acfaba5111c885fcf0f5552382ee57964e3982973ddcc4b3b04",
+    "target": "Windows AMD64"
+  },
+  "commit": "5e678f9443064c067a7072ea87125467d1337cb3",
+  "environment": {
+    "clock": "time.monotonic",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "dependencies": {
+      "numpy": "2.5.0",
+      "psutil": "7.2.2"
+    },
+    "host": "6fb8b263e4aab2628642cf89040a215ab0ed824e79c35903e812f9b710a60258",
+    "logical_cores": 16,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cores": 8,
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "ram_bytes": 16483872768,
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "evidence": {
+    "classical_catalog_sha256": "365c6f1e76efa7628276a1db2480451cab4fd9a8c6638af7f19f4564dd8f7f84",
+    "external_manifest_sha256": "7d8fe2e83da5206439ae2faa9a14ea6139a183dd56aa9a29780435dd17d2ede4",
+    "models": {
+      "hist42": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_42/attempt-1796069117466358400/models/mlp.sspmodel",
+        "policy": "hist42",
+        "seed": 42,
+        "sha256": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Old deployment-aware MLP. Trained on all 41,000 states, including the 24 originals removed here.",
+          "roster_sha256": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34"
+        }
+      },
+      "hist43": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_43/attempt-1796069142491333700/models/mlp.sspmodel",
+        "policy": "hist43",
+        "seed": 43,
+        "sha256": "86b7180e47eb6d8e2a3ab170d0acc2e84b7f212392addfb9ca4a3196edbf5510",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Old deployment-aware MLP. Trained on all 41,000 states, including the 24 originals removed here.",
+          "roster_sha256": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34"
+        }
+      },
+      "hist44": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_44/attempt-1796069161497171900/models/mlp.sspmodel",
+        "policy": "hist44",
+        "seed": 44,
+        "sha256": "5a3eb323b66d2dee8848d1a1754f74b97084ca9032817c3b100d4cddac5dd437",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Old deployment-aware MLP. Trained on all 41,000 states, including the 24 originals removed here.",
+          "roster_sha256": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34"
+        }
+      },
+      "m0-s42": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m0-s42/attempt-1/models/mlp.sspmodel",
+        "policy": "m0-s42",
+        "seed": 42,
+        "sha256": "cbe36a41873f27de51e160c0c8a87d42440e22578d37d8cfc803847d2277d22f",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m0-s43": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m0-s43/attempt-1/models/mlp.sspmodel",
+        "policy": "m0-s43",
+        "seed": 43,
+        "sha256": "358615f39673025f21de66705c4d35eda812d46a41e381c7d345e1f9d627df45",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m0-s44": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m0-s44/attempt-1/models/mlp.sspmodel",
+        "policy": "m0-s44",
+        "seed": 44,
+        "sha256": "71552b6e6abad19a74799ccecdeff8e29d1c3f13e2b43f91e4de9ce6ebce5f3d",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m1-s42": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m1-s42/attempt-1/models/mlp.sspmodel",
+        "policy": "m1-s42",
+        "seed": 42,
+        "sha256": "ebf9f842dcb1f5e8242e988062c915126ae78e6118ebdeaa02c28a4215c52ef4",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m1-s43": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m1-s43/attempt-1/models/mlp.sspmodel",
+        "policy": "m1-s43",
+        "seed": 43,
+        "sha256": "470362e8e9cb764983e31ccc6136427df749f684e176057ae48afa644f9a9a07",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m1-s44": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m1-s44/attempt-1/models/mlp.sspmodel",
+        "policy": "m1-s44",
+        "seed": 44,
+        "sha256": "1a6d88c483f2b2581edea8d97f7a0a45431d58b0ed2921aa992e779247dd0650",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m2-s42": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m2-s42/attempt-1/models/mlp.sspmodel",
+        "policy": "m2-s42",
+        "seed": 42,
+        "sha256": "5c74b91482ecf846d17799ade01b22644da149b61a884153dd2953ab1aead642",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m2-s43": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m2-s43/attempt-1/models/mlp.sspmodel",
+        "policy": "m2-s43",
+        "seed": 43,
+        "sha256": "a08927082543c1eed0a489c5dbf47c2d77c677f75b6e813b1ad7057fdb367a53",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m2-s44": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m2-s44/attempt-1/models/mlp.sspmodel",
+        "policy": "m2-s44",
+        "seed": 44,
+        "sha256": "9c897b27702d9b6c86946de34081bea3a262b8dcd0a3c7c8b3f748966c8879bf",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m3-s42-k2": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m3-s42-k2/attempt-1/models/mlp.sspmodel",
+        "policy": "m3-s42-k2",
+        "seed": 42,
+        "sha256": "7a99fa97ff50732849adaa49569bfbea0e780aeb1a51e82f0e370188135cb533",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m3-s43": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m3-s43/attempt-1/models/mlp.sspmodel",
+        "policy": "m3-s43",
+        "seed": 43,
+        "sha256": "5e67b760d2fcf3f0bddfa9a23c06e892d0f8a5f8ccf983ee17ff5b7fe71a679e",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m3-s44": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m3-s44/attempt-1/models/mlp.sspmodel",
+        "policy": "m3-s44",
+        "seed": 44,
+        "sha256": "5d920efaff3993f34c5683e9e1f0927aeeb752bc59fd42dc5b9b4427142390db",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m4-s42-k3": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m4-s42-k3/attempt-1/models/mlp.sspmodel",
+        "policy": "m4-s42-k3",
+        "seed": 42,
+        "sha256": "5e619c6d1d2e5a82d22f7391563a3f6809a74a2c10e0c403da0d49881a1b18ec",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m4-s43": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m4-s43/attempt-1/models/mlp.sspmodel",
+        "policy": "m4-s43",
+        "seed": 43,
+        "sha256": "ed1469b0a0c2b4828729d8ec78ceba46b70b258f8ebeb1f6338b32a6d3ceaa62",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      },
+      "m4-s44": {
+        "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+        "method": "mlp",
+        "path": "results/phase3_loss_v1/models/m4-s44/attempt-1/models/mlp.sspmodel",
+        "policy": "m4-s44",
+        "seed": 44,
+        "sha256": "8d8dbb59c16c8201eee8ffcc312d6d107b8b2a0bb0a4929b390cdfb53db66f0f",
+        "training": {
+          "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+          "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+          "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+        }
+      }
+    },
+    "models_sha256": "b140dd060149697410b6a961852a26d6bd1006d693e47ef03bb7928aab5295e6",
+    "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898",
+    "structure_groups_sha256": "e2b9211898761a2888f5907bf1a9fb9eb331d8a6a0adc6e08747e3d49afce6e7"
+  },
+  "hgs_seed": 42,
+  "kind": "campaign",
+  "memo_entry_limit": 10000000,
+  "mode": "validation",
+  "models": {
+    "hist42": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d",
+    "hist43": "86b7180e47eb6d8e2a3ab170d0acc2e84b7f212392addfb9ca4a3196edbf5510",
+    "hist44": "5a3eb323b66d2dee8848d1a1754f74b97084ca9032817c3b100d4cddac5dd437",
+    "m0-s42": "cbe36a41873f27de51e160c0c8a87d42440e22578d37d8cfc803847d2277d22f",
+    "m0-s43": "358615f39673025f21de66705c4d35eda812d46a41e381c7d345e1f9d627df45",
+    "m0-s44": "71552b6e6abad19a74799ccecdeff8e29d1c3f13e2b43f91e4de9ce6ebce5f3d",
+    "m1-s42": "ebf9f842dcb1f5e8242e988062c915126ae78e6118ebdeaa02c28a4215c52ef4",
+    "m1-s43": "470362e8e9cb764983e31ccc6136427df749f684e176057ae48afa644f9a9a07",
+    "m1-s44": "1a6d88c483f2b2581edea8d97f7a0a45431d58b0ed2921aa992e779247dd0650",
+    "m2-s42": "5c74b91482ecf846d17799ade01b22644da149b61a884153dd2953ab1aead642",
+    "m2-s43": "a08927082543c1eed0a489c5dbf47c2d77c677f75b6e813b1ad7057fdb367a53",
+    "m2-s44": "9c897b27702d9b6c86946de34081bea3a262b8dcd0a3c7c8b3f748966c8879bf",
+    "m3-s42-k2": "7a99fa97ff50732849adaa49569bfbea0e780aeb1a51e82f0e370188135cb533",
+    "m3-s43": "5e67b760d2fcf3f0bddfa9a23c06e892d0f8a5f8ccf983ee17ff5b7fe71a679e",
+    "m3-s44": "5d920efaff3993f34c5683e9e1f0927aeeb752bc59fd42dc5b9b4427142390db",
+    "m4-s42-k3": "5e619c6d1d2e5a82d22f7391563a3f6809a74a2c10e0c403da0d49881a1b18ec",
+    "m4-s43": "ed1469b0a0c2b4828729d8ec78ceba46b70b258f8ebeb1f6338b32a6d3ceaa62",
+    "m4-s44": "8d8dbb59c16c8201eee8ffcc312d6d107b8b2a0bb0a4929b390cdfb53db66f0f"
+  },
+  "plan_sha256": "09be4f96757b250022b281ee9b1cb8966c392e87fc9c86d9eba37e07ca39fbb8",
+  "protocol_sha256": "d9d97b1a0c55672595e65a5959ddbcf3ca7c18d218919da99b60d42bcbcf05bf",
+  "schedule_sha256": "09fd8a7191a6d4cb4ce90f7f0d049a3158c319026351cbfb60e7bf7e8f4b608e",
+  "schema_version": 1,
+  "sources": {
+    "CMakeLists.txt": "e236650881e33e0f7f29307da9f6d08e98b370773b4a9f767d65181808986e1e",
+    "PE-B&B/src/pe_students.hpp": "88fd2b5aeb120cd9cf6ebdd77af94adea403e81268935c66c5c8b99baed72106",
+    "PI-B&B/scripts/campaign_resources.py": "5cdff0d001ca3864a141a31b9d57487d2f565ae33cb8bdf1dc070db317ef9bff",
+    "PI-B&B/scripts/prepare_benchmarks.py": "174e9a168ba6b0872ddf7db694324a91629b6c8d17cfa21c8598275f8884f43c",
+    "PI-B&B/scripts/run_pi_depth1_balanced_15h_v1.py": "acd1614b795f962c03637976dab515a6e97fd36c3e1e2d2103b1496fecf9e749",
+    "PI-B&B/scripts/run_pi_depth1_dataset_a2_v1.py": "1a490d72ec90aa12f36ad5ce77e8b8a4735e62c91c2ab6e8c757afa63773b8df",
+    "PI-B&B/scripts/run_pi_depth1_targeted_11_13.py": "1b53dfb73503be98112eaef712fc9cb2fcb5f0062bebe0d28d7c1b9a0ae1f73f",
+    "PI-B&B/src/diagnostic_json.hpp": "e634d421ac0828e5ccd863395cfe58eecda2441c446bc405d924ebcff1cfba78",
+    "PI-B&B/src/instance.cpp": "dae9486bdbfb40681798441747b69b317bc1cc5e7c8ddb950e60398add1e830d",
+    "PI-B&B/src/instance.hpp": "864578156cdfc6cd52322cf72f5724fe682e6e4585afe6ebe11b38258192fc1f",
+    "PI-B&B/src/paper_ssp/core.hpp": "6daf57744d1a3b7a0c81ed2c7961b81265cd66ce48be51444bb0dc64095d0b5d",
+    "PI-B&B/src/paper_ssp/depth1.hpp": "2903b4f3eaf0b5faa07787de9cd9146bf05c962e4753d4dbeaaa8547e94000c5",
+    "PI-B&B/src/paper_ssp/mlp.hpp": "9ca0e732dcbc1a7e94c5297eebbe73c57166e8e1ea2a56889cbf0b8ddafa3ea9",
+    "PI-B&B/src/paper_ssp/students.hpp": "cbedb90558f8670160564869f9fef14f670fef0420920d06270eb070994aae5d",
+    "experiments/r2_r5_r8/__init__.py": "51d20ed08c8836c1d3d9a2a8aed7576a36d9db3727d1066cca3ccda738b50228",
+    "experiments/r2_r5_r8/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "experiments/r2_r5_r8/campaign.py": "9e6d9edef53738cb171744a439bf7238e4a22129a14e042462536a165e73f7b6",
+    "experiments/r2_r5_r8/cli.py": "6bf5145800558e134a07746ae462ae0ee095985abc8a6fe78f0e5540f4237a39",
+    "experiments/r2_r5_r8/common.py": "91060dd229ae917c02484a953f069cf7925f0ea72f083e5e6021aabe7069309d",
+    "experiments/r2_r5_r8/configs.py": "b4908d4246debd86ddf1dcaeff5acd8d4beecb569423024ff1b9fc848a60ec0f",
+    "experiments/r2_r5_r8/external.py": "9fc1ce54c5eb677ea7f7237bb83176ec204fe57c62b0ac6e87abb5b5e16d0fd9",
+    "experiments/r2_r5_r8/graphs.py": "327c8c7c40ff52c8c8ee33e3187d605c68f125b7c8124c684eede1cd782f8540",
+    "experiments/r2_r5_r8/journal.py": "72d5be1a2c6b22df64a0ba6ed1e0e3b6c4718ce67f012ea78890f0e8893726a5",
+    "experiments/r2_r5_r8/measure.py": "50648abc3156e29a826b933a456c1c412a6966a02cf2a4e8f3cd0cf4e1f095f4",
+    "experiments/r2_r5_r8/native/CMakeLists.txt": "b40bc10aa8b351a4af972ede1fdbb79dcdaaee5e99caf52256e858ac6f9330bb",
+    "experiments/r2_r5_r8/native/generate.py": "31b29fd37f2560c7059daa3e9fa2c7c7c286c70373fadd4902bb8185416d9d44",
+    "experiments/r2_r5_r8/native/main.cpp": "9baf15378372db44ff4afaac28660091d03bac61293f2f0783efc65c2250b864",
+    "experiments/r2_r5_r8/native/pipeline.hpp": "7eb30cf5acd9c7438a1e49f7330d0d25172969ee080fed87999dbeb8a6f5283f",
+    "experiments/r2_r5_r8/native/test_pipeline.cpp": "48e3a61d62ffeb87662d412d3432be014cdf7f9cfa30ac137f25e68ee797eff3",
+    "experiments/r2_r5_r8/plans.py": "0c91cab8f663093dc93e2da23ff2b72b1ac788fa2da4f3b73071e011e4051b53",
+    "experiments/r2_r5_r8/protocol.json": "e9d970ad970bf8982be3acc1b94c70a38520b9b49ff78eed0bb0e7a4f330b38f",
+    "experiments/r2_r5_r8/protocol.py": "714d6390a1afe2cd8927075223192d7020b50473d3fd6c5c502c0c399232e3b2",
+    "experiments/r2_r5_r8/release.py": "9298dcd169a70a2beb6b314cb9c186e3f19d04550ef233b48d2ad48ba2db6ec0",
+    "experiments/r2_r5_r8/rosters.py": "3b21cf5b7ab1bfafd39c62a1c9b5bc4f2b078bca54b0ee9f9344e3f2ceeae36c",
+    "experiments/r2_r5_r8/schedule.py": "779c18093b303c2d4f889a7d91d53f81eb26adb3199fdcd8247360b8710e098d",
+    "experiments/r2_r5_r8/selection.py": "a776f6fd5c752f71bb4f96ea4f5b6408008be45f0ec546d251e97155e2a2e01a",
+    "experiments/r2_r5_r8/summary.py": "3ea8fece04ba618730c1901589d6e68907e6f20e4649a19984aba36ba7240bc8",
+    "experiments/r2_r5_r8/worker.py": "31603ac487ca535260648d0826b961d9ed30239ea509ba0afe4f698737d85028",
+    "results/deployment_aware_pi_v1/instrument.py": "5e68bbaa8ad8942cf9ff433bb1208b116e8e387a4f438b0346e1987af7b600c8",
+    "results/deployment_aware_pi_v1/timing_safety.py": "2d8c6522d48047bcf7d47a734af562a72eef90671e57a1023bf824128d2b525e",
+    "router/native/cbb.hpp": "31a4025517412035b7afdd88fc168c43b34dd9d5bf888c3f703f1d3022df94f7",
+    "router/native/enriched_hgs.hpp": "52c44bece4f226b5adbde097db9c67d705214e35bb9edf43a141dc8c57c37ac7",
+    "router/native/learned_order.hpp": "b0f38349e20dfbea5ef6f2b69a211e123cf20c9a21a9ff2475da53da76716c11",
+    "router/native/main.cpp": "e2d5a9fa0d6ce594a8d8ab0501d359cf82d6a7fa2ad9039fb8bcebd506066104",
+    "router/run_cbb.py": "bcfd51caf1f2c29526b8d46d48af8f5179af5a383c3f99096012a96d7291a2b3"
+  },
+  "test_only": false,
+  "timed_workers": 1,
+  "worker_memory_bytes": 2147483648,
+  "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+}

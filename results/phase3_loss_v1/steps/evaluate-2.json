@@ -1,0 +1,12 @@
+{
+  "finished_utc": "2026-12-30T01:48:36+00:00",
+  "inputs": {
+    "authorization": "901448a5d56875498c1aa73968d0a88c408eb7c5a12184c2d3245e9163191a1c",
+    "plan": "5350e75616dccb9be7049662e2d9da346b1a30850185c450dd77d3869ea8923c"
+  },
+  "outputs": {
+    "timing/stage2/315b3d259440da68/result-index-18974.json": "2874c52d4d6629f81a92796238a825dad49194457c42701a88a7bfe6a06c202e",
+    "timing/stage2/latest.json": "cfcb0ad1d47a3b8bedf07fd2cd1fbd21ec307a08b480fe1a7e13e3623f67189b"
+  },
+  "step": "evaluate-2"
+}

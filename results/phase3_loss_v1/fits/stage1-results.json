@@ -1,0 +1,122 @@
+{
+  "fits": [
+    {
+      "attempts": 1,
+      "best_epoch": 2,
+      "epochs": 12,
+      "id": "m0-s42",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 17.378664699999717
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 12,
+      "epochs": 22,
+      "id": "m1-s42",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 32.85795499999995
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 46,
+      "epochs": 56,
+      "id": "m2-s42",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 78.74894359999962
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 2,
+      "epochs": 12,
+      "id": "m3-s42-k0",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 20.45818079999981
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 2,
+      "epochs": 12,
+      "id": "m3-s42-k1",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 20.07168049999973
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 5,
+      "epochs": 15,
+      "id": "m3-s42-k2",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 28.414459799999804
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 18,
+      "epochs": 28,
+      "id": "m3-s42-k3",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 39.41464159999987
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 5,
+      "epochs": 15,
+      "id": "m3-s42-k4",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 21.76274280000007
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 2,
+      "epochs": 12,
+      "id": "m4-s42-k0",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 18.205538900000192
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 2,
+      "epochs": 12,
+      "id": "m4-s42-k1",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 16.91561079999974
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 9,
+      "epochs": 19,
+      "id": "m4-s42-k2",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 27.301739800000178
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 10,
+      "epochs": 20,
+      "id": "m4-s42-k3",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 28.36883689999968
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 28,
+      "epochs": 38,
+      "id": "m4-s42-k4",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 51.730698400000165
+    }
+  ],
+  "stage": 1
+}

@@ -1,0 +1,117 @@
+{
+  "checks": {
+    "coefficient choice": {
+      "detail": {
+        "m3": 2,
+        "m4": 3
+      },
+      "passed": true
+    },
+    "finished steps": {
+      "detail": [
+        "authorize-roster",
+        "authorize-stage1",
+        "authorize-stage2",
+        "derive-scales",
+        "draft-roster",
+        "evaluate-1",
+        "evaluate-2",
+        "init",
+        "offline-1",
+        "offline-2",
+        "plan-fits-1",
+        "plan-fits-2",
+        "plan-timing-1",
+        "plan-timing-2",
+        "preflight",
+        "select-coefficients",
+        "train-1",
+        "train-2"
+      ],
+      "passed": true
+    },
+    "fits": {
+      "detail": {
+        "m0-s42": "COMPLETE",
+        "m0-s43": "COMPLETE",
+        "m0-s44": "COMPLETE",
+        "m1-s42": "COMPLETE",
+        "m1-s43": "COMPLETE",
+        "m1-s44": "COMPLETE",
+        "m2-s42": "COMPLETE",
+        "m2-s43": "COMPLETE",
+        "m2-s44": "COMPLETE",
+        "m3-s42-k0": "COMPLETE",
+        "m3-s42-k1": "COMPLETE",
+        "m3-s42-k2": "COMPLETE",
+        "m3-s42-k3": "COMPLETE",
+        "m3-s42-k4": "COMPLETE",
+        "m3-s43": "COMPLETE",
+        "m3-s44": "COMPLETE",
+        "m4-s42-k0": "COMPLETE",
+        "m4-s42-k1": "COMPLETE",
+        "m4-s42-k2": "COMPLETE",
+        "m4-s42-k3": "COMPLETE",
+        "m4-s42-k4": "COMPLETE",
+        "m4-s43": "COMPLETE",
+        "m4-s44": "COMPLETE"
+      },
+      "passed": true
+    },
+    "frozen inputs": {
+      "detail": {
+        "configs/collection-optimized-frozen.json": "5236b542b0b632cb7fd8131a06a43179c17cd12e8fe212a14179982b70662980",
+        "dataset/deployment_aware_optimized/manifest.json": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "features-and-costs.npz": "3fca72d6683d93ab637155b0bf2ca04be5f4be53bc845dbcef104d29361d5f61",
+        "manifests/audit-v1.json": "1c343699c730214b7511d98b28af63f202e902ab304b0d1e8f748aad1941d35a",
+        "manifests/rosters-v1.json": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34",
+        "metadata.json": "50c3a062c4b718a4735c634fbc9825079980c8af5bac67680a7b8ec246fa86e3"
+      },
+      "passed": true
+    },
+    "offline numbers": {
+      "detail": 54,
+      "passed": true
+    },
+    "old models": {
+      "detail": {
+        "hist42": {
+          "path": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_42/attempt-1796069117466358400/models/mlp.sspmodel",
+          "seed": 42,
+          "sha256": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d"
+        },
+        "hist43": {
+          "path": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_43/attempt-1796069142491333700/models/mlp.sspmodel",
+          "seed": 43,
+          "sha256": "86b7180e47eb6d8e2a3ab170d0acc2e84b7f212392addfb9ca4a3196edbf5510"
+        },
+        "hist44": {
+          "path": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_44/attempt-1796069161497171900/models/mlp.sspmodel",
+          "seed": 44,
+          "sha256": "5a3eb323b66d2dee8848d1a1754f74b97084ca9032817c3b100d4cddac5dd437"
+        }
+      },
+      "passed": true
+    },
+    "scales and coefficients": {
+      "detail": {
+        "A_bar": 515.222289496232,
+        "O_bar": 0.9403818608078255,
+        "R_bar": 10.659177256769686,
+        "lambda_A0": 0.0018251963860633847,
+        "lambda_R0": 0.08822274347774686,
+        "states": 39928
+      },
+      "passed": true
+    },
+    "timing numbers, counted twice": {
+      "detail": {
+        "configurations": 46,
+        "runs": 14076
+      },
+      "passed": true
+    }
+  },
+  "passed": true,
+  "utc": "2026-12-30T01:52:16+00:00"
+}

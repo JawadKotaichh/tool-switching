@@ -1,0 +1,49 @@
+{
+  "approval": null,
+  "build_sha256": "303e392652215be0a8ee89504553c67db170cc966df599d389ad1a13e0adad21",
+  "environment_sha256": "6afb38d43734a29a883fa36d1a5c7ddbdea67aa405ecf8a8268335174bcb988d",
+  "kind": "validation_authorization",
+  "model_files": {
+    "hist42": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d",
+    "m0-s42": "cbe36a41873f27de51e160c0c8a87d42440e22578d37d8cfc803847d2277d22f",
+    "m1-s42": "ebf9f842dcb1f5e8242e988062c915126ae78e6118ebdeaa02c28a4215c52ef4",
+    "m2-s42": "5c74b91482ecf846d17799ade01b22644da149b61a884153dd2953ab1aead642",
+    "m3-s42-k0": "b6a700d1ccd7c6c3af3a8357b97bc9c4e1002fc14d9b2f9fb65320bd9f66d249",
+    "m3-s42-k1": "7a9588834e2b62982ffdf5c19cca8c8e0f191ddf91506610ea9f3f7c3867e0f6",
+    "m3-s42-k2": "7a99fa97ff50732849adaa49569bfbea0e780aeb1a51e82f0e370188135cb533",
+    "m3-s42-k3": "131a678569e845bd2bfddb2054ad1777570d574c74e48bdcc2c9395d2ffb5944",
+    "m3-s42-k4": "6e446916f257b782dfa9f4e6d3a1bef35b964da56246352989e9a06e8ce7c8d9",
+    "m4-s42-k0": "a5f94ef71974e970878540342d6e0dd4f24a0a2e61c0a8419c6ae3fa59f070c1",
+    "m4-s42-k1": "61b0477276f5f2e1939358800ec996e017d50887d0f69c108dde5231ffaf8646",
+    "m4-s42-k2": "dcc5ef72f7eb608c8cab06bac61425daaf26b554e7a8bf9b653acdaf08b06669",
+    "m4-s42-k3": "5e619c6d1d2e5a82d22f7391563a3f6809a74a2c10e0c403da0d49881a1b18ec",
+    "m4-s42-k4": "c92068a71a425960b7d0a18171da4bbadbf2b0ccc54085f5f642fb68093ecfe2"
+  },
+  "models": {
+    "path": "results/phase3_loss_v1/timing/stage1/models.json",
+    "sha256": "bad9f27ff6d6c97d8efd420836a6653802f498ed74c1ea7b786fdf72431f3c38"
+  },
+  "models_sha256": "5d21e14f6964a04631fe2abdcd3a34671a4c9d6ff7051687c9365caf1a71a277",
+  "phase3_sources": {
+    "campaign.py": "283eab99d0cb36e441ba6a9c050df733273b66b4f0210c0323dded12f12009e7",
+    "native_adapter.py": "74258158f63a331c5d060822723cd2e8620e22aceb30b0e4d68c733a5db4e627",
+    "protocol.py": "35f7a36665f28db53fe5cf5a46e0f627ba02262722609e7f632992fc9cd64003"
+  },
+  "plan_sha256": "cb11d7d1f6c8e4de04a1d9e5140e927113e4b76a4046fdfc14381e3f3169623a",
+  "protocol_sha256": "d9d97b1a0c55672595e65a5959ddbcf3ca7c18d218919da99b60d42bcbcf05bf",
+  "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898",
+  "rosters": {
+    "path": "results/phase3_loss_v1/approvals/roster.json",
+    "sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+  },
+  "schedule_sha256": "ec4f187b9aff03f8b134c6e1ad562d60b7b5242d45722439ac46e7fefb7ad124",
+  "schema_version": 1,
+  "scope": "validation",
+  "sources_sha256": "4c1f187638f1b70a56ce76a8c972f241f7b235f2ac49cb837c60f75a7d2aae0b",
+  "test_only": false,
+  "worker": {
+    "path": "C:\\Users\\jawad\\ssp-build-phase3\\r2_r5_r8\\ssp_r2_r5_r8_cbb.exe",
+    "sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+  },
+  "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+}

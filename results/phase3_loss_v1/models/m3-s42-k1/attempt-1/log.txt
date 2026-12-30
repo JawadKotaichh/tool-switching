@@ -1,0 +1,3 @@
+pi native parity passed on 240 saved states
+mlp native parity passed on 240 saved states
+m3-s42-k1 COMPLETE best epoch 2

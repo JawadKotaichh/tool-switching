@@ -1,0 +1,11 @@
+{
+  "finished_utc": "2026-12-29T21:59:32+00:00",
+  "inputs": {
+    "draft": "50f96978fedbb1e20f2f661ec3748f9b10407166ac3d3a4fa438fdf45a70ab13",
+    "messages": "49da01d6b4b74a911a6ef823bbf2fdb5bbba264f33beabbfc24168d1345f5b2f"
+  },
+  "outputs": {
+    "approvals/roster.json": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+  },
+  "step": "authorize-roster"
+}

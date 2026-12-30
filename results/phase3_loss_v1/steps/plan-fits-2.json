@@ -1,0 +1,17 @@
+{
+  "finished_utc": "2026-12-29T23:01:39+00:00",
+  "inputs": {
+    "coefficients.py": "10b877d8dff2975d2475970586c8a7d4f3f689b96bae1e800461fb62918a5dba",
+    "data.py": "efbd3101ca4911fb33869183217f322149957c42f8d71e2279d2555a12994e84",
+    "losses.py": "c436bb691bef21b5b4e9b90c605719d5446bd42ffeab967a791340e5b86c9709",
+    "protocol.py": "35f7a36665f28db53fe5cf5a46e0f627ba02262722609e7f632992fc9cd64003",
+    "scaler": "114bd7d0f290efd6a6cfde9588bc737800d13fc14317de03a27d9702a470424b",
+    "selection": "d327bb23465c5270077e25a2fa548fb0c342a54130cfac52c5d1cbe20a788b7a",
+    "trainer.py": "37b81d2185f029292348cffde12f0e9e345e8e767dd623e634f1b4b294992f01",
+    "trials": "f218e45d891c1525713ac62675917186ebd46841064cc74eff58f7361cfec1c0"
+  },
+  "outputs": {
+    "fits/stage2.json": "399d2287405e883dd3a163d2c698615847c97cfb00b4716dfec4bf9a9bdfc3f3"
+  },
+  "step": "plan-fits-2"
+}

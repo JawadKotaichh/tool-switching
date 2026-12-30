@@ -1,0 +1,3 @@
+pi native parity passed on 240 saved states
+mlp native parity passed on 240 saved states
+m1-s44 COMPLETE best epoch 41

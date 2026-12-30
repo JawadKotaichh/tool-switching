@@ -1,0 +1,28 @@
+{
+  "command": [
+    "C:\\Users\\jawad\\OneDrive\\Desktop\\Projects\\tool-switching\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-v",
+    "-s",
+    "experiments/r2_r5_r8/tests",
+    "-t",
+    ".",
+    "-p",
+    "test_r2.py"
+  ],
+  "exit_code": 0,
+  "failed": 0,
+  "log_sha256": "fe0c742e5b14e29942617969a4f3be4558a8e8ee8e13b23bd26a84eb8c9da69b",
+  "passed": true,
+  "ran": 28,
+  "skipped": [
+    "test_rebuild_from_the_official_archive_is_byte_identical (experiments.r2_r5_r8.tests.test_r2.FrozenDatasetTests.test_rebuild_from_the_official_archive_is_byte_identical) 'Official archive is not in the local cache'"
+  ],
+  "sources": "0d7e9429343808d5edf264b4fdcc87852c8144631cf687da6c813769a5259ec5",
+  "suite": "r5-r2",
+  "utc": "2026-12-29T21:59:53+00:00",
+  "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+}

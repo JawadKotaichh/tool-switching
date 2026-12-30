@@ -1,0 +1,13 @@
+{
+  "finished_utc": "2026-12-29T22:00:55+00:00",
+  "inputs": {
+    "paper": "89c386f125df8988c8677a633fd051d92761d2161fb75f4481228db579c3788f",
+    "roster": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898",
+    "worker": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+  },
+  "outputs": {
+    "environment.json": "d71c5be53a80ada6a2ee0650c52dce2bc9837ce9f7ed4bfec026f110289bf273",
+    "preflight.json": "a713d3b03714917a864a437ced9a47fdc095a8ce529edafa35631433bd20da48"
+  },
+  "step": "preflight"
+}

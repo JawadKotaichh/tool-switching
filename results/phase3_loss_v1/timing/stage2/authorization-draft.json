@@ -1,0 +1,53 @@
+{
+  "approval": null,
+  "build_sha256": "303e392652215be0a8ee89504553c67db170cc966df599d389ad1a13e0adad21",
+  "environment_sha256": "6afb38d43734a29a883fa36d1a5c7ddbdea67aa405ecf8a8268335174bcb988d",
+  "kind": "validation_authorization",
+  "model_files": {
+    "hist42": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d",
+    "hist43": "86b7180e47eb6d8e2a3ab170d0acc2e84b7f212392addfb9ca4a3196edbf5510",
+    "hist44": "5a3eb323b66d2dee8848d1a1754f74b97084ca9032817c3b100d4cddac5dd437",
+    "m0-s42": "cbe36a41873f27de51e160c0c8a87d42440e22578d37d8cfc803847d2277d22f",
+    "m0-s43": "358615f39673025f21de66705c4d35eda812d46a41e381c7d345e1f9d627df45",
+    "m0-s44": "71552b6e6abad19a74799ccecdeff8e29d1c3f13e2b43f91e4de9ce6ebce5f3d",
+    "m1-s42": "ebf9f842dcb1f5e8242e988062c915126ae78e6118ebdeaa02c28a4215c52ef4",
+    "m1-s43": "470362e8e9cb764983e31ccc6136427df749f684e176057ae48afa644f9a9a07",
+    "m1-s44": "1a6d88c483f2b2581edea8d97f7a0a45431d58b0ed2921aa992e779247dd0650",
+    "m2-s42": "5c74b91482ecf846d17799ade01b22644da149b61a884153dd2953ab1aead642",
+    "m2-s43": "a08927082543c1eed0a489c5dbf47c2d77c677f75b6e813b1ad7057fdb367a53",
+    "m2-s44": "9c897b27702d9b6c86946de34081bea3a262b8dcd0a3c7c8b3f748966c8879bf",
+    "m3-s42-k2": "7a99fa97ff50732849adaa49569bfbea0e780aeb1a51e82f0e370188135cb533",
+    "m3-s43": "5e67b760d2fcf3f0bddfa9a23c06e892d0f8a5f8ccf983ee17ff5b7fe71a679e",
+    "m3-s44": "5d920efaff3993f34c5683e9e1f0927aeeb752bc59fd42dc5b9b4427142390db",
+    "m4-s42-k3": "5e619c6d1d2e5a82d22f7391563a3f6809a74a2c10e0c403da0d49881a1b18ec",
+    "m4-s43": "ed1469b0a0c2b4828729d8ec78ceba46b70b258f8ebeb1f6338b32a6d3ceaa62",
+    "m4-s44": "8d8dbb59c16c8201eee8ffcc312d6d107b8b2a0bb0a4929b390cdfb53db66f0f"
+  },
+  "models": {
+    "path": "results/phase3_loss_v1/timing/stage2/models.json",
+    "sha256": "4b1085799fabf9ed83a0aa4c7bb9ed69628a5022b01a9e7761b284bd9a5c081f"
+  },
+  "models_sha256": "b140dd060149697410b6a961852a26d6bd1006d693e47ef03bb7928aab5295e6",
+  "phase3_sources": {
+    "campaign.py": "283eab99d0cb36e441ba6a9c050df733273b66b4f0210c0323dded12f12009e7",
+    "native_adapter.py": "74258158f63a331c5d060822723cd2e8620e22aceb30b0e4d68c733a5db4e627",
+    "protocol.py": "35f7a36665f28db53fe5cf5a46e0f627ba02262722609e7f632992fc9cd64003"
+  },
+  "plan_sha256": "09be4f96757b250022b281ee9b1cb8966c392e87fc9c86d9eba37e07ca39fbb8",
+  "protocol_sha256": "d9d97b1a0c55672595e65a5959ddbcf3ca7c18d218919da99b60d42bcbcf05bf",
+  "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898",
+  "rosters": {
+    "path": "results/phase3_loss_v1/approvals/roster.json",
+    "sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+  },
+  "schedule_sha256": "09fd8a7191a6d4cb4ce90f7f0d049a3158c319026351cbfb60e7bf7e8f4b608e",
+  "schema_version": 1,
+  "scope": "validation",
+  "sources_sha256": "4c1f187638f1b70a56ce76a8c972f241f7b235f2ac49cb837c60f75a7d2aae0b",
+  "test_only": false,
+  "worker": {
+    "path": "C:\\Users\\jawad\\ssp-build-phase3\\r2_r5_r8\\ssp_r2_r5_r8_cbb.exe",
+    "sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+  },
+  "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+}

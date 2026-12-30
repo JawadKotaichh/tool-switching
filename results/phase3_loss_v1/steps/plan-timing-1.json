@@ -1,0 +1,15 @@
+{
+  "finished_utc": "2026-12-29T22:12:08+00:00",
+  "inputs": {
+    "fits": "7331b9b386b8d194186c02c773aed8133b85c60c950102d89754c9c307df75e8",
+    "roster": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898",
+    "worker": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+  },
+  "outputs": {
+    "timing/stage1/authorization-draft.json": "6eb4481f8bf962aa6fc89497398f26eabca89158f68f44320fdf5ab0a4b27b02",
+    "timing/stage1/models.json": "bad9f27ff6d6c97d8efd420836a6653802f498ed74c1ea7b786fdf72431f3c38",
+    "timing/stage1/plan-summary.json": "1b751ceb1817dcc81321beae454883d773a896730aa5e5ea5dca816ff51b1d90",
+    "timing/stage1/plan.json": "9ac9f7194d2baf5d93dabde05c60fdfbfbaa51382b1beb405b29aac48a4a7532"
+  },
+  "step": "plan-timing-1"
+}

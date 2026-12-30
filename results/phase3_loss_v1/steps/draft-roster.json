@@ -1,0 +1,10 @@
+{
+  "finished_utc": "2026-12-29T21:59:28+00:00",
+  "inputs": {
+    "rosters": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34"
+  },
+  "outputs": {
+    "approvals/roster-draft.json": "50f96978fedbb1e20f2f661ec3748f9b10407166ac3d3a4fa438fdf45a70ab13"
+  },
+  "step": "draft-roster"
+}

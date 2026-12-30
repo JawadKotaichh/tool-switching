@@ -1,0 +1,10 @@
+{
+  "actual_configurations": 15,
+  "actual_runs": 4590,
+  "left_out": [],
+  "plan_sha256": "cb11d7d1f6c8e4de04a1d9e5140e927113e4b76a4046fdfc14381e3f3169623a",
+  "planned_configurations": 15,
+  "planned_runs": 4590,
+  "schedule_sha256": "ec4f187b9aff03f8b134c6e1ad562d60b7b5242d45722439ac46e7fefb7ad124",
+  "stage": 1
+}

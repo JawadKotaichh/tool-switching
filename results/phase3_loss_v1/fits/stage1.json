@@ -1,0 +1,135 @@
+{
+  "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+  "fits": [
+    {
+      "coefficient": null,
+      "family": "m0",
+      "id": "m0-s42",
+      "order": 1,
+      "seed": 42,
+      "stage": 1,
+      "trial": null
+    },
+    {
+      "coefficient": null,
+      "family": "m1",
+      "id": "m1-s42",
+      "order": 2,
+      "seed": 42,
+      "stage": 1,
+      "trial": null
+    },
+    {
+      "coefficient": null,
+      "family": "m2",
+      "id": "m2-s42",
+      "order": 3,
+      "seed": 42,
+      "stage": 1,
+      "trial": null
+    },
+    {
+      "coefficient": 1.8251963860633846e-05,
+      "family": "m3",
+      "id": "m3-s42-k0",
+      "order": 4,
+      "seed": 42,
+      "stage": 1,
+      "trial": 0
+    },
+    {
+      "coefficient": 0.00018251963860633848,
+      "family": "m3",
+      "id": "m3-s42-k1",
+      "order": 5,
+      "seed": 42,
+      "stage": 1,
+      "trial": 1
+    },
+    {
+      "coefficient": 0.0018251963860633847,
+      "family": "m3",
+      "id": "m3-s42-k2",
+      "order": 6,
+      "seed": 42,
+      "stage": 1,
+      "trial": 2
+    },
+    {
+      "coefficient": 0.018251963860633845,
+      "family": "m3",
+      "id": "m3-s42-k3",
+      "order": 7,
+      "seed": 42,
+      "stage": 1,
+      "trial": 3
+    },
+    {
+      "coefficient": 0.18251963860633846,
+      "family": "m3",
+      "id": "m3-s42-k4",
+      "order": 8,
+      "seed": 42,
+      "stage": 1,
+      "trial": 4
+    },
+    {
+      "coefficient": 0.0008822274347774687,
+      "family": "m4",
+      "id": "m4-s42-k0",
+      "order": 9,
+      "seed": 42,
+      "stage": 1,
+      "trial": 0
+    },
+    {
+      "coefficient": 0.008822274347774687,
+      "family": "m4",
+      "id": "m4-s42-k1",
+      "order": 10,
+      "seed": 42,
+      "stage": 1,
+      "trial": 1
+    },
+    {
+      "coefficient": 0.08822274347774686,
+      "family": "m4",
+      "id": "m4-s42-k2",
+      "order": 11,
+      "seed": 42,
+      "stage": 1,
+      "trial": 2
+    },
+    {
+      "coefficient": 0.8822274347774686,
+      "family": "m4",
+      "id": "m4-s42-k3",
+      "order": 12,
+      "seed": 42,
+      "stage": 1,
+      "trial": 3
+    },
+    {
+      "coefficient": 8.822274347774686,
+      "family": "m4",
+      "id": "m4-s42-k4",
+      "order": 13,
+      "seed": 42,
+      "stage": 1,
+      "trial": 4
+    }
+  ],
+  "kind": "fit_plan",
+  "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898",
+  "scaler_sha256": "114bd7d0f290efd6a6cfde9588bc737800d13fc14317de03a27d9702a470424b",
+  "schema_version": 1,
+  "sources": {
+    "coefficients.py": "10b877d8dff2975d2475970586c8a7d4f3f689b96bae1e800461fb62918a5dba",
+    "data.py": "efbd3101ca4911fb33869183217f322149957c42f8d71e2279d2555a12994e84",
+    "losses.py": "c436bb691bef21b5b4e9b90c605719d5446bd42ffeab967a791340e5b86c9709",
+    "protocol.py": "35f7a36665f28db53fe5cf5a46e0f627ba02262722609e7f632992fc9cd64003",
+    "trainer.py": "37b81d2185f029292348cffde12f0e9e345e8e767dd623e634f1b4b294992f01"
+  },
+  "stage": 1,
+  "trials_sha256": "f218e45d891c1525713ac62675917186ebd46841064cc74eff58f7361cfec1c0"
+}

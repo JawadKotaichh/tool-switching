@@ -1,0 +1,95 @@
+{
+  "fits": [
+    {
+      "attempts": 1,
+      "best_epoch": 4,
+      "epochs": 14,
+      "id": "m0-s43",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 15.107475499999964
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 26,
+      "epochs": 36,
+      "id": "m1-s43",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 33.02026649999971
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 13,
+      "epochs": 23,
+      "id": "m2-s43",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 22.18408350000027
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 3,
+      "epochs": 13,
+      "id": "m3-s43",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 15.20616549999977
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 15,
+      "epochs": 25,
+      "id": "m4-s43",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 29.099929699999848
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 3,
+      "epochs": 13,
+      "id": "m0-s44",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 14.839801599999191
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 41,
+      "epochs": 51,
+      "id": "m1-s44",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 57.02935520000028
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 3,
+      "epochs": 13,
+      "id": "m2-s44",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 12.506360600000335
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 13,
+      "epochs": 23,
+      "id": "m3-s44",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 23.72019420000015
+    },
+    {
+      "attempts": 1,
+      "best_epoch": 32,
+      "epochs": 42,
+      "id": "m4-s44",
+      "reason": null,
+      "status": "COMPLETE",
+      "training_seconds": 43.92525410000053
+    }
+  ],
+  "stage": 2
+}

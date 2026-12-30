@@ -1,0 +1,45 @@
+test_arithmetic_mean_and_sample_sd (experiments.r2_r5_r8.tests.test_r5.AggregateTests.test_arithmetic_mean_and_sample_sd) ... ok
+test_missing_repetition_has_no_mean (experiments.r2_r5_r8.tests.test_r5.AggregateTests.test_missing_repetition_has_no_mean) ... ok
+test_mixed_outcomes_and_unobserved_metrics (experiments.r2_r5_r8.tests.test_r5.AggregateTests.test_mixed_outcomes_and_unobserved_metrics) ... ok
+test_bad_evidence_stops_the_campaign_for_good (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_bad_evidence_stops_the_campaign_for_good) ... ok
+test_changed_identity_is_refused (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_changed_identity_is_refused) ... ok
+test_changed_instance_file_is_refused (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_changed_instance_file_is_refused) ... ok
+test_duplicate_record_with_a_valid_chain (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_duplicate_record_with_a_valid_chain) ... ok
+test_every_run_is_fresh_and_recorded (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_every_run_is_fresh_and_recorded) ... ok
+test_lock_and_memory_refusal (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_lock_and_memory_refusal) ... ok
+test_model_change_during_the_run (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_model_change_during_the_run) ... ok
+test_objective_conflict (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_objective_conflict) ... ok
+test_real_limits_are_never_retried (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_real_limits_are_never_retried) ... ok
+test_resume_after_interruption (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_resume_after_interruption) ... ok
+test_retry_then_success (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_retry_then_success) ... ok
+test_tampering_is_found (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_tampering_is_found) ... ok
+test_three_infrastructure_attempts_then_incomplete (experiments.r2_r5_r8.tests.test_r5.CampaignTests.test_three_infrastructure_attempts_then_incomplete) ... ok
+test_agreed_examples (experiments.r2_r5_r8.tests.test_r5.ChargeTests.test_agreed_examples) ... ok
+test_bad_components (experiments.r2_r5_r8.tests.test_r5.ChargeTests.test_bad_components) ... ok
+test_admission_needs_the_full_allowance (experiments.r2_r5_r8.tests.test_r5.JournalTests.test_admission_needs_the_full_allowance) ... ok
+test_partial_line_is_kept_aside (experiments.r2_r5_r8.tests.test_r5.JournalTests.test_partial_line_is_kept_aside) ... ok
+test_no_final_arm_without_a_routable_snapshot (experiments.r2_r5_r8.tests.test_r5.MatchedTests.test_no_final_arm_without_a_routable_snapshot) ... ok
+test_one_snapshot_per_repetition_and_one_pe_arm (experiments.r2_r5_r8.tests.test_r5.MatchedTests.test_one_snapshot_per_repetition_and_one_pe_arm) ... ok
+test_early_native_time_limit_is_refused (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_early_native_time_limit_is_refused) ... ok
+test_host_faults_are_retryable (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_host_faults_are_retryable) ... ok
+test_late_proof_is_a_time_limit (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_late_proof_is_a_time_limit) ... ok
+test_learned_model_only_on_a_pi_route (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_learned_model_only_on_a_pi_route) ... ok
+test_lost_boundary_blocks (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_lost_boundary_blocks) ... ok
+test_matched_snapshot_and_arms (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_matched_snapshot_and_arms) ... ok
+test_native_memory_limit_and_no_incumbent (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_native_memory_limit_and_no_incumbent) ... ok
+test_preprocessing_proof_skips_everything_else (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_preprocessing_proof_skips_everything_else) ... ok
+test_proof_and_exact_time_split (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_proof_and_exact_time_split) ... ok
+test_time_limits (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_time_limits) ... ok
+test_wrong_evidence_blocks (experiments.r2_r5_r8.tests.test_r5.MeterTests.test_wrong_evidence_blocks) ... ok
+test_agreed_constants (experiments.r2_r5_r8.tests.test_r5.ProtocolTests.test_agreed_constants) ... ok
+test_changed_protocol_file_is_refused (experiments.r2_r5_r8.tests.test_r5.ProtocolTests.test_changed_protocol_file_is_refused) ... ok
+test_changed_plan_is_refused (experiments.r2_r5_r8.tests.test_r5.ScheduleTests.test_changed_plan_is_refused) ... ok
+test_order_is_fixed_and_complete (experiments.r2_r5_r8.tests.test_r5.ScheduleTests.test_order_is_fixed_and_complete) ... ok
+test_crash_and_refused_memory (experiments.r2_r5_r8.tests.test_r5.WatchdogTests.test_crash_and_refused_memory) ... ok
+test_debug_build_is_refused (experiments.r2_r5_r8.tests.test_r5.WatchdogTests.test_debug_build_is_refused) ... ok
+test_kill_leaves_no_process_and_keeps_flushed_events (experiments.r2_r5_r8.tests.test_r5.WatchdogTests.test_kill_leaves_no_process_and_keeps_flushed_events) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 16.098s
+
+OK
