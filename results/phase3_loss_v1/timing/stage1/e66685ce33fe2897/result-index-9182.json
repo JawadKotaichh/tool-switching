@@ -1,0 +1,12 @@
+{
+  "campaign_id": "e66685ce33fe2897",
+  "campaign_sha256": "8c81956b5815db14fa6ef681a456d66a5d0d40e7d68c79116136461dad10b89f",
+  "complete": true,
+  "exhausted": [],
+  "journal_sha256": "97b35eead5e59ed2eafe0204c4bdc1007361b3407800f74f83eee236434856dc",
+  "kind": "result_index",
+  "mode": "validation",
+  "plan_sha256": "cb11d7d1f6c8e4de04a1d9e5140e927113e4b76a4046fdfc14381e3f3169623a",
+  "schema_version": 1,
+  "test_only": false
+}

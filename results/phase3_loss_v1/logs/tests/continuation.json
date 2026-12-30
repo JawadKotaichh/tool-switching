@@ -1,0 +1,24 @@
+{
+  "command": [
+    "C:\\Users\\jawad\\OneDrive\\Desktop\\Projects\\tool-switching\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-v",
+    "-s",
+    "C:\\Users\\jawad\\OneDrive\\Desktop\\Projects\\tool-switching\\results\\deployment_aware_pi_v1",
+    "-p",
+    "test_continuation.py"
+  ],
+  "exit_code": 0,
+  "failed": 0,
+  "log_sha256": "bb466e99ff2c39c7b90df97ed7b8b68456f4bfbfeadaa150c3301445926ea89e",
+  "passed": true,
+  "ran": 7,
+  "skipped": [],
+  "sources": "0d7e9429343808d5edf264b4fdcc87852c8144631cf687da6c813769a5259ec5",
+  "suite": "continuation",
+  "utc": "2026-12-29T21:59:43+00:00",
+  "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+}

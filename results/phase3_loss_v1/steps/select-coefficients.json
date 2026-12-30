@@ -1,0 +1,11 @@
+{
+  "finished_utc": "2026-12-29T23:01:38+00:00",
+  "inputs": {
+    "latest": "b67a2211e626c11737959c963107f5b0d0b307fb88c9988cb63e829808a6972b",
+    "trials": "f218e45d891c1525713ac62675917186ebd46841064cc74eff58f7361cfec1c0"
+  },
+  "outputs": {
+    "selection.json": "d327bb23465c5270077e25a2fa548fb0c342a54130cfac52c5d1cbe20a788b7a"
+  },
+  "step": "select-coefficients"
+}

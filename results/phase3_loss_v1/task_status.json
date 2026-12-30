@@ -1,0 +1,57 @@
+{
+  "3A": {
+    "outputs": [
+      "approvals/roster.json"
+    ],
+    "reason": "authorize finished",
+    "status": "PASSED",
+    "utc": "2026-12-29T21:59:32+00:00"
+  },
+  "3B": {
+    "outputs": [
+      "environment.json",
+      "preflight.json"
+    ],
+    "reason": "preflight finished",
+    "status": "PASSED",
+    "utc": "2026-12-29T22:00:55+00:00"
+  },
+  "3C": {
+    "outputs": [
+      "approvals/stage1-authorization.json",
+      "fits/stage1-results.json",
+      "models",
+      "offline"
+    ],
+    "reason": "authorize finished",
+    "status": "PASSED",
+    "utc": "2026-12-29T22:12:23+00:00"
+  },
+  "3D": {
+    "outputs": [
+      "selection.json",
+      "timing/stage1"
+    ],
+    "reason": "select-coefficients finished",
+    "status": "PASSED",
+    "utc": "2026-12-29T23:01:38+00:00"
+  },
+  "3E": {
+    "outputs": [
+      "fits/stage2-results.json",
+      "timing/stage2"
+    ],
+    "reason": "evaluate finished",
+    "status": "PASSED",
+    "utc": "2026-12-30T01:48:36+00:00"
+  },
+  "3F": {
+    "outputs": [
+      "Phase_3_Experimental_Report.md",
+      "artifact_manifest.json"
+    ],
+    "reason": "Report written from saved files",
+    "status": "PASSED",
+    "utc": "2026-12-30T01:52:17+00:00"
+  }
+}

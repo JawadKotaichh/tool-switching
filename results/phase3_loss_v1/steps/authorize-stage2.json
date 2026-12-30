@@ -1,0 +1,13 @@
+{
+  "finished_utc": "2026-12-29T23:08:19+00:00",
+  "inputs": {
+    "messages": "49da01d6b4b74a911a6ef823bbf2fdb5bbba264f33beabbfc24168d1345f5b2f",
+    "models": "4b1085799fabf9ed83a0aa4c7bb9ed69628a5022b01a9e7761b284bd9a5c081f",
+    "plan": "5350e75616dccb9be7049662e2d9da346b1a30850185c450dd77d3869ea8923c",
+    "worker": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+  },
+  "outputs": {
+    "approvals/stage2-authorization.json": "901448a5d56875498c1aa73968d0a88c408eb7c5a12184c2d3245e9163191a1c"
+  },
+  "step": "authorize-stage2"
+}

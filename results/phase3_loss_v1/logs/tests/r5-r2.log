@@ -1,0 +1,33 @@
+test_download_accepts_only_the_official_bytes (experiments.r2_r5_r8.tests.test_r2.ArchiveTests.test_download_accepts_only_the_official_bytes) ... ok
+test_only_set_three_is_returned (experiments.r2_r5_r8.tests.test_r2.ArchiveTests.test_only_set_three_is_returned) ... ok
+test_unsafe_members (experiments.r2_r5_r8.tests.test_r2.ArchiveTests.test_unsafe_members) ... ok
+test_wrong_hash_size_or_missing_file (experiments.r2_r5_r8.tests.test_r2.ArchiveTests.test_wrong_hash_size_or_missing_file) ... ok
+test_half_ones_round_up (experiments.r2_r5_r8.tests.test_r2.ConvertTests.test_half_ones_round_up) ... ok
+test_name_set_and_density_must_agree (experiments.r2_r5_r8.tests.test_r2.ConvertTests.test_name_set_and_density_must_agree) ... ok
+test_row_and_canonical_bytes (experiments.r2_r5_r8.tests.test_r2.ConvertTests.test_row_and_canonical_bytes) ... ok
+test_agreed_counts_and_roles (experiments.r2_r5_r8.tests.test_r2.FrozenDatasetTests.test_agreed_counts_and_roles) ... ok
+test_classical_catalog_has_no_external_rows (experiments.r2_r5_r8.tests.test_r2.FrozenDatasetTests.test_classical_catalog_has_no_external_rows) ... ok
+test_full_verification (experiments.r2_r5_r8.tests.test_r2.FrozenDatasetTests.test_full_verification) ... ok
+test_no_external_solver_output_or_release_exists (experiments.r2_r5_r8.tests.test_r2.FrozenDatasetTests.test_no_external_solver_output_or_release_exists) ... ok
+test_rebuild_from_the_official_archive_is_byte_identical (experiments.r2_r5_r8.tests.test_r2.FrozenDatasetTests.test_rebuild_from_the_official_archive_is_byte_identical) ... skipped 'Official archive is not in the local cache'
+test_equal_signature_is_not_enough (experiments.r2_r5_r8.tests.test_r2.GraphTests.test_equal_signature_is_not_enough) ... ok
+test_matches_exhaustive_oracle (experiments.r2_r5_r8.tests.test_r2.GraphTests.test_matches_exhaustive_oracle) ... ok
+test_permuted_ids_match (experiments.r2_r5_r8.tests.test_r2.GraphTests.test_permuted_ids_match) ... ok
+test_sides_cannot_be_swapped (experiments.r2_r5_r8.tests.test_r2.GraphTests.test_sides_cannot_be_swapped) ... ok
+test_unused_tools_and_capacity_modes (experiments.r2_r5_r8.tests.test_r2.GraphTests.test_unused_tools_and_capacity_modes) ... ok
+test_external_data_is_refused_under_any_disguise (experiments.r2_r5_r8.tests.test_r2.GuardTests.test_external_data_is_refused_under_any_disguise) ... ok
+test_same_structure_in_two_roles (experiments.r2_r5_r8.tests.test_r2.GuardTests.test_same_structure_in_two_roles) ... ok
+test_spoofed_roster_entry (experiments.r2_r5_r8.tests.test_r2.GuardTests.test_spoofed_roster_entry) ... ok
+test_valid_fixture_roster (experiments.r2_r5_r8.tests.test_r2.GuardTests.test_valid_fixture_roster) ... ok
+test_wrong_entries (experiments.r2_r5_r8.tests.test_r2.GuardTests.test_wrong_entries) ... ok
+test_bom_and_crlf_give_the_same_instance (experiments.r2_r5_r8.tests.test_r2.ParseTests.test_bom_and_crlf_give_the_same_instance) ... ok
+test_empty_job_and_unused_tool (experiments.r2_r5_r8.tests.test_r2.ParseTests.test_empty_job_and_unused_tool) ... ok
+test_machine_eligibility_must_match_job_sizes (experiments.r2_r5_r8.tests.test_r2.ParseTests.test_machine_eligibility_must_match_job_sizes) ... ok
+test_malformed_sources (experiments.r2_r5_r8.tests.test_r2.ParseTests.test_malformed_sources) ... ok
+test_no_feasible_capacity (experiments.r2_r5_r8.tests.test_r2.ParseTests.test_no_feasible_capacity) ... ok
+test_non_square_transpose_and_unsorted_capacities (experiments.r2_r5_r8.tests.test_r2.ParseTests.test_non_square_transpose_and_unsorted_capacities) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 10.436s
+
+OK (skipped=1)

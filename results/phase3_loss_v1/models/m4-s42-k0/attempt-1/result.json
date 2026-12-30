@@ -1,0 +1,60 @@
+{
+  "best_epoch": 2,
+  "best_validation_loss": 0.7268717185654937,
+  "epochs": 12,
+  "export_check": {
+    "exact_best_score_tie_states": 2,
+    "max_feature_error": 0.0,
+    "max_score_error": 4.440892098500626e-15,
+    "paper_sha256": "89c386f125df8988c8677a633fd051d92761d2161fb75f4481228db579c3788f",
+    "states": 240,
+    "synthetic_tie_checks": 5
+  },
+  "finished_utc": "2026-12-29T22:07:52+00:00",
+  "first_order_sha256": "b82ac2b105398274b78e35353735e860079b6b4d1555ac4a6834c02e3d593155",
+  "gradient_norm_max": 2.5210705096748294,
+  "gradient_norm_mean": 0.9235837179444238,
+  "id": "m4-s42-k0",
+  "initial_weights_sha256": "e03311ccdb23a2ab94678c0a91de0b88280f28eb286901d32a471834c3b59093",
+  "outputs": {
+    "history.json": "c08872f97f759954c5e639d3c2cfa98a46906fa471b28b1252486c2dde60ca90",
+    "models/mlp.pt": "a7f179a38798a47bd135beaee8badf2a575f79967d9bf49c57c5d361e48e270e",
+    "models/mlp.sspmodel": "a5f94ef71974e970878540342d6e0dd4f24a0a2e61c0a8419c6ae3fa59f070c1",
+    "models/mlp_scaler.joblib": "4543b73f1c8ba514b14813009d41ca229c3cf81bf733e829172caca451cd0cb5",
+    "native_parity.json": "32ecd4bf10fa277b766be89f4b905bad49e33e6ffeac86507d84da049915c9cd"
+  },
+  "process_seconds": 29.387286399999994,
+  "reason": null,
+  "spec": {
+    "coefficient": 0.0008822274347774687,
+    "family": "m4",
+    "id": "m4-s42-k0",
+    "order": 9,
+    "seed": 42,
+    "stage": 1,
+    "trial": 0
+  },
+  "started_utc": "2026-12-29T22:07:27+00:00",
+  "status": "COMPLETE",
+  "stopped_early": true,
+  "torch": "2.12.0+cpu",
+  "training": {
+    "activation": "ReLU",
+    "batch_states": 128,
+    "dtype": "float64",
+    "layers": [
+      31,
+      64,
+      32,
+      1
+    ],
+    "learning_rate": 0.001,
+    "max_epochs": 100,
+    "optimizer": "AdamW",
+    "patience": 10,
+    "threads": 1,
+    "weight_decay": 0.0001
+  },
+  "training_seconds": 18.205538900000192,
+  "warnings": []
+}

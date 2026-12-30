@@ -1,0 +1,10 @@
+test_direct_runs_match_the_exhaustive_optimum (experiments.r2_r5_r8.tests.test_native.NativeTests.test_direct_runs_match_the_exhaustive_optimum) ... ok
+test_final_arms_from_one_weak_snapshot (experiments.r2_r5_r8.tests.test_native.NativeTests.test_final_arms_from_one_weak_snapshot) ... ok
+test_fresh_snapshot_and_model_checks (experiments.r2_r5_r8.tests.test_native.NativeTests.test_fresh_snapshot_and_model_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.577s
+
+OK
+
+native worker processes started: 15

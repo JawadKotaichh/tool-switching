@@ -1,0 +1,19 @@
+Test project C:/Users/jawad/ssp-build-phase3
+    Start 1: ssp_tests
+1/7 Test #1: ssp_tests ........................   Passed    4.33 sec
+    Start 2: ssp_depth1_tests
+2/7 Test #2: ssp_depth1_tests .................   Passed    0.03 sec
+    Start 3: ssp_pi_depth1_online_tests
+3/7 Test #3: ssp_pi_depth1_online_tests .......   Passed    2.73 sec
+    Start 4: ssp_pe_tests
+4/7 Test #4: ssp_pe_tests .....................   Passed    5.45 sec
+    Start 5: ssp_router_stage_tests
+5/7 Test #5: ssp_router_stage_tests ...........   Passed    0.02 sec
+    Start 6: ssp_router_hgs_tests
+6/7 Test #6: ssp_router_hgs_tests .............   Passed    0.06 sec
+    Start 7: ssp_r2_r5_r8_native_tests
+7/7 Test #7: ssp_r2_r5_r8_native_tests ........   Passed    0.07 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =  12.79 sec

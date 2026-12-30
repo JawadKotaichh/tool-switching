@@ -1,0 +1,10 @@
+{
+  "finished_utc": "2026-12-29T23:07:51+00:00",
+  "inputs": {
+    "plan": "399d2287405e883dd3a163d2c698615847c97cfb00b4716dfec4bf9a9bdfc3f3"
+  },
+  "outputs": {
+    "fits/stage2-results.json": "c194febf6012445b1c80fb4be2f06d2d3b6ca3a07cc20f78c8a844ce729cf513"
+  },
+  "step": "train-2"
+}

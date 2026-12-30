@@ -1,0 +1,6 @@
+test_a_new_export_runs_with_2_gib (experiments.phase3_loss_v1.tests.native_checks.NativeChecks.test_a_new_export_runs_with_2_gib) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 12.075s
+
+OK

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\jawad\\OneDrive\\Desktop\\Projects\\tool-switching\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "experiments.phase3_loss_v1.tests.native_checks"
+  ],
+  "exit_code": 0,
+  "failed": 0,
+  "log_sha256": "29c9283134a4f34186634160a915ba201ab7a1613a8768f8b7b17b1f82bafe21",
+  "passed": true,
+  "ran": 1,
+  "skipped": [],
+  "sources": "0d7e9429343808d5edf264b4fdcc87852c8144631cf687da6c813769a5259ec5",
+  "suite": "phase3-native",
+  "utc": "2026-12-29T21:59:56+00:00",
+  "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+}

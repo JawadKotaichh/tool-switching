@@ -1,0 +1,361 @@
+{
+  "affected_instances": {},
+  "chosen": {
+    "m3": 2,
+    "m4": 3
+  },
+  "families": {
+    "m3": {
+      "at_grid_edge": false,
+      "coefficient": 0.0018251963860633847,
+      "dominant_instance_check": {
+        "without_top_1": {
+          "removed": [
+            "Crama__Tabela1__s2n006"
+          ],
+          "scores": [
+            {
+              "coefficient": 1.8251963860633846e-05,
+              "proofs": 303,
+              "sum_mean_charged_exact": "63500326596097/1649267441664",
+              "sum_mean_charged_seconds": 38.50214040000052,
+              "trial": 0
+            },
+            {
+              "coefficient": 0.00018251963860633848,
+              "proofs": 303,
+              "sum_mean_charged_exact": "20260566881163/549755813888",
+              "sum_mean_charged_seconds": 36.85375646666762,
+              "trial": 1
+            },
+            {
+              "coefficient": 0.0018251963860633847,
+              "proofs": 303,
+              "sum_mean_charged_exact": "119782110316475/3298534883328",
+              "sum_mean_charged_seconds": 36.31373156667147,
+              "trial": 2
+            },
+            {
+              "coefficient": 0.018251963860633845,
+              "proofs": 303,
+              "sum_mean_charged_exact": "276177342111359/6597069766656",
+              "sum_mean_charged_seconds": 41.863638233335074,
+              "trial": 3
+            },
+            {
+              "coefficient": 0.18251963860633846,
+              "proofs": 303,
+              "sum_mean_charged_exact": "270832844787169/6597069766656",
+              "sum_mean_charged_seconds": 41.05350623333667,
+              "trial": 4
+            }
+          ],
+          "trial": 2,
+          "winner_changes": false
+        },
+        "without_top_3": {
+          "removed": [
+            "Crama__Tabela1__s2n006",
+            "Catanzaro__Tabela2__datB4",
+            "Crama__Tabela1__s2n009"
+          ],
+          "scores": [
+            {
+              "coefficient": 1.8251963860633846e-05,
+              "proofs": 297,
+              "sum_mean_charged_exact": "24384609752831/824633720832",
+              "sum_mean_charged_seconds": 29.570231166667025,
+              "trial": 0
+            },
+            {
+              "coefficient": 0.00018251963860633848,
+              "proofs": 297,
+              "sum_mean_charged_exact": "47383933315931/1649267441664",
+              "sum_mean_charged_seconds": 28.73029086666732,
+              "trial": 1
+            },
+            {
+              "coefficient": 0.0018251963860633847,
+              "proofs": 297,
+              "sum_mean_charged_exact": "93432560557379/3298534883328",
+              "sum_mean_charged_seconds": 28.32547293333816,
+              "trial": 2
+            },
+            {
+              "coefficient": 0.018251963860633845,
+              "proofs": 297,
+              "sum_mean_charged_exact": "190227934987141/6597069766656",
+              "sum_mean_charged_seconds": 28.835216500001632,
+              "trial": 3
+            },
+            {
+              "coefficient": 0.18251963860633846,
+              "proofs": 297,
+              "sum_mean_charged_exact": "192751201802809/6597069766656",
+              "sum_mean_charged_seconds": 29.21769946666988,
+              "trial": 4
+            }
+          ],
+          "trial": 2,
+          "winner_changes": false
+        }
+      },
+      "reason": "Chosen by the fixed rule",
+      "scores": [
+        {
+          "coefficient": 1.8251963860633846e-05,
+          "proofs": 306,
+          "sum_mean_charged_exact": "129251673305533/2199023255552",
+          "sum_mean_charged_seconds": 58.77685603333384,
+          "trial": 0
+        },
+        {
+          "coefficient": 0.00018251963860633848,
+          "proofs": 306,
+          "sum_mean_charged_exact": "58168893962261/1099511627776",
+          "sum_mean_charged_seconds": 52.904300866667654,
+          "trial": 1
+        },
+        {
+          "coefficient": 0.0018251963860633847,
+          "proofs": 306,
+          "sum_mean_charged_exact": "115823362424575/2199023255552",
+          "sum_mean_charged_seconds": 52.67036723333831,
+          "trial": 2
+        },
+        {
+          "coefficient": 0.018251963860633845,
+          "proofs": 306,
+          "sum_mean_charged_exact": "427361370266731/6597069766656",
+          "sum_mean_charged_seconds": 64.78048366666842,
+          "trial": 3
+        },
+        {
+          "coefficient": 0.18251963860633846,
+          "proofs": 306,
+          "sum_mean_charged_exact": "418636112181643/6597069766656",
+          "sum_mean_charged_seconds": 63.45788766667025,
+          "trial": 4
+        }
+      ],
+      "scores_with_all_instances": [
+        {
+          "coefficient": 1.8251963860633846e-05,
+          "proofs": 306,
+          "sum_mean_charged_exact": "129251673305533/2199023255552",
+          "sum_mean_charged_seconds": 58.77685603333384,
+          "trial": 0
+        },
+        {
+          "coefficient": 0.00018251963860633848,
+          "proofs": 306,
+          "sum_mean_charged_exact": "58168893962261/1099511627776",
+          "sum_mean_charged_seconds": 52.904300866667654,
+          "trial": 1
+        },
+        {
+          "coefficient": 0.0018251963860633847,
+          "proofs": 306,
+          "sum_mean_charged_exact": "115823362424575/2199023255552",
+          "sum_mean_charged_seconds": 52.67036723333831,
+          "trial": 2
+        },
+        {
+          "coefficient": 0.018251963860633845,
+          "proofs": 306,
+          "sum_mean_charged_exact": "427361370266731/6597069766656",
+          "sum_mean_charged_seconds": 64.78048366666842,
+          "trial": 3
+        },
+        {
+          "coefficient": 0.18251963860633846,
+          "proofs": 306,
+          "sum_mean_charged_exact": "418636112181643/6597069766656",
+          "sum_mean_charged_seconds": 63.45788766667025,
+          "trial": 4
+        }
+      ],
+      "trial": 2,
+      "trial_with_all_instances": 2
+    },
+    "m4": {
+      "at_grid_edge": false,
+      "coefficient": 0.8822274347774686,
+      "dominant_instance_check": {
+        "without_top_1": {
+          "removed": [
+            "Crama__Tabela1__s2n006"
+          ],
+          "scores": [
+            {
+              "coefficient": 0.0008822274347774687,
+              "proofs": 303,
+              "sum_mean_charged_exact": "243510945768347/6597069766656",
+              "sum_mean_charged_seconds": 36.911985833337745,
+              "trial": 0
+            },
+            {
+              "coefficient": 0.008822274347774687,
+              "proofs": 303,
+              "sum_mean_charged_exact": "272309364878375/6597069766656",
+              "sum_mean_charged_seconds": 41.2773207666722,
+              "trial": 1
+            },
+            {
+              "coefficient": 0.08822274347774686,
+              "proofs": 303,
+              "sum_mean_charged_exact": "146340893070131/3298534883328",
+              "sum_mean_charged_seconds": 44.36542230000092,
+              "trial": 2
+            },
+            {
+              "coefficient": 0.8822274347774686,
+              "proofs": 303,
+              "sum_mean_charged_exact": "120170130828629/3298534883328",
+              "sum_mean_charged_seconds": 36.4313657666659,
+              "trial": 3
+            },
+            {
+              "coefficient": 8.822274347774686,
+              "proofs": 303,
+              "sum_mean_charged_exact": "347271564731831/6597069766656",
+              "sum_mean_charged_seconds": 52.64027469999913,
+              "trial": 4
+            }
+          ],
+          "trial": 3,
+          "winner_changes": false
+        },
+        "without_top_3": {
+          "removed": [
+            "Crama__Tabela1__s2n006",
+            "Catanzaro__Tabela2__datB4",
+            "Crama__Tabela1__s2n009"
+          ],
+          "scores": [
+            {
+              "coefficient": 0.0008822274347774687,
+              "proofs": 297,
+              "sum_mean_charged_exact": "191972345149091/6597069766656",
+              "sum_mean_charged_seconds": 29.09963846667036,
+              "trial": 0
+            },
+            {
+              "coefficient": 0.008822274347774687,
+              "proofs": 297,
+              "sum_mean_charged_exact": "63032684069799/2199023255552",
+              "sum_mean_charged_seconds": 28.663946100004523,
+              "trial": 1
+            },
+            {
+              "coefficient": 0.08822274347774686,
+              "proofs": 297,
+              "sum_mean_charged_exact": "15244761759439/549755813888",
+              "sum_mean_charged_seconds": 27.730060100000628,
+              "trial": 2
+            },
+            {
+              "coefficient": 0.8822274347774686,
+              "proofs": 297,
+              "sum_mean_charged_exact": "31384370439641/1099511627776",
+              "sum_mean_charged_seconds": 28.543918633332396,
+              "trial": 3
+            },
+            {
+              "coefficient": 8.822274347774686,
+              "proofs": 297,
+              "sum_mean_charged_exact": "182999180617051/6597069766656",
+              "sum_mean_charged_seconds": 27.739464199999173,
+              "trial": 4
+            }
+          ],
+          "trial": 2,
+          "winner_changes": true
+        }
+      },
+      "reason": "Chosen by the fixed rule",
+      "scores": [
+        {
+          "coefficient": 0.0008822274347774687,
+          "proofs": 306,
+          "sum_mean_charged_exact": "383790076973065/6597069766656",
+          "sum_mean_charged_seconds": 58.17584026667115,
+          "trial": 0
+        },
+        {
+          "coefficient": 0.008822274347774687,
+          "proofs": 306,
+          "sum_mean_charged_exact": "403373549383937/6597069766656",
+          "sum_mean_charged_seconds": 61.14435100000522,
+          "trial": 1
+        },
+        {
+          "coefficient": 0.08822274347774686,
+          "proofs": 306,
+          "sum_mean_charged_exact": "98521051332493/1649267441664",
+          "sum_mean_charged_seconds": 59.73624946666738,
+          "trial": 2
+        },
+        {
+          "coefficient": 0.8822274347774686,
+          "proofs": 306,
+          "sum_mean_charged_exact": "330327108683921/6597069766656",
+          "sum_mean_charged_seconds": 50.07179253333273,
+          "trial": 3
+        },
+        {
+          "coefficient": 8.822274347774686,
+          "proofs": 306,
+          "sum_mean_charged_exact": "60260501125693/824633720832",
+          "sum_mean_charged_seconds": 73.07547533333248,
+          "trial": 4
+        }
+      ],
+      "scores_with_all_instances": [
+        {
+          "coefficient": 0.0008822274347774687,
+          "proofs": 306,
+          "sum_mean_charged_exact": "383790076973065/6597069766656",
+          "sum_mean_charged_seconds": 58.17584026667115,
+          "trial": 0
+        },
+        {
+          "coefficient": 0.008822274347774687,
+          "proofs": 306,
+          "sum_mean_charged_exact": "403373549383937/6597069766656",
+          "sum_mean_charged_seconds": 61.14435100000522,
+          "trial": 1
+        },
+        {
+          "coefficient": 0.08822274347774686,
+          "proofs": 306,
+          "sum_mean_charged_exact": "98521051332493/1649267441664",
+          "sum_mean_charged_seconds": 59.73624946666738,
+          "trial": 2
+        },
+        {
+          "coefficient": 0.8822274347774686,
+          "proofs": 306,
+          "sum_mean_charged_exact": "330327108683921/6597069766656",
+          "sum_mean_charged_seconds": 50.07179253333273,
+          "trial": 3
+        },
+        {
+          "coefficient": 8.822274347774686,
+          "proofs": 306,
+          "sum_mean_charged_exact": "60260501125693/824633720832",
+          "sum_mean_charged_seconds": 73.07547533333248,
+          "trial": 4
+        }
+      ],
+      "trial": 3,
+      "trial_with_all_instances": 3
+    }
+  },
+  "instances": 102,
+  "instances_used": 102,
+  "preprocessing_unreliable": false,
+  "result_index_sha256": "59955b47a53063c9fca4c30051559c6716294475532e3d33b33bb8f24f996249",
+  "rule": "most proofs over 102 instances x 3; then lowest sum of mean charged time; then smaller coefficient",
+  "trials_sha256": "f218e45d891c1525713ac62675917186ebd46841064cc74eff58f7361cfec1c0"
+}

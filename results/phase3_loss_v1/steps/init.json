@@ -1,0 +1,13 @@
+{
+  "finished_utc": "2026-12-29T21:59:24+00:00",
+  "inputs": {
+    "addendum": "dfb83ae952951ad4167032531833012454e4fb282ad5aca1526ad07d958ff198",
+    "plan": "d70c11f17c37b9c19563ff87a9f52552efa7a60d212fd6d7be838ea7e3138a4d"
+  },
+  "outputs": {
+    "input_manifest.json": "c3ca301e7f6edaf684b5450f77d7de0540737e63178fefc5f8ef29d8f6751dbb",
+    "protocol.json": "63f36331628b603834c3367d4bd4e4ad69f96fbdfacdc00d345d690fa9be50cf",
+    "r5_protocol_2gib.json": "d9d97b1a0c55672595e65a5959ddbcf3ca7c18d218919da99b60d42bcbcf05bf"
+  },
+  "step": "init"
+}

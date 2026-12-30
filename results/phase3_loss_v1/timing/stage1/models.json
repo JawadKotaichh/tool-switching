@@ -1,0 +1,189 @@
+{
+  "kind": "frozen_models",
+  "models": [
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_42/attempt-1796069117466358400/models/mlp.sspmodel",
+      "policy": "hist42",
+      "seed": 42,
+      "sha256": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Old deployment-aware MLP. Trained on all 41,000 states, including the 24 originals removed here.",
+        "roster_sha256": "0f7894a964e2030251964e14d8eca8beb9cb861f78987ac2745e1464bf396d34"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m0-s42/attempt-1/models/mlp.sspmodel",
+      "policy": "m0-s42",
+      "seed": 42,
+      "sha256": "cbe36a41873f27de51e160c0c8a87d42440e22578d37d8cfc803847d2277d22f",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m1-s42/attempt-1/models/mlp.sspmodel",
+      "policy": "m1-s42",
+      "seed": 42,
+      "sha256": "ebf9f842dcb1f5e8242e988062c915126ae78e6118ebdeaa02c28a4215c52ef4",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m2-s42/attempt-1/models/mlp.sspmodel",
+      "policy": "m2-s42",
+      "seed": 42,
+      "sha256": "5c74b91482ecf846d17799ade01b22644da149b61a884153dd2953ab1aead642",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m3-s42-k0/attempt-1/models/mlp.sspmodel",
+      "policy": "m3-s42-k0",
+      "seed": 42,
+      "sha256": "b6a700d1ccd7c6c3af3a8357b97bc9c4e1002fc14d9b2f9fb65320bd9f66d249",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m3-s42-k1/attempt-1/models/mlp.sspmodel",
+      "policy": "m3-s42-k1",
+      "seed": 42,
+      "sha256": "7a9588834e2b62982ffdf5c19cca8c8e0f191ddf91506610ea9f3f7c3867e0f6",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m3-s42-k2/attempt-1/models/mlp.sspmodel",
+      "policy": "m3-s42-k2",
+      "seed": 42,
+      "sha256": "7a99fa97ff50732849adaa49569bfbea0e780aeb1a51e82f0e370188135cb533",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m3-s42-k3/attempt-1/models/mlp.sspmodel",
+      "policy": "m3-s42-k3",
+      "seed": 42,
+      "sha256": "131a678569e845bd2bfddb2054ad1777570d574c74e48bdcc2c9395d2ffb5944",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m3-s42-k4/attempt-1/models/mlp.sspmodel",
+      "policy": "m3-s42-k4",
+      "seed": 42,
+      "sha256": "6e446916f257b782dfa9f4e6d3a1bef35b964da56246352989e9a06e8ce7c8d9",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m4-s42-k0/attempt-1/models/mlp.sspmodel",
+      "policy": "m4-s42-k0",
+      "seed": 42,
+      "sha256": "a5f94ef71974e970878540342d6e0dd4f24a0a2e61c0a8419c6ae3fa59f070c1",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m4-s42-k1/attempt-1/models/mlp.sspmodel",
+      "policy": "m4-s42-k1",
+      "seed": 42,
+      "sha256": "61b0477276f5f2e1939358800ec996e017d50887d0f69c108dde5231ffaf8646",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m4-s42-k2/attempt-1/models/mlp.sspmodel",
+      "policy": "m4-s42-k2",
+      "seed": 42,
+      "sha256": "dcc5ef72f7eb608c8cab06bac61425daaf26b554e7a8bf9b653acdaf08b06669",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m4-s42-k3/attempt-1/models/mlp.sspmodel",
+      "policy": "m4-s42-k3",
+      "seed": 42,
+      "sha256": "5e619c6d1d2e5a82d22f7391563a3f6809a74a2c10e0c403da0d49881a1b18ec",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    },
+    {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "method": "mlp",
+      "path": "results/phase3_loss_v1/models/m4-s42-k4/attempt-1/models/mlp.sspmodel",
+      "policy": "m4-s42-k4",
+      "seed": 42,
+      "sha256": "c92068a71a425960b7d0a18171da4bbadbf2b0ccc54085f5f642fb68093ecfe2",
+      "training": {
+        "dataset_sha256": "d8474ac2f2b98eb0b38e4c7760d9bcadf81a6692b9bf66a2805cdd42639d2cf9",
+        "provenance": "Phase 3 fit on the clean training roster. See models/<id>/ in results/phase3_loss_v1.",
+        "roster_sha256": "17dc5b423e4b17824a1e761fc209357ac6cdd0dd6305c068f818fcffd1c0d898"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "test_only": false
+}
