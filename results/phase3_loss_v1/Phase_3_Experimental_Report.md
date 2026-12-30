@@ -652,7 +652,7 @@ The roster, the Stage 1 timing and the Stage 2 timing were approved **in advance
 - When the next run does not fit into the 48 hours, the stage stops there. Shorter runs are not pulled forward.
 - The 48-hour, memory and progress checks are added in a subclass outside R5. R5 and solver code were not edited.
 - The existing test suites ran twice on this computer, once as an early check and once for the record. The new native check ran once, with 5 short solver starts on a handmade fixture.
-- The owner asked in chat to close programs that were not needed. Chrome, Telegram, the OneDrive app, Settings, Phone Link and the AMD and Dell tray programs were closed before the tests and timing. Telegram was open again later. It is not known who opened it. It was idle and was left running.
+- The owner asked in chat to close programs that were not needed. This was done before the tests and timing. One of them was open again later. It is not known who opened it. It was idle and was left running.
 - OneDrive's separate sync service was missed in that step. It used about one full processor core during roughly the first 420 of the 4,590 Stage 1 runs, and was then force-stopped at 22:14 UTC, while timing was running. The owner was not asked again about this one. The affected runs were kept. R5 mixes the configurations within each instance, so the effect should be similar for all of them, but this was not measured.
 - The commands of Phases 3D and 3E were started one after another by a small script. Each command still did all its own checks.
 - After the timing, only the position of one plot label in report.py was changed. The Phase 3 tests, the final check and the report were run again after that.
