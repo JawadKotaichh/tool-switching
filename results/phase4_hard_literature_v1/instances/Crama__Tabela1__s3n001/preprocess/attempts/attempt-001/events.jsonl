@@ -1,0 +1,29 @@
+{"config": "preprocess", "event": "begin", "instance": "Crama__Tabela1__s3n001", "seconds": 3.1e-05, "session": "20261230T231731Z-11204", "utc": "2026-12-30T23:17:32Z"}
+{"allowance": 1200.0, "event": "launch", "mode": "preprocess", "native_cap": 1199.7485660999955, "reserve": 0.25, "seconds": 0.001613, "utc": "2026-12-30T23:17:32Z"}
+{"cpu": 0.015625, "event": "sample", "rss": 6057984, "seconds": 0.034499, "stdout_bytes": 171, "utc": "2026-12-30T23:17:32Z"}
+{"cpu": 10.046875, "event": "sample", "rss": 19591168, "seconds": 10.125012, "stdout_bytes": 2177, "utc": "2026-12-30T23:17:42Z"}
+{"cpu": 20.046875, "event": "sample", "rss": 19591168, "seconds": 20.246038, "stdout_bytes": 2177, "utc": "2026-12-30T23:17:52Z"}
+{"cpu": 29.984375, "event": "sample", "rss": 19542016, "seconds": 30.340582, "stdout_bytes": 2177, "utc": "2026-12-30T23:18:03Z"}
+{"cpu": 39.9375, "event": "sample", "rss": 19525632, "seconds": 40.443151, "stdout_bytes": 2177, "utc": "2026-12-30T23:18:13Z"}
+{"cpu": 49.96875, "event": "sample", "rss": 19525632, "seconds": 50.591491, "stdout_bytes": 2177, "utc": "2026-12-30T23:18:23Z"}
+{"cpu": 59.921875, "event": "sample", "rss": 19525632, "seconds": 60.711787, "stdout_bytes": 2177, "utc": "2026-12-30T23:18:33Z"}
+{"cpu": 70.03125, "event": "sample", "rss": 19525632, "seconds": 70.844979, "stdout_bytes": 2177, "utc": "2026-12-30T23:18:43Z"}
+{"cpu": 80.109375, "event": "sample", "rss": 19525632, "seconds": 80.956095, "stdout_bytes": 2177, "utc": "2026-12-30T23:18:53Z"}
+{"cpu": 90.21875, "event": "sample", "rss": 19525632, "seconds": 91.094042, "stdout_bytes": 2177, "utc": "2026-12-30T23:19:03Z"}
+{"cpu": 100.375, "event": "sample", "rss": 19525632, "seconds": 101.242975, "stdout_bytes": 2177, "utc": "2026-12-30T23:19:13Z"}
+{"cpu": 110.46875, "event": "sample", "rss": 19525632, "seconds": 111.405296, "stdout_bytes": 2177, "utc": "2026-12-30T23:19:24Z"}
+{"cpu": 120.578125, "event": "sample", "rss": 19525632, "seconds": 121.526834, "stdout_bytes": 2177, "utc": "2026-12-30T23:19:34Z"}
+{"cpu": 130.65625, "event": "sample", "rss": 19525632, "seconds": 131.654655, "stdout_bytes": 2177, "utc": "2026-12-30T23:19:44Z"}
+{"cpu": 140.75, "event": "sample", "rss": 19525632, "seconds": 141.765236, "stdout_bytes": 2177, "utc": "2026-12-30T23:19:54Z"}
+{"cpu": 150.90625, "event": "sample", "rss": 19525632, "seconds": 151.930922, "stdout_bytes": 2177, "utc": "2026-12-30T23:20:04Z"}
+{"cpu": 161.015625, "event": "sample", "rss": 19525632, "seconds": 162.05696, "stdout_bytes": 2177, "utc": "2026-12-30T23:20:14Z"}
+{"cpu": 171.0625, "event": "sample", "rss": 19525632, "seconds": 172.155641, "stdout_bytes": 2177, "utc": "2026-12-30T23:20:24Z"}
+{"cpu": 181.140625, "event": "sample", "rss": 19525632, "seconds": 182.247559, "stdout_bytes": 2177, "utc": "2026-12-30T23:20:34Z"}
+{"LB": null, "UB": null, "arrival": 0.03414250000787433, "event": "native", "name": "accepted", "seconds": 185.735719, "status": null, "utc": "2026-12-30T23:20:38Z"}
+{"LB": null, "UB": null, "arrival": 0.03414250000787433, "event": "native", "name": "preprocess_begin", "seconds": 185.735774, "status": null, "utc": "2026-12-30T23:20:38Z"}
+{"LB": 62, "UB": 153, "arrival": 0.04531660000793636, "event": "native", "name": "PE_short", "seconds": 185.735799, "status": null, "utc": "2026-12-30T23:20:38Z"}
+{"LB": 62, "UB": 153, "arrival": 0.04531660000793636, "event": "native", "name": "PIH_short", "seconds": 185.735819, "status": null, "utc": "2026-12-30T23:20:38Z"}
+{"LB": 62, "UB": 97, "arrival": 185.72281229999498, "event": "native", "name": "HGS", "seconds": 185.735836, "status": null, "utc": "2026-12-30T23:20:38Z"}
+{"LB": 62, "UB": 97, "arrival": 185.72281229999498, "event": "native", "name": "preprocess_end", "seconds": 185.735853, "status": "PREPROCESS_COMPLETE", "utc": "2026-12-30T23:20:38Z"}
+{"LB": null, "UB": null, "arrival": 185.72281229999498, "event": "native", "name": "result", "seconds": 185.735871, "status": "PREPROCESS_COMPLETE", "utc": "2026-12-30T23:20:38Z"}
+{"event": "end", "seconds": 185.735909, "status": "ROUTE_ELIGIBLE", "utc": "2026-12-30T23:20:38Z"}

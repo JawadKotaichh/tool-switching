@@ -1,0 +1,51 @@
+{
+  "campaign": "phase4_hard_literature_v1",
+  "charged_seconds": 61200.0,
+  "completed_configurations": 51,
+  "completed_instances": 8,
+  "current": {
+    "config": "C5",
+    "instance": "Crama__Tabela1__s3n009"
+  },
+  "error": null,
+  "errors": 0,
+  "interrupted_attempts": 0,
+  "last_checkpoint_utc": "2026-12-31T13:51:18Z",
+  "pending": {
+    "config": "C6",
+    "instance": "Crama__Tabela1__s3n009"
+  },
+  "physical_final_runs": 51,
+  "physical_preprocess_runs": 9,
+  "physical_seconds": 52415.33169399998,
+  "pid": 11204,
+  "planned_configurations": 780,
+  "planned_instances": 130,
+  "remaining_charge_upper_bound_seconds": 874800.0,
+  "remaining_configurations": 729,
+  "schema_version": 1,
+  "session": "20261230T231731Z-11204",
+  "state": "RUNNING",
+  "statuses": {
+    "C1": {
+      "TIME_LIMIT_FINAL": 8
+    },
+    "C2": {
+      "TIME_LIMIT_FINAL": 8
+    },
+    "C3": {
+      "TIME_LIMIT_FINAL": 9
+    },
+    "C4": {
+      "TIME_LIMIT_FINAL": 9
+    },
+    "C5": {
+      "TIME_LIMIT_FINAL": 9
+    },
+    "C6": {
+      "TIME_LIMIT_FINAL": 8
+    }
+  },
+  "stop_requested": null,
+  "updated_utc": "2026-12-31T13:51:19Z"
+}

@@ -1,0 +1,12 @@
+{
+  "attempt": "attempt-001",
+  "key": {
+    "campaign": "phase4_hard_literature_v1",
+    "config": "C2",
+    "instance_id": "Crama__Tabela1__s3n001",
+    "repetition": 1
+  },
+  "result_sha256": "ddc0ddb155b0807667d13fb523d81e0721b41736ef26016d7fb656545606b442",
+  "schema_version": 1,
+  "status": "TIME_LIMIT_FINAL"
+}

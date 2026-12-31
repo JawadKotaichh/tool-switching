@@ -1,0 +1,27 @@
+{"config": "preprocess", "event": "begin", "instance": "Crama__Tabela1__s3n008", "seconds": 1.8e-05, "session": "20261230T231731Z-11204", "utc": "2026-12-31T11:11:23Z"}
+{"allowance": 1200.0, "event": "launch", "mode": "preprocess", "native_cap": 1199.743322800001, "reserve": 0.25, "seconds": 0.006805, "utc": "2026-12-31T11:11:23Z"}
+{"cpu": 0.015625, "event": "sample", "rss": 6225920, "seconds": 0.035005, "stdout_bytes": 912, "utc": "2026-12-31T11:11:23Z"}
+{"cpu": 10.0625, "event": "sample", "rss": 19591168, "seconds": 10.112956, "stdout_bytes": 2190, "utc": "2026-12-31T11:11:33Z"}
+{"cpu": 20.171875, "event": "sample", "rss": 19611648, "seconds": 20.241943, "stdout_bytes": 2190, "utc": "2026-12-31T11:11:43Z"}
+{"cpu": 30.25, "event": "sample", "rss": 19554304, "seconds": 30.353067, "stdout_bytes": 2190, "utc": "2026-12-31T11:11:53Z"}
+{"cpu": 40.328125, "event": "sample", "rss": 19554304, "seconds": 40.458278, "stdout_bytes": 2190, "utc": "2026-12-31T11:12:03Z"}
+{"cpu": 50.4375, "event": "sample", "rss": 19554304, "seconds": 50.569222, "stdout_bytes": 2190, "utc": "2026-12-31T11:12:14Z"}
+{"cpu": 60.515625, "event": "sample", "rss": 19554304, "seconds": 60.678794, "stdout_bytes": 2190, "utc": "2026-12-31T11:12:24Z"}
+{"cpu": 70.609375, "event": "sample", "rss": 19554304, "seconds": 70.79145, "stdout_bytes": 2190, "utc": "2026-12-31T11:12:34Z"}
+{"cpu": 80.71875, "event": "sample", "rss": 19554304, "seconds": 80.966972, "stdout_bytes": 2190, "utc": "2026-12-31T11:12:44Z"}
+{"cpu": 90.8125, "event": "sample", "rss": 19554304, "seconds": 91.068722, "stdout_bytes": 2190, "utc": "2026-12-31T11:12:54Z"}
+{"cpu": 100.90625, "event": "sample", "rss": 19554304, "seconds": 101.171946, "stdout_bytes": 2190, "utc": "2026-12-31T11:13:04Z"}
+{"cpu": 111.046875, "event": "sample", "rss": 19554304, "seconds": 111.302643, "stdout_bytes": 2190, "utc": "2026-12-31T11:13:14Z"}
+{"cpu": 121.15625, "event": "sample", "rss": 19554304, "seconds": 121.427776, "stdout_bytes": 2190, "utc": "2026-12-31T11:13:24Z"}
+{"cpu": 131.234375, "event": "sample", "rss": 19554304, "seconds": 131.515626, "stdout_bytes": 2190, "utc": "2026-12-31T11:13:35Z"}
+{"cpu": 141.296875, "event": "sample", "rss": 19554304, "seconds": 141.606391, "stdout_bytes": 2190, "utc": "2026-12-31T11:13:45Z"}
+{"cpu": 151.375, "event": "sample", "rss": 19554304, "seconds": 151.695459, "stdout_bytes": 2190, "utc": "2026-12-31T11:13:55Z"}
+{"cpu": 161.515625, "event": "sample", "rss": 19554304, "seconds": 161.839472, "stdout_bytes": 2190, "utc": "2026-12-31T11:14:05Z"}
+{"LB": null, "UB": null, "arrival": 0.034714600013103336, "event": "native", "name": "accepted", "seconds": 162.818638, "status": null, "utc": "2026-12-31T11:14:06Z"}
+{"LB": null, "UB": null, "arrival": 0.034714600013103336, "event": "native", "name": "preprocess_begin", "seconds": 162.818693, "status": null, "utc": "2026-12-31T11:14:06Z"}
+{"LB": 91, "UB": 172, "arrival": 0.034714600013103336, "event": "native", "name": "PE_short", "seconds": 162.818715, "status": null, "utc": "2026-12-31T11:14:06Z"}
+{"LB": 91, "UB": 172, "arrival": 0.0426181000075303, "event": "native", "name": "PIH_short", "seconds": 162.818733, "status": null, "utc": "2026-12-31T11:14:06Z"}
+{"LB": 91, "UB": 113, "arrival": 162.80501770001138, "event": "native", "name": "HGS", "seconds": 162.818749, "status": null, "utc": "2026-12-31T11:14:06Z"}
+{"LB": 91, "UB": 113, "arrival": 162.80501770001138, "event": "native", "name": "preprocess_end", "seconds": 162.818764, "status": "PREPROCESS_COMPLETE", "utc": "2026-12-31T11:14:06Z"}
+{"LB": null, "UB": null, "arrival": 162.80501770001138, "event": "native", "name": "result", "seconds": 162.818779, "status": "PREPROCESS_COMPLETE", "utc": "2026-12-31T11:14:06Z"}
+{"event": "end", "seconds": 162.818813, "status": "ROUTE_ELIGIBLE", "utc": "2026-12-31T11:14:06Z"}

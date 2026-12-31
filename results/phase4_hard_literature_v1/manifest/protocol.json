@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "campaign": "phase4_hard_literature_v1",
+  "spec_sha256": "65c46be67668fa24e876aecda66ba0c87665663f25e5f4cac8a9475232cf4061",
+  "reference_commit": "40723047f4d4f90929ffceec97f88cdaf6a4396a",
+  "repetitions": 1,
+  "total_seconds": 1200.0,
+  "threshold": 4,
+  "short_stage_seconds": 0.001,
+  "hgs": {"seed": 42, "population": 20, "offspring_batch": 40, "elite": 10, "closest": 3, "no_improvement": 0},
+  "memo_entry_limit": 10000000,
+  "worker_memory_bytes": 16000000000,
+  "minimum_ram_bytes": 16000000000,
+  "native_reserve": {"max_seconds": 0.25, "fraction": 0.1},
+  "launch_free_disk_bytes": 10737418240,
+  "stop_free_disk_bytes": 2147483648,
+  "telemetry_seconds": 10.0,
+  "transient_retries": 1,
+  "bootstrap": {"resamples": 10000, "seed": 42},
+  "par_factor": 2,
+  "thread_environment": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"},
+  "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a",
+  "worker_sources_sha256": "7a227abf11080acfaba5111c885fcf0f5552382ee57964e3982973ddcc4b3b04",
+  "configurations": [
+    {"id": "C1", "policy": "classical", "routing": "published"},
+    {"id": "C2", "policy": "old", "routing": "published"},
+    {"id": "C3", "policy": "m3", "routing": "published"},
+    {"id": "C4", "policy": "classical", "routing": "always_pi"},
+    {"id": "C5", "policy": "old", "routing": "always_pi"},
+    {"id": "C6", "policy": "m3", "routing": "always_pi"}
+  ],
+  "models": {
+    "old": {
+      "name": "historical deployment-aware MLP, seed 42",
+      "sha256": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d",
+      "record": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_42/complete.json",
+      "attempt": "attempt-1796069117466358400"
+    },
+    "m3": {
+      "name": "Phase 3 M3, seed 42, k2",
+      "fit": "m3-s42-k2",
+      "coefficient": 0.0018251963860633847,
+      "record": "results/phase3_loss_v1/models/m3-s42-k2/attempt-1/result.json"
+    }
+  }
+}

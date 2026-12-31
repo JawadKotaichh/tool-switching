@@ -1,0 +1,15 @@
+{
+  "attempt": "attempt-001",
+  "files": {
+    "snapshot.json": "ec35c4155e73ec3316983695d5c869f540fc741581db95da3bb4faee0ca38d61"
+  },
+  "key": {
+    "campaign": "phase4_hard_literature_v1",
+    "config": "preprocess",
+    "instance_id": "Crama__Tabela1__s3n002",
+    "repetition": 1
+  },
+  "result_sha256": "1f5ace0b007a90244afdf412fd1ae7506d34c5b742661d6415a0fc33b751d584",
+  "schema_version": 1,
+  "status": "ROUTE_ELIGIBLE"
+}

@@ -1,0 +1,243 @@
+{
+  "free_disk_bytes": 118430109696,
+  "frozen_sha256": "09c7aa76d5558bc0d065cbb591eb9af99572b4e26f44c08390e946ddc31c7609",
+  "instances": 130,
+  "models": {
+    "m3": {
+      "coefficient": 0.0018251963860633847,
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "features": [
+        "n",
+        "r",
+        "prefix_length",
+        "m",
+        "capacity",
+        "capacity_over_m",
+        "r_over_n",
+        "prefix_tools_over_m",
+        "remaining_tools_over_m",
+        "remaining_count_mean_over_m",
+        "remaining_count_min_over_m",
+        "remaining_count_max_over_m",
+        "candidate_count_over_m",
+        "candidate_count_over_capacity",
+        "prefix_overlap_over_m",
+        "prefix_union_over_m",
+        "prefix_jaccard",
+        "first_overlap_over_m",
+        "first_jaccard",
+        "last_overlap_over_m",
+        "last_jaccard",
+        "other_overlap_min_over_m",
+        "other_overlap_mean_over_m",
+        "other_overlap_max_over_m",
+        "other_union_mean_over_m",
+        "candidate_tool_frequency",
+        "absent_count_over_m",
+        "absent_fraction",
+        "PI_score_over_m",
+        "PI_rank_fraction",
+        "PI_margin_over_m"
+      ],
+      "method": "mlp",
+      "name": "Phase 3 M3, seed 42, k2",
+      "path": "results/phase3_loss_v1/models/m3-s42-k2/attempt-1/models/mlp.sspmodel",
+      "record": "results/phase3_loss_v1/models/m3-s42-k2/attempt-1/result.json",
+      "record_sha256": "9d7313369ec813984fad864aec258bac374f4a006be4ed9e2dfa425e921b9324",
+      "scaler_sha256": "4543b73f1c8ba514b14813009d41ca229c3cf81bf733e829172caca451cd0cb5",
+      "seed": 42,
+      "sha256": "7a99fa97ff50732849adaa49569bfbea0e780aeb1a51e82f0e370188135cb533",
+      "timing_records": {
+        "m3-s42-k2@4": "7a99fa97ff50732849adaa49569bfbea0e780aeb1a51e82f0e370188135cb533",
+        "m3-s42-k2@always_pi": "7a99fa97ff50732849adaa49569bfbea0e780aeb1a51e82f0e370188135cb533"
+      }
+    },
+    "old": {
+      "feature_schema_sha256": "715fe6cf006d92967796ec9b1743d5356b893e697f60ab0c94ec378aca8b1a1a",
+      "features": [
+        "n",
+        "r",
+        "prefix_length",
+        "m",
+        "capacity",
+        "capacity_over_m",
+        "r_over_n",
+        "prefix_tools_over_m",
+        "remaining_tools_over_m",
+        "remaining_count_mean_over_m",
+        "remaining_count_min_over_m",
+        "remaining_count_max_over_m",
+        "candidate_count_over_m",
+        "candidate_count_over_capacity",
+        "prefix_overlap_over_m",
+        "prefix_union_over_m",
+        "prefix_jaccard",
+        "first_overlap_over_m",
+        "first_jaccard",
+        "last_overlap_over_m",
+        "last_jaccard",
+        "other_overlap_min_over_m",
+        "other_overlap_mean_over_m",
+        "other_overlap_max_over_m",
+        "other_union_mean_over_m",
+        "candidate_tool_frequency",
+        "absent_count_over_m",
+        "absent_fraction",
+        "PI_score_over_m",
+        "PI_rank_fraction",
+        "PI_margin_over_m"
+      ],
+      "method": "mlp",
+      "name": "historical deployment-aware MLP, seed 42",
+      "path": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_42/attempt-1796069117466358400/models/mlp.sspmodel",
+      "record": "results/deployment_aware_pi_v1/models/deployment_aware/mlp/seed_42/complete.json",
+      "record_sha256": "ef19db7341efe17460c64ac0a3963c48430a657797800f06b91251418761af5b",
+      "scaler_sha256": "3cac8eda6363ec3e10f265ae44c16308d7faa02e14a295cc0917bd0e94aa3ac5",
+      "seed": 42,
+      "sha256": "ca6d1b8c64a323b662585276634c4c144d76854d4d934a59682273df703c549d"
+    }
+  },
+  "problems": [],
+  "protocol_sha256": "8d684b3304f5ce82e54d8c7d1afe4d479d7d6d02ecb01ae024fcacf18a648b14",
+  "revision": {
+    "branch": "phase4-hard-literature-v1",
+    "descends_from_reference": true,
+    "dirty": [
+      "?? results/phase4_hard_literature_v1/"
+    ],
+    "head": "6f485a61457109e1d5c30e79f9523530325c7155",
+    "inputs_changed_since_reference": []
+  },
+  "schema_version": 1,
+  "status": "PASS",
+  "test_output_sha256": "dac376b43207be6fa60ba4950a3eb837f74e65b4bb5124b9b62372971732d534",
+  "tests": {
+    "Phase 3": {
+      "command": [
+        "C:\\Users\\jawad\\phase4\\tool-switching\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/phase3_loss_v1/tests",
+        "-t",
+        ".",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "dfa657ae33133162b31dcd677b34d18986f8bb6634cc4a9716a3391e3e654673",
+      "passed": true,
+      "ran": 63,
+      "skipped": 0
+    },
+    "Phase 3 native": {
+      "command": [
+        "C:\\Users\\jawad\\phase4\\tool-switching\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "experiments.phase3_loss_v1.tests.native_checks"
+      ],
+      "exit_code": 0,
+      "output_sha256": "eb7fcb7ed9426757a962123dc879ab1c6e4741cd19966ad23a1025aa18149e5e",
+      "passed": true,
+      "ran": 1,
+      "skipped": 0
+    },
+    "Phase 4": {
+      "command": [
+        "C:\\Users\\jawad\\phase4\\tool-switching\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "experiments.phase4_hard_literature_v1.tests.test_campaign",
+        "experiments.phase4_hard_literature_v1.tests.test_analysis"
+      ],
+      "exit_code": 0,
+      "output_sha256": "795a135b00d1fc721b53dba0bb6a45588e68dbc41ac7481dfaa361df41838dd7",
+      "passed": true,
+      "ran": 67,
+      "skipped": 0
+    },
+    "Phase 4 native": {
+      "command": [
+        "C:\\Users\\jawad\\phase4\\tool-switching\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "experiments.phase4_hard_literature_v1.tests.test_native"
+      ],
+      "exit_code": 0,
+      "output_sha256": "1c49f77f3b2b2c325f46d4fc26c6ae66ae467f55c95ca9cfe239b4dc8ebdb4e6",
+      "passed": true,
+      "ran": 8,
+      "skipped": 0
+    },
+    "R5": {
+      "command": [
+        "C:\\Users\\jawad\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "experiments.r2_r5_r8.tests.test_r5"
+      ],
+      "exit_code": 0,
+      "output_sha256": "474e400aa5a8c7171d931d5b6dbe1e130afc2b70efdb26bc93cd0ea4e8871861",
+      "passed": true,
+      "ran": 40,
+      "skipped": 0
+    },
+    "R5 native": {
+      "command": [
+        "C:\\Users\\jawad\\phase4\\tool-switching\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "experiments.r2_r5_r8.tests.test_native"
+      ],
+      "exit_code": 0,
+      "output_sha256": "855016959e70a231679821156a58e13c75b3329910798db38f9e8a0dd72cef2d",
+      "passed": true,
+      "ran": 3,
+      "skipped": 0
+    },
+    "repository C++ tests": {
+      "command": [
+        "C:\\Users\\jawad\\phase4\\tool-switching\\.venv\\Scripts\\ctest.exe",
+        "--test-dir",
+        "C:\\Users\\jawad\\ssp-build-phase3",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "--timeout",
+        "60"
+      ],
+      "exit_code": 0,
+      "output_sha256": "7d0bc4e7f3a5fd47050b972905ddfd01480c192d1c8191ae3044b62b7a24754e",
+      "passed": true,
+      "ran": 7,
+      "skipped": 0
+    },
+    "router": {
+      "command": [
+        "C:\\Users\\jawad\\phase4\\tool-switching\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "router/tests",
+        "-p",
+        "test_router.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "623fd419516315af98a7d1ec9a4879ec5ac4e9dda1db225d08836b047b0fb5df",
+      "passed": true,
+      "ran": 9,
+      "skipped": 0
+    }
+  },
+  "utc": "2026-12-30T23:17:08Z"
+}

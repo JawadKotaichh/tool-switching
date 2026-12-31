@@ -1,0 +1,53 @@
+{
+  "build": {
+    "build_type": "Release",
+    "compiler": "GNU",
+    "compiler_version": "15.1.0",
+    "cxx_flags": " -O3 -DNDEBUG",
+    "generator": "Ninja",
+    "sources_sha256": "7a227abf11080acfaba5111c885fcf0f5552382ee57964e3982973ddcc4b3b04",
+    "target": "Windows AMD64"
+  },
+  "cgroup_limit": null,
+  "clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "name": "time.monotonic",
+    "resolution": 1e-07
+  },
+  "cpu_name": "AMD Ryzen 7 7730U with Radeon Graphics",
+  "directory_fsync": "Not available on Windows. Files are flushed, then replaced with MOVEFILE_WRITE_THROUGH.",
+  "power_plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "ram_bytes": 16483872768,
+  "results": "C:\\Users\\jawad\\phase4\\tool-switching\\results\\phase4_hard_literature_v1",
+  "signature": {
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "host": "8b0058cd2cba1e6d85b8cbd3b252d8fe7392da8db34e69cf7df66702a6ab4abd",
+    "logical_cores": 16,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.0",
+      "psutil": "7.2.2",
+      "scipy": "1.18.1",
+      "torch": "2.12.0+cpu"
+    },
+    "physical_cores": 8,
+    "python": "3.13.17",
+    "ram_gb": 16.5,
+    "runtime": {
+      "libgcc_s_seh-1.dll": "171d1471d1f7e4ff680f1fc3ee1bbffa0ead419b04f1fac2fc6d8bba3c7b032c",
+      "libstdc++-6.dll": "459dddb92b26e20ebd640ce3f1905c7bf16a1b494d416461c223df0682d28653",
+      "libwinpthread-1.dll": "48a3eb7ccf292aaad572b65622989eb65ea1aa13e076b19b33b8dde3f550f817"
+    },
+    "worker_sha256": "eb3864e4359c8b1ffc2f644f0ede705bcb57db001f689a8d1107e4e5476c622a"
+  },
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "windows_revision": "10253",
+  "worker": "C:\\Users\\jawad\\ssp-build-phase3\\r2_r5_r8\\ssp_r2_r5_r8_cbb.exe"
+}
