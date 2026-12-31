@@ -60,3 +60,15 @@
 {"attempt": "attempt-001", "config": "C4", "event": "RUNNING", "instance": "Crama__Tabela1__s3n009", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T13:17:50Z"}
 {"attempt": "attempt-001", "config": "C5", "event": "RUNNING", "instance": "Crama__Tabela1__s3n009", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T13:34:34Z"}
 {"attempt": "attempt-001", "config": "C6", "event": "RUNNING", "instance": "Crama__Tabela1__s3n009", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T13:51:19Z"}
+{"attempt": "attempt-001", "config": "C1", "event": "RUNNING", "instance": "Crama__Tabela1__s3n009", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T14:08:03Z"}
+{"attempt": "attempt-001", "config": "C2", "event": "RUNNING", "instance": "Crama__Tabela1__s3n009", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T14:24:47Z"}
+{"attempt": "attempt-001", "config": "preprocess", "event": "RUNNING", "instance": "Crama__Tabela1__s3n010", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T14:41:32Z"}
+{"attempt": "attempt-001", "config": "C4", "event": "RUNNING", "instance": "Crama__Tabela1__s3n010", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T14:44:57Z"}
+{"attempt": "attempt-001", "config": "C5", "event": "RUNNING", "instance": "Crama__Tabela1__s3n010", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T15:01:32Z"}
+{"attempt": "attempt-001", "config": "C6", "event": "RUNNING", "instance": "Crama__Tabela1__s3n010", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T15:18:08Z"}
+{"attempt": "attempt-001", "config": "C1", "event": "RUNNING", "instance": "Crama__Tabela1__s3n010", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T15:34:43Z"}
+{"attempt": "attempt-001", "config": "C2", "event": "RUNNING", "instance": "Crama__Tabela1__s3n010", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T15:51:19Z"}
+{"attempt": "attempt-001", "config": "C3", "event": "RUNNING", "instance": "Crama__Tabela1__s3n010", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T16:07:54Z"}
+{"attempt": "attempt-001", "config": "preprocess", "event": "RUNNING", "instance": "Catanzaro__Tabela1__datC1", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T16:24:30Z"}
+{"attempt": "attempt-001", "config": "C5", "event": "RUNNING", "instance": "Catanzaro__Tabela1__datC1", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T16:28:45Z"}
+{"attempt": "attempt-001", "config": "C6", "event": "RUNNING", "instance": "Catanzaro__Tabela1__datC1", "pid": 11204, "session": "20261230T231731Z-11204", "utc": "2026-12-31T16:44:30Z"}
