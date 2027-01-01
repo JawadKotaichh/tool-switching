@@ -1,51 +1,57 @@
 {
   "campaign": "phase4_hard_literature_v1",
-  "charged_seconds": 150000.0,
-  "completed_configurations": 125,
-  "completed_instances": 20,
+  "charged_seconds": 170537.7963431999,
+  "completed_configurations": 154,
+  "completed_instances": 25,
   "current": {
-    "config": "C1",
-    "instance": "Crama__Tabela2__s3n001"
+    "config": null,
+    "instance": "Yanasse__Tabela4__L11-10"
   },
   "error": null,
   "errors": 0,
   "interrupted_attempts": 0,
-  "last_checkpoint_utc": "2027-01-01T10:32:18Z",
+  "last_checkpoint_utc": "2027-01-01T15:29:08Z",
   "pending": {
-    "config": "C2",
-    "instance": "Crama__Tabela2__s3n001"
+    "config": "preprocess",
+    "instance": "Yanasse__Tabela4__L11-2"
   },
-  "physical_final_runs": 125,
-  "physical_preprocess_runs": 21,
-  "physical_seconds": 126856.65338859997,
-  "pid": 11204,
+  "physical_final_runs": 142,
+  "physical_preprocess_runs": 26,
+  "physical_seconds": 144623.7553350999,
+  "pid": 26208,
   "planned_configurations": 780,
   "planned_instances": 130,
-  "remaining_charge_upper_bound_seconds": 786000.0,
-  "remaining_configurations": 655,
+  "remaining_charge_upper_bound_seconds": 751200.0,
+  "remaining_configurations": 626,
   "schema_version": 1,
-  "session": "20261230T231731Z-11204",
+  "session": "20270101T152833Z-26208",
   "state": "RUNNING",
   "statuses": {
     "C1": {
-      "TIME_LIMIT_FINAL": 21
+      "PREPROCESS_PROVEN": 2,
+      "TIME_LIMIT_FINAL": 24
     },
     "C2": {
-      "TIME_LIMIT_FINAL": 20
+      "PREPROCESS_PROVEN": 2,
+      "TIME_LIMIT_FINAL": 24
     },
     "C3": {
-      "TIME_LIMIT_FINAL": 21
+      "PREPROCESS_PROVEN": 2,
+      "TIME_LIMIT_FINAL": 24
     },
     "C4": {
-      "TIME_LIMIT_FINAL": 21
+      "PREPROCESS_PROVEN": 2,
+      "TIME_LIMIT_FINAL": 23
     },
     "C5": {
-      "TIME_LIMIT_FINAL": 21
+      "PREPROCESS_PROVEN": 2,
+      "TIME_LIMIT_FINAL": 23
     },
     "C6": {
-      "TIME_LIMIT_FINAL": 21
+      "PREPROCESS_PROVEN": 2,
+      "TIME_LIMIT_FINAL": 24
     }
   },
   "stop_requested": null,
-  "updated_utc": "2027-01-01T10:32:19Z"
+  "updated_utc": "2027-01-01T15:29:08Z"
 }
