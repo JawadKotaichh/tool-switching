@@ -1,0 +1,15 @@
+{
+  "attempt": "attempt-001",
+  "files": {
+    "snapshot.json": "977d0e9b6deff1b4c2eea8eaf4aa114f33f33c36f4ec5b32bc98b3d3e6f8c69b"
+  },
+  "key": {
+    "campaign": "phase4_hard_literature_v1",
+    "config": "preprocess",
+    "instance_id": "Yanasse__Tabela4__L12-2",
+    "repetition": 1
+  },
+  "result_sha256": "50d822996948bde11770332b13606029334ec45c76ed9b9c7b8dbd0e7d6055ef",
+  "schema_version": 1,
+  "status": "ROUTE_ELIGIBLE"
+}

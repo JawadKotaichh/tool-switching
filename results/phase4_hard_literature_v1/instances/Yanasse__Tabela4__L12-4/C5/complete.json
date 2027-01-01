@@ -1,0 +1,12 @@
+{
+  "attempt": "attempt-001",
+  "key": {
+    "campaign": "phase4_hard_literature_v1",
+    "config": "C5",
+    "instance_id": "Yanasse__Tabela4__L12-4",
+    "repetition": 1
+  },
+  "result_sha256": "de6dd9f989351e95289400cf531ec2170cffe1ca8eb0b5f181eadcac22ba87ad",
+  "schema_version": 1,
+  "status": "PROVEN"
+}

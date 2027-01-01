@@ -1,63 +1,63 @@
 {
   "campaign": "phase4_hard_literature_v1",
-  "charged_seconds": 174856.2587929995,
-  "completed_configurations": 211,
-  "completed_instances": 34,
+  "charged_seconds": 182735.41900579943,
+  "completed_configurations": 232,
+  "completed_instances": 38,
   "current": {
-    "config": "C4",
-    "instance": "Yanasse__Tabela4__L12-10"
+    "config": "preprocess",
+    "instance": "Yanasse__Tabela4__L12-5"
   },
   "error": null,
   "errors": 0,
   "interrupted_attempts": 0,
-  "last_checkpoint_utc": "2027-01-01T16:32:59Z",
+  "last_checkpoint_utc": "2027-01-01T18:39:21Z",
   "pending": {
-    "config": "C5",
-    "instance": "Yanasse__Tabela4__L12-10"
+    "config": "C6",
+    "instance": "Yanasse__Tabela4__L12-5"
   },
-  "physical_final_runs": 151,
-  "physical_preprocess_runs": 36,
-  "physical_seconds": 148435.66365299988,
+  "physical_final_runs": 172,
+  "physical_preprocess_runs": 40,
+  "physical_seconds": 156010.84263259993,
   "pid": 26208,
   "planned_configurations": 780,
   "planned_instances": 130,
-  "remaining_charge_upper_bound_seconds": 682800.0,
-  "remaining_configurations": 569,
+  "remaining_charge_upper_bound_seconds": 657600.0,
+  "remaining_configurations": 548,
   "schema_version": 1,
   "session": "20270101T152833Z-26208",
   "state": "RUNNING",
   "statuses": {
     "C1": {
       "PREPROCESS_PROVEN": 10,
-      "PROVEN": 1,
-      "TIME_LIMIT_FINAL": 24
+      "PROVEN": 4,
+      "TIME_LIMIT_FINAL": 25
     },
     "C2": {
       "PREPROCESS_PROVEN": 10,
-      "PROVEN": 1,
+      "PROVEN": 4,
       "TIME_LIMIT_FINAL": 25
     },
     "C3": {
       "PREPROCESS_PROVEN": 10,
-      "PROVEN": 1,
+      "PROVEN": 4,
       "TIME_LIMIT_FINAL": 25
     },
     "C4": {
       "PREPROCESS_PROVEN": 10,
-      "PROVEN": 1,
-      "TIME_LIMIT_FINAL": 24
+      "PROVEN": 3,
+      "TIME_LIMIT_FINAL": 25
     },
     "C5": {
       "PREPROCESS_PROVEN": 10,
-      "PROVEN": 1,
-      "TIME_LIMIT_FINAL": 23
+      "PROVEN": 4,
+      "TIME_LIMIT_FINAL": 24
     },
     "C6": {
       "PREPROCESS_PROVEN": 10,
-      "PROVEN": 1,
-      "TIME_LIMIT_FINAL": 24
+      "PROVEN": 4,
+      "TIME_LIMIT_FINAL": 25
     }
   },
   "stop_requested": null,
-  "updated_utc": "2027-01-01T16:32:59Z"
+  "updated_utc": "2027-01-01T18:39:21Z"
 }

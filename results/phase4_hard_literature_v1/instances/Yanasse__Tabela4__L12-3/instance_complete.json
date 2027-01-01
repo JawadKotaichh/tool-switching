@@ -1,0 +1,98 @@
+{
+  "exposure": {
+    "cohort": "YA20",
+    "instance_id": "Yanasse__Tabela4__L12-3",
+    "m3": "no_known_exposure",
+    "m3_test_any_capacity": false,
+    "m3_test_identity": false,
+    "m3_test_matches": "",
+    "m3_test_same_capacity": false,
+    "m3_train_any_capacity": false,
+    "m3_train_identity": false,
+    "m3_train_matches": "",
+    "m3_train_same_capacity": false,
+    "m3_validation_any_capacity": false,
+    "m3_validation_identity": false,
+    "m3_validation_matches": "",
+    "m3_validation_same_capacity": false,
+    "old": "no_known_exposure",
+    "old_test_any_capacity": false,
+    "old_test_identity": false,
+    "old_test_matches": "",
+    "old_test_same_capacity": false,
+    "old_train_any_capacity": false,
+    "old_train_identity": false,
+    "old_train_matches": "",
+    "old_train_same_capacity": false,
+    "old_validation_any_capacity": false,
+    "old_validation_identity": false,
+    "old_validation_matches": "",
+    "old_validation_same_capacity": false,
+    "roster_index": 93,
+    "stratum": "neither_seen",
+    "training_pool_not_fitted": true
+  },
+  "instance_id": "Yanasse__Tabela4__L12-3",
+  "preprocess": "87409615f513a53017fd5df91f25411f4909b2739d56f63c6077e16d9fa7aed0",
+  "results": {
+    "C1": "200e55adc1a8fda250fe03d4901185b6d4806609c249f69f6359ca0d7f988aa3",
+    "C2": "bbbfe2a1540b176a08bdb420a34e8f11928ca0fc7e47e475db16bdcd4c4f0200",
+    "C3": "6341decdad1e30edf18e6fbde8e5856163738a51ad7c62c7abb83561f7cb112b",
+    "C4": "3cb8b1e0b43db7a7c79358745880d57b9d8c1514778d6de4866796a02441b536",
+    "C5": "e2b01b9da9055ef36ac20696c3abc252473cfd673240a44a980a3ad00a365658",
+    "C6": "4d248e809bdd8087bc9772a880ec4578d891b78d3b9f4effde2f93f473dddaab"
+  },
+  "roster_index": 93,
+  "rows": {
+    "C1": {
+      "LB": 13,
+      "UB": 13,
+      "charged_seconds": 161.5450509999646,
+      "optimality_proven": true,
+      "route": "PE",
+      "status": "PROVEN"
+    },
+    "C2": {
+      "LB": 13,
+      "UB": 13,
+      "charged_seconds": 161.30670159999863,
+      "optimality_proven": true,
+      "route": "PE",
+      "status": "PROVEN"
+    },
+    "C3": {
+      "LB": 13,
+      "UB": 13,
+      "charged_seconds": 159.8265817000065,
+      "optimality_proven": true,
+      "route": "PE",
+      "status": "PROVEN"
+    },
+    "C4": {
+      "LB": 13,
+      "UB": 13,
+      "charged_seconds": 262.76538369999616,
+      "optimality_proven": true,
+      "route": "PI",
+      "status": "PROVEN"
+    },
+    "C5": {
+      "LB": 13,
+      "UB": 13,
+      "charged_seconds": 145.6290263000119,
+      "optimality_proven": true,
+      "route": "PI",
+      "status": "PROVEN"
+    },
+    "C6": {
+      "LB": 13,
+      "UB": 13,
+      "charged_seconds": 187.12645679997513,
+      "optimality_proven": true,
+      "route": "PI",
+      "status": "PROVEN"
+    }
+  },
+  "schema_version": 1,
+  "snapshot_sha256": "4020f90f2775dc3fde51109affde981e64b8af8300679eb1996a287fae258917"
+}
