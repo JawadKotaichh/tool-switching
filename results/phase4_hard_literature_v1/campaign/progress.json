@@ -1,57 +1,57 @@
 {
   "campaign": "phase4_hard_literature_v1",
-  "charged_seconds": 170915.66051879962,
-  "completed_configurations": 196,
-  "completed_instances": 32,
+  "charged_seconds": 170986.19422019954,
+  "completed_configurations": 202,
+  "completed_instances": 33,
   "current": {
     "config": null,
-    "instance": "Yanasse__Tabela4__L11-8"
+    "instance": "Yanasse__Tabela4__L11-9"
   },
   "error": null,
   "errors": 0,
   "interrupted_attempts": 0,
-  "last_checkpoint_utc": "2027-01-01T15:30:25Z",
+  "last_checkpoint_utc": "2027-01-01T15:30:39Z",
   "pending": {
     "config": "preprocess",
-    "instance": "Yanasse__Tabela4__L11-9"
+    "instance": "Yanasse__Tabela4__L12-1"
   },
   "physical_final_runs": 142,
-  "physical_preprocess_runs": 33,
-  "physical_seconds": 144686.8848888999,
+  "physical_preprocess_runs": 34,
+  "physical_seconds": 144698.6554920999,
   "pid": 26208,
   "planned_configurations": 780,
   "planned_instances": 130,
-  "remaining_charge_upper_bound_seconds": 700800.0,
-  "remaining_configurations": 584,
+  "remaining_charge_upper_bound_seconds": 693600.0,
+  "remaining_configurations": 578,
   "schema_version": 1,
   "session": "20270101T152833Z-26208",
   "state": "RUNNING",
   "statuses": {
     "C1": {
-      "PREPROCESS_PROVEN": 9,
+      "PREPROCESS_PROVEN": 10,
       "TIME_LIMIT_FINAL": 24
     },
     "C2": {
-      "PREPROCESS_PROVEN": 9,
+      "PREPROCESS_PROVEN": 10,
       "TIME_LIMIT_FINAL": 24
     },
     "C3": {
-      "PREPROCESS_PROVEN": 9,
+      "PREPROCESS_PROVEN": 10,
       "TIME_LIMIT_FINAL": 24
     },
     "C4": {
-      "PREPROCESS_PROVEN": 9,
+      "PREPROCESS_PROVEN": 10,
       "TIME_LIMIT_FINAL": 23
     },
     "C5": {
-      "PREPROCESS_PROVEN": 9,
+      "PREPROCESS_PROVEN": 10,
       "TIME_LIMIT_FINAL": 23
     },
     "C6": {
-      "PREPROCESS_PROVEN": 9,
+      "PREPROCESS_PROVEN": 10,
       "TIME_LIMIT_FINAL": 24
     }
   },
   "stop_requested": null,
-  "updated_utc": "2027-01-01T15:30:25Z"
+  "updated_utc": "2027-01-01T15:30:39Z"
 }
