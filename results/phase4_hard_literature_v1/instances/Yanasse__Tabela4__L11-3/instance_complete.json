@@ -1,0 +1,98 @@
+{
+  "exposure": {
+    "cohort": "YA20",
+    "instance_id": "Yanasse__Tabela4__L11-3",
+    "m3": "no_known_exposure",
+    "m3_test_any_capacity": false,
+    "m3_test_identity": false,
+    "m3_test_matches": "",
+    "m3_test_same_capacity": false,
+    "m3_train_any_capacity": false,
+    "m3_train_identity": false,
+    "m3_train_matches": "",
+    "m3_train_same_capacity": false,
+    "m3_validation_any_capacity": false,
+    "m3_validation_identity": false,
+    "m3_validation_matches": "",
+    "m3_validation_same_capacity": false,
+    "old": "no_known_exposure",
+    "old_test_any_capacity": false,
+    "old_test_identity": false,
+    "old_test_matches": "",
+    "old_test_same_capacity": false,
+    "old_train_any_capacity": false,
+    "old_train_identity": false,
+    "old_train_matches": "",
+    "old_train_same_capacity": false,
+    "old_validation_any_capacity": false,
+    "old_validation_identity": false,
+    "old_validation_matches": "",
+    "old_validation_same_capacity": false,
+    "roster_index": 83,
+    "stratum": "neither_seen",
+    "training_pool_not_fitted": false
+  },
+  "instance_id": "Yanasse__Tabela4__L11-3",
+  "preprocess": "783d4af14877add6468a03ce0f85e06bd04e31643e860c337eafef17b0d87189",
+  "results": {
+    "C1": "4baa9a16b3ca5e836c625b33832fc8f2e60683bd8e1b60c00957842a5e1b55d4",
+    "C2": "b29d54b6a8439e42514a86ab77c552f8196679ae88db938da811ba794b96620c",
+    "C3": "9642d7d6dbf6fd9d4f6e2182db95374e08695862a258c5a96039c75efe46fcd0",
+    "C4": "085e32048485b7b91a0fa8bafc8c8457755ff5a107613b619de06828b8cc725f",
+    "C5": "cc346badfa2ce17f3fe6148072cf2a1722996220f11e89db0ffa82a73352f26a",
+    "C6": "0619e45b0823b23a50c498e14e039fdb8d1d442f9d361addf4646565c2f0cd76"
+  },
+  "roster_index": 83,
+  "rows": {
+    "C1": {
+      "LB": 10,
+      "UB": 10,
+      "charged_seconds": 11.169941000000108,
+      "optimality_proven": true,
+      "route": null,
+      "status": "PREPROCESS_PROVEN"
+    },
+    "C2": {
+      "LB": 10,
+      "UB": 10,
+      "charged_seconds": 11.169941000000108,
+      "optimality_proven": true,
+      "route": null,
+      "status": "PREPROCESS_PROVEN"
+    },
+    "C3": {
+      "LB": 10,
+      "UB": 10,
+      "charged_seconds": 11.169941000000108,
+      "optimality_proven": true,
+      "route": null,
+      "status": "PREPROCESS_PROVEN"
+    },
+    "C4": {
+      "LB": 10,
+      "UB": 10,
+      "charged_seconds": 11.169941000000108,
+      "optimality_proven": true,
+      "route": null,
+      "status": "PREPROCESS_PROVEN"
+    },
+    "C5": {
+      "LB": 10,
+      "UB": 10,
+      "charged_seconds": 11.169941000000108,
+      "optimality_proven": true,
+      "route": null,
+      "status": "PREPROCESS_PROVEN"
+    },
+    "C6": {
+      "LB": 10,
+      "UB": 10,
+      "charged_seconds": 11.169941000000108,
+      "optimality_proven": true,
+      "route": null,
+      "status": "PREPROCESS_PROVEN"
+    }
+  },
+  "schema_version": 1,
+  "snapshot_sha256": "63d98c728287c7e3e69348e8a2bc14eb52cd31edee65917c210010b7313dd459"
+}
