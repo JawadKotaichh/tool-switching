@@ -1,0 +1,2 @@
+{"event":"accepted","memo_limit":10000000,"memory_bytes":16000000000,"native_elapsed_seconds":0.0007679}
+{"algorithm":"PI","event":"final_begin","learned":true,"native_elapsed_seconds":0.0011486}
