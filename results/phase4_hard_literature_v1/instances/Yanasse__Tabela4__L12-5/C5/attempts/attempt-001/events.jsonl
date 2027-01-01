@@ -1,0 +1,9 @@
+{"config": "C5", "event": "begin", "instance": "Yanasse__Tabela4__L12-5", "seconds": 1.6e-05, "session": "20270101T152833Z-26208", "utc": "2027-01-01T18:43:05Z"}
+{"allowance": 1179.4563780000026, "event": "launch", "mode": "solve", "native_cap": 1179.204996799992, "reserve": 0.25, "seconds": 0.001495, "utc": "2027-01-01T18:43:05Z"}
+{"cpu": 0.0, "event": "sample", "rss": 6377472, "seconds": 0.030742, "stdout_bytes": 198, "utc": "2027-01-01T18:43:05Z"}
+{"cpu": 10.09375, "event": "sample", "rss": 6942720, "seconds": 10.114885, "stdout_bytes": 198, "utc": "2027-01-01T18:43:15Z"}
+{"LB": null, "UB": null, "arrival": 0.030459700006758794, "event": "native", "name": "accepted", "seconds": 16.598524, "status": null, "utc": "2027-01-01T18:43:21Z"}
+{"LB": null, "UB": null, "arrival": 0.030459700006758794, "event": "native", "name": "final_begin", "seconds": 16.598754, "status": null, "utc": "2027-01-01T18:43:21Z"}
+{"LB": 15, "UB": 15, "arrival": 16.586679000000004, "event": "native", "name": "final_end", "seconds": 16.598789, "status": "PROVEN", "utc": "2027-01-01T18:43:21Z"}
+{"LB": null, "UB": null, "arrival": 16.586679000000004, "event": "native", "name": "result", "seconds": 16.598813, "status": "PROVEN", "utc": "2027-01-01T18:43:21Z"}
+{"event": "end", "seconds": 16.598862, "status": "PROVEN", "utc": "2027-01-01T18:43:21Z"}
