@@ -1,0 +1,98 @@
+{
+  "exposure": {
+    "cohort": "CA30",
+    "instance_id": "Catanzaro__Tabela1__datC4",
+    "m3": "prior_test_only",
+    "m3_test_any_capacity": true,
+    "m3_test_identity": true,
+    "m3_test_matches": "Catanzaro__Tabela1__datC4",
+    "m3_test_same_capacity": true,
+    "m3_train_any_capacity": false,
+    "m3_train_identity": false,
+    "m3_train_matches": "",
+    "m3_train_same_capacity": false,
+    "m3_validation_any_capacity": false,
+    "m3_validation_identity": false,
+    "m3_validation_matches": "",
+    "m3_validation_same_capacity": false,
+    "old": "prior_test_only",
+    "old_test_any_capacity": true,
+    "old_test_identity": true,
+    "old_test_matches": "Catanzaro__Tabela1__datC4",
+    "old_test_same_capacity": true,
+    "old_train_any_capacity": false,
+    "old_train_identity": false,
+    "old_train_matches": "",
+    "old_train_same_capacity": false,
+    "old_validation_any_capacity": false,
+    "old_validation_identity": false,
+    "old_validation_matches": "",
+    "old_validation_same_capacity": false,
+    "roster_index": 14,
+    "stratum": "neither_seen",
+    "training_pool_not_fitted": false
+  },
+  "instance_id": "Catanzaro__Tabela1__datC4",
+  "preprocess": "e259e3ab8dff9f5aa149fe968f25250f031a32fe5504c6bc90f5da9c0ed55341",
+  "results": {
+    "C1": "894e7467b63d65f12a92a1e7b9f03d5fc0c413e5a3036318147d6fbabc5104a9",
+    "C2": "f157481eaff734f3a47cdb5adc09ecc3368ebb7455e14cb2f735e17cc054a71b",
+    "C3": "ba4eb70499713206d129ad2cae8617a8e9e05593db52bde9a314f149768518ae",
+    "C4": "e7a763c4248e01a98ede1b467fac01912c531e2346084be34ce05b7891d026ae",
+    "C5": "7edad993db2d4b2c76f15e11669194129ef67f427135b6571ca6b4436e130909",
+    "C6": "1f5916d7e142ce7ac15a3620fd450038c7323f0b0c844cd252460b762fb70a3a"
+  },
+  "roster_index": 14,
+  "rows": {
+    "C1": {
+      "LB": 42,
+      "UB": 81,
+      "charged_seconds": 1200.0,
+      "optimality_proven": false,
+      "route": "PI",
+      "status": "TIME_LIMIT_FINAL"
+    },
+    "C2": {
+      "LB": 42,
+      "UB": 81,
+      "charged_seconds": 1200.0,
+      "optimality_proven": false,
+      "route": "PI",
+      "status": "TIME_LIMIT_FINAL"
+    },
+    "C3": {
+      "LB": 42,
+      "UB": 81,
+      "charged_seconds": 1200.0,
+      "optimality_proven": false,
+      "route": "PI",
+      "status": "TIME_LIMIT_FINAL"
+    },
+    "C4": {
+      "LB": 42,
+      "UB": 81,
+      "charged_seconds": 1200.0,
+      "optimality_proven": false,
+      "route": "PI",
+      "status": "TIME_LIMIT_FINAL"
+    },
+    "C5": {
+      "LB": 42,
+      "UB": 81,
+      "charged_seconds": 1200.0,
+      "optimality_proven": false,
+      "route": "PI",
+      "status": "TIME_LIMIT_FINAL"
+    },
+    "C6": {
+      "LB": 42,
+      "UB": 81,
+      "charged_seconds": 1200.0,
+      "optimality_proven": false,
+      "route": "PI",
+      "status": "TIME_LIMIT_FINAL"
+    }
+  },
+  "schema_version": 1,
+  "snapshot_sha256": "4c2267356aa4a75ba8967cf7e3374ebe224395d3fa49dbacb47b79292f4ac777"
+}

@@ -1,51 +1,51 @@
 {
   "campaign": "phase4_hard_literature_v1",
-  "charged_seconds": 99600.0,
-  "completed_configurations": 83,
-  "completed_instances": 13,
+  "charged_seconds": 123600.0,
+  "completed_configurations": 103,
+  "completed_instances": 17,
   "current": {
     "config": "C6",
-    "instance": "Catanzaro__Tabela1__datC3"
+    "instance": "Catanzaro__Tabela1__datC7"
   },
   "error": null,
   "errors": 0,
   "interrupted_attempts": 0,
-  "last_checkpoint_utc": "2026-12-31T22:45:08Z",
+  "last_checkpoint_utc": "2027-01-01T04:34:43Z",
   "pending": {
     "config": "C1",
-    "instance": "Catanzaro__Tabela1__datC3"
+    "instance": "Catanzaro__Tabela1__datC7"
   },
-  "physical_final_runs": 83,
-  "physical_preprocess_runs": 14,
-  "physical_seconds": 84437.66533039998,
+  "physical_final_runs": 103,
+  "physical_preprocess_runs": 18,
+  "physical_seconds": 105407.67597099995,
   "pid": 11204,
   "planned_configurations": 780,
   "planned_instances": 130,
-  "remaining_charge_upper_bound_seconds": 836400.0,
-  "remaining_configurations": 697,
+  "remaining_charge_upper_bound_seconds": 812400.0,
+  "remaining_configurations": 677,
   "schema_version": 1,
   "session": "20261230T231731Z-11204",
   "state": "RUNNING",
   "statuses": {
     "C1": {
-      "TIME_LIMIT_FINAL": 13
+      "TIME_LIMIT_FINAL": 17
     },
     "C2": {
-      "TIME_LIMIT_FINAL": 14
+      "TIME_LIMIT_FINAL": 17
     },
     "C3": {
-      "TIME_LIMIT_FINAL": 14
+      "TIME_LIMIT_FINAL": 17
     },
     "C4": {
-      "TIME_LIMIT_FINAL": 14
+      "TIME_LIMIT_FINAL": 17
     },
     "C5": {
-      "TIME_LIMIT_FINAL": 14
+      "TIME_LIMIT_FINAL": 17
     },
     "C6": {
-      "TIME_LIMIT_FINAL": 14
+      "TIME_LIMIT_FINAL": 18
     }
   },
   "stop_requested": null,
-  "updated_utc": "2026-12-31T22:45:08Z"
+  "updated_utc": "2027-01-01T04:34:43Z"
 }

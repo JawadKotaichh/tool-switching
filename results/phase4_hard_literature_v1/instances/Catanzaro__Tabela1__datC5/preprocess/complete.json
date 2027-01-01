@@ -1,0 +1,15 @@
+{
+  "attempt": "attempt-001",
+  "files": {
+    "snapshot.json": "e250c8cfb77a1bb4c182c53d6f2b2b1198e52efced663f53052d634320280638"
+  },
+  "key": {
+    "campaign": "phase4_hard_literature_v1",
+    "config": "preprocess",
+    "instance_id": "Catanzaro__Tabela1__datC5",
+    "repetition": 1
+  },
+  "result_sha256": "62d8b72932468bb88e4f2a3753b4297b11f0c6e969a38a5c20686f5da2ce40bb",
+  "schema_version": 1,
+  "status": "ROUTE_ELIGIBLE"
+}

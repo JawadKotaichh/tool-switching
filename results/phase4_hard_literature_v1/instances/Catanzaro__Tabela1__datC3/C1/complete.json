@@ -1,0 +1,12 @@
+{
+  "attempt": "attempt-001",
+  "key": {
+    "campaign": "phase4_hard_literature_v1",
+    "config": "C1",
+    "instance_id": "Catanzaro__Tabela1__datC3",
+    "repetition": 1
+  },
+  "result_sha256": "3d679e7e683be91fa73c9e2bbe7bc2fdd63b6b206884590bcfcf914c019ab021",
+  "schema_version": 1,
+  "status": "TIME_LIMIT_FINAL"
+}
