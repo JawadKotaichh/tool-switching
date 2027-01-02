@@ -247,3 +247,10 @@
 {"attempt": "attempt-001", "config": "C5", "event": "RUNNING", "instance": "Yanasse__Tabela4__L12-9", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-01T21:49:16Z"}
 {"attempt": "attempt-001", "config": "C6", "event": "RUNNING", "instance": "Yanasse__Tabela4__L12-9", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-01T22:08:58Z"}
 {"attempt": "attempt-001", "config": "C1", "event": "RUNNING", "instance": "Yanasse__Tabela4__L12-9", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-01T22:28:40Z"}
+{"attempt": "attempt-001", "config": "C2", "event": "RUNNING", "instance": "Yanasse__Tabela4__L12-9", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-01T22:48:21Z"}
+{"attempt": "attempt-001", "config": "C3", "event": "RUNNING", "instance": "Yanasse__Tabela4__L12-9", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-01T23:08:03Z"}
+{"attempt": "attempt-001", "config": "preprocess", "event": "RUNNING", "instance": "Yanasse__Tabela4__L13-1", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-01T23:27:45Z"}
+{"attempt": "attempt-001", "config": "C5", "event": "RUNNING", "instance": "Yanasse__Tabela4__L13-1", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-01T23:28:17Z"}
+{"attempt": "attempt-001", "config": "C6", "event": "RUNNING", "instance": "Yanasse__Tabela4__L13-1", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-01T23:47:46Z"}
+{"attempt": "attempt-001", "config": "C1", "event": "RUNNING", "instance": "Yanasse__Tabela4__L13-1", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-02T00:07:14Z"}
+{"attempt": "attempt-001", "config": "C2", "event": "RUNNING", "instance": "Yanasse__Tabela4__L13-1", "pid": 26208, "session": "20270101T152833Z-26208", "utc": "2027-01-02T00:26:43Z"}
