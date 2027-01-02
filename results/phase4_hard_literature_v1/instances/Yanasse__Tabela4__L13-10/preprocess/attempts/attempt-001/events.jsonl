@@ -1,0 +1,12 @@
+{"config": "preprocess", "event": "begin", "instance": "Yanasse__Tabela4__L13-10", "seconds": 1.6e-05, "session": "20270101T152833Z-26208", "utc": "2027-01-02T01:25:11Z"}
+{"allowance": 1200.0, "event": "launch", "mode": "preprocess", "native_cap": 1199.7444464999717, "reserve": 0.25, "seconds": 0.005781, "utc": "2027-01-02T01:25:11Z"}
+{"cpu": 0.0, "event": "sample", "rss": 6066176, "seconds": 0.035405, "stdout_bytes": 2018, "utc": "2027-01-02T01:25:11Z"}
+{"cpu": 10.0625, "event": "sample", "rss": 17580032, "seconds": 10.099381, "stdout_bytes": 2018, "utc": "2027-01-02T01:25:21Z"}
+{"LB": null, "UB": null, "arrival": 0.03501029999461025, "event": "native", "name": "accepted", "seconds": 19.924815, "status": null, "utc": "2027-01-02T01:25:31Z"}
+{"LB": null, "UB": null, "arrival": 0.03501029999461025, "event": "native", "name": "preprocess_begin", "seconds": 19.929333, "status": null, "utc": "2027-01-02T01:25:31Z"}
+{"LB": 10, "UB": 31, "arrival": 0.03501029999461025, "event": "native", "name": "PE_short", "seconds": 19.92944, "status": null, "utc": "2027-01-02T01:25:31Z"}
+{"LB": 10, "UB": 31, "arrival": 0.03501029999461025, "event": "native", "name": "PIH_short", "seconds": 19.929502, "status": null, "utc": "2027-01-02T01:25:31Z"}
+{"LB": 10, "UB": 16, "arrival": 19.91226449998794, "event": "native", "name": "HGS", "seconds": 19.929549, "status": null, "utc": "2027-01-02T01:25:31Z"}
+{"LB": 10, "UB": 16, "arrival": 19.91226449998794, "event": "native", "name": "preprocess_end", "seconds": 19.929591, "status": "PREPROCESS_COMPLETE", "utc": "2027-01-02T01:25:31Z"}
+{"LB": null, "UB": null, "arrival": 19.91226449998794, "event": "native", "name": "result", "seconds": 19.92966, "status": "PREPROCESS_COMPLETE", "utc": "2027-01-02T01:25:31Z"}
+{"event": "end", "seconds": 19.929742, "status": "ROUTE_ELIGIBLE", "utc": "2027-01-02T01:25:31Z"}
