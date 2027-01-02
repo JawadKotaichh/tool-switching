@@ -1,0 +1,14 @@
+{"config": "preprocess", "event": "begin", "instance": "Yanasse__Tabela4__L13-1", "seconds": 2.3e-05, "session": "20270101T152833Z-26208", "utc": "2027-01-01T23:27:45Z"}
+{"allowance": 1200.0, "event": "launch", "mode": "preprocess", "native_cap": 1199.7489948999719, "reserve": 0.25, "seconds": 0.001187, "utc": "2027-01-01T23:27:45Z"}
+{"cpu": 0.015625, "event": "sample", "rss": 6041600, "seconds": 0.028704, "stdout_bytes": 843, "utc": "2027-01-01T23:27:45Z"}
+{"cpu": 10.140625, "event": "sample", "rss": 17580032, "seconds": 10.148953, "stdout_bytes": 2019, "utc": "2027-01-01T23:27:56Z"}
+{"cpu": 20.265625, "event": "sample", "rss": 17600512, "seconds": 20.296447, "stdout_bytes": 2019, "utc": "2027-01-01T23:28:06Z"}
+{"cpu": 30.375, "event": "sample", "rss": 17547264, "seconds": 30.426544, "stdout_bytes": 2019, "utc": "2027-01-01T23:28:16Z"}
+{"LB": null, "UB": null, "arrival": 0.02836560003925115, "event": "native", "name": "accepted", "seconds": 31.610378, "status": null, "utc": "2027-01-01T23:28:17Z"}
+{"LB": null, "UB": null, "arrival": 0.02836560003925115, "event": "native", "name": "preprocess_begin", "seconds": 31.610428, "status": null, "utc": "2027-01-01T23:28:17Z"}
+{"LB": 10, "UB": 31, "arrival": 0.02836560003925115, "event": "native", "name": "PE_short", "seconds": 31.610451, "status": null, "utc": "2027-01-01T23:28:17Z"}
+{"LB": 10, "UB": 31, "arrival": 0.036947400018107146, "event": "native", "name": "PIH_short", "seconds": 31.61047, "status": null, "utc": "2027-01-01T23:28:17Z"}
+{"LB": 10, "UB": 17, "arrival": 31.597239900031127, "event": "native", "name": "HGS", "seconds": 31.610486, "status": null, "utc": "2027-01-01T23:28:17Z"}
+{"LB": 10, "UB": 17, "arrival": 31.597239900031127, "event": "native", "name": "preprocess_end", "seconds": 31.610501, "status": "PREPROCESS_COMPLETE", "utc": "2027-01-01T23:28:17Z"}
+{"LB": null, "UB": null, "arrival": 31.597239900031127, "event": "native", "name": "result", "seconds": 31.610517, "status": "PREPROCESS_COMPLETE", "utc": "2027-01-01T23:28:17Z"}
+{"event": "end", "seconds": 31.610549, "status": "ROUTE_ELIGIBLE", "utc": "2027-01-01T23:28:17Z"}
